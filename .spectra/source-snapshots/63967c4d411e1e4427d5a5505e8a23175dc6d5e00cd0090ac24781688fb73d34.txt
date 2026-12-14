@@ -1,0 +1,1 @@
+#### via admin ui 1. navigate to /admin/flags 2. login with admin credentials 3. toggle flags using the interface 4. changes take effect immediately

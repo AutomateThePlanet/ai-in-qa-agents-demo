@@ -1,0 +1,254 @@
+{
+  "suite": "field-agent-work-orders",
+  "generated_at": "2026-12-14T22:48:46.3156339Z",
+  "test_count": 10,
+  "tests": [
+    {
+      "id": "TC-500",
+      "file": "TC-500.md",
+      "title": "Field agent can access Agent Tasks, Work Orders and Time Tracking but is denied Admin, Clerk and Supervisor features in the UI and API",
+      "priority": "high",
+      "tags": [
+        "security",
+        "authorization",
+        "field-agent",
+        "EP"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-001-field-agent-login-and-authorization"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-001",
+        "AC-FIELD-AGENT-PORTAL-002",
+        "AC-FIELD-AGENT-PORTAL-004",
+        "AC-FIELD-AGENT-PORTAL-005",
+        "AC-FIELD-AGENT-PORTAL-006"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-501",
+      "file": "TC-501.md",
+      "title": "Task list orders work orders URGENT, HIGH, MEDIUM, LOW with red, orange, blue and gray priority indicators",
+      "priority": "high",
+      "tags": [
+        "happy-path",
+        "task-list",
+        "prioritization",
+        "field-agent",
+        "EP"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "8m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-004-task-list-and-assignment"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-018",
+        "AC-FIELD-AGENT-PORTAL-019",
+        "AC-FIELD-AGENT-PORTAL-021"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-502",
+      "file": "TC-502.md",
+      "title": "Work order past its due time shows an overdue indicator in the task list",
+      "priority": "medium",
+      "tags": [
+        "edge-case",
+        "task-list",
+        "overdue",
+        "field-agent",
+        "BVA"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-004-task-list-and-assignment"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-020",
+        "AC-FIELD-AGENT-PORTAL-018"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-503",
+      "file": "TC-503.md",
+      "title": "Work order view shows request details, citizen information, problem description, location details and previous history",
+      "priority": "high",
+      "tags": [
+        "field-agent",
+        "work-orders",
+        "happy-path",
+        "UC"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-005-work-order-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-022"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-504",
+      "file": "TC-504.md",
+      "title": "Field agent marks an assigned work order as IN_PROGRESS",
+      "priority": "high",
+      "tags": [
+        "field-agent",
+        "work-orders",
+        "status",
+        "happy-path",
+        "ST"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-005-work-order-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-023"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-505",
+      "file": "TC-505.md",
+      "title": "Field agent marks an IN_PROGRESS work order as COMPLETED",
+      "priority": "high",
+      "tags": [
+        "field-agent",
+        "work-orders",
+        "status",
+        "happy-path",
+        "ST"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-005-work-order-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-023"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-506",
+      "file": "TC-506.md",
+      "title": "Status conflict on a COMPLETED work order is reported with a clear error message and no data loss",
+      "priority": "medium",
+      "tags": [
+        "field-agent",
+        "work-orders",
+        "status",
+        "negative",
+        "ST"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-005-work-order-management",
+        "docs/field-agent-portal.md#req-agent-012-error-scenarios"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-023",
+        "AC-FIELD-AGENT-PORTAL-064"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-507",
+      "file": "TC-507.md",
+      "title": "Field note added to a work order is saved with a timestamp",
+      "priority": "high",
+      "tags": [
+        "field-agent",
+        "work-orders",
+        "field-notes",
+        "UC"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-005-work-order-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-024"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-508",
+      "file": "TC-508.md",
+      "title": "Empty or whitespace-only field note is not saved on a work order",
+      "priority": "medium",
+      "tags": [
+        "field-agent",
+        "work-orders",
+        "field-notes",
+        "negative",
+        "EG"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-005-work-order-management",
+        "docs/field-agent-portal.md#req-agent-012-error-scenarios"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-024"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-509",
+      "file": "TC-509.md",
+      "title": "Status update on a work order reassigned to another agent is handled with a clear error message and no data loss",
+      "priority": "high",
+      "tags": [
+        "field-agent",
+        "work-orders",
+        "data-conflicts",
+        "error-handling",
+        "EG"
+      ],
+      "component": "field-agent-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/field-agent-portal.md#req-agent-012-error-scenarios"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-FIELD-AGENT-PORTAL-064"
+      ],
+      "bugs": []
+    }
+  ]
+}

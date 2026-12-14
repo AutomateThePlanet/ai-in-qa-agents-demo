@@ -1,0 +1,144 @@
+{
+  "suite": "public-board",
+  "generated_at": "2026-12-14T22:01:51.6696866Z",
+  "test_count": 6,
+  "tests": [
+    {
+      "id": "TC-300",
+      "file": "TC-300.md",
+      "title": "Anonymous visitor opens /public and sees the public requests list without logging in",
+      "priority": "high",
+      "tags": [
+        "public-board",
+        "happy_path",
+        "UC",
+        "anonymous"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-301",
+      "file": "TC-301.md",
+      "title": "Public request on the board shows title, description, category, status, submission date and upvote count",
+      "priority": "high",
+      "tags": [
+        "public-board",
+        "happy_path",
+        "EP"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-065"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-302",
+      "file": "TC-302.md",
+      "title": "Public board does not reveal citizen names or contact information",
+      "priority": "high",
+      "tags": [
+        "public-board",
+        "security",
+        "privacy",
+        "EG"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-066"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-303",
+      "file": "TC-303.md",
+      "title": "Public board is a read-only view with no controls to change requests",
+      "priority": "medium",
+      "tags": [
+        "public-board",
+        "negative",
+        "ST",
+        "read-only"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-304",
+      "file": "TC-304.md",
+      "title": "Basic filtering on the public board narrows the list to matching requests",
+      "priority": "medium",
+      "tags": [
+        "public-board",
+        "edge_case",
+        "EP",
+        "filtering"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-305",
+      "file": "TC-305.md",
+      "title": "Public board basic filtering is available without login in a read-only view",
+      "priority": "low",
+      "tags": [
+        "public-board",
+        "boundary",
+        "BVA",
+        "filtering"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "bugs": []
+    }
+  ]
+}

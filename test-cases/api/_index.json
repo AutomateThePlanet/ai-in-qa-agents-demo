@@ -1,0 +1,264 @@
+{
+  "suite": "api",
+  "generated_at": "2026-12-14T22:39:57.720426Z",
+  "test_count": 12,
+  "tests": [
+    {
+      "id": "TC-800",
+      "file": "TC-800.md",
+      "title": "GET /api/requests as a citizen returns only the citizen\u0027s own requests",
+      "priority": "high",
+      "tags": [
+        "api",
+        "requests",
+        "role-based-filtering",
+        "happy-path",
+        "DT"
+      ],
+      "component": "api",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/api.md#get-apirequests"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-API-022",
+        "AC-API-021"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-801",
+      "file": "TC-801.md",
+      "title": "GET /api/requests without a bearer token is rejected as unauthorized",
+      "priority": "high",
+      "tags": [
+        "api",
+        "requests",
+        "security",
+        "authentication",
+        "EG"
+      ],
+      "component": "api",
+      "estimated_duration": "3m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-802",
+      "file": "TC-802.md",
+      "title": "GET /api/requests/:id for a non-existent id returns not found",
+      "priority": "medium",
+      "tags": [
+        "api",
+        "requests",
+        "error-handling",
+        "EG"
+      ],
+      "component": "api",
+      "estimated_duration": "3m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-803",
+      "file": "TC-803.md",
+      "title": "POST /api/requests with a valid body creates a request with status SUBMITTED",
+      "priority": "high",
+      "tags": [
+        "api",
+        "requests",
+        "create",
+        "happy-path",
+        "UC"
+      ],
+      "component": "api",
+      "estimated_duration": "5m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-804",
+      "file": "TC-804.md",
+      "title": "POST /api/requests rejects a 9-character title (one below the 10-char minimum)",
+      "priority": "high",
+      "tags": [
+        "api",
+        "requests",
+        "validation",
+        "boundary",
+        "BVA"
+      ],
+      "component": "api",
+      "estimated_duration": "5m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-805",
+      "file": "TC-805.md",
+      "title": "POST /api/requests rejects a 49-character description (one below the 50-char minimum)",
+      "priority": "high",
+      "tags": [
+        "api",
+        "requests",
+        "validation",
+        "boundary",
+        "BVA"
+      ],
+      "component": "api",
+      "estimated_duration": "5m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-806",
+      "file": "TC-806.md",
+      "title": "POST /api/requests with a category outside the valid enum is rejected",
+      "priority": "medium",
+      "tags": [
+        "api",
+        "requests",
+        "validation",
+        "negative",
+        "EP"
+      ],
+      "component": "api",
+      "estimated_duration": "4m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-807",
+      "file": "TC-807.md",
+      "title": "Citizen cannot update a service request that is not their own draft",
+      "priority": "high",
+      "tags": [
+        "api",
+        "requests",
+        "update",
+        "security",
+        "permissions",
+        "DT"
+      ],
+      "component": "api",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/api.md#put-apirequestsid"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-API-029"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-808",
+      "file": "TC-808.md",
+      "title": "DELETE /api/requests/:id on a request in SUBMITTED status is rejected and the request is kept",
+      "priority": "high",
+      "tags": [
+        "api",
+        "requests",
+        "delete",
+        "negative",
+        "state-transition"
+      ],
+      "component": "api",
+      "estimated_duration": "5m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-809",
+      "file": "TC-809.md",
+      "title": "Attachment upload just above the 10MB maximum is rejected",
+      "priority": "high",
+      "tags": [
+        "api",
+        "attachments",
+        "boundary",
+        "bva"
+      ],
+      "component": "api",
+      "estimated_duration": "10m",
+      "source_refs": [],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-810",
+      "file": "TC-810.md",
+      "title": "Sixth attachment upload on a request that already has 5 files is rejected",
+      "priority": "high",
+      "tags": [
+        "api",
+        "attachments",
+        "boundary",
+        "bva",
+        "edge-case"
+      ],
+      "component": "api",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/api.md#post-apirequestsidattachments"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-API-036",
+        "AC-API-033"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-811",
+      "file": "TC-811.md",
+      "title": "GET /api/users called by a non-admin (citizen) user is denied",
+      "priority": "high",
+      "tags": [
+        "api",
+        "users",
+        "security",
+        "authorization",
+        "ep"
+      ],
+      "component": "api",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/api.md#get-apiusers"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-API-037"
+      ],
+      "bugs": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+### using feature flags 1. document which flags are enabled for each test 2. reset flags to defaults after testing 3. test both enabled and disabled states 4. verify flag changes don't affect other tests

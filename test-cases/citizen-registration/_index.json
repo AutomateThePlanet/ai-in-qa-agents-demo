@@ -1,0 +1,188 @@
+{
+  "suite": "citizen-registration",
+  "generated_at": "2026-12-14T21:58:46.0326356Z",
+  "test_count": 8,
+  "tests": [
+    {
+      "id": "TC-200",
+      "file": "TC-200.md",
+      "title": "Registration with valid data creates the account and redirects to the email confirmation page",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "happy-path",
+        "smoke"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-001",
+        "AC-CITIZEN-PORTAL-007"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-201",
+      "file": "TC-201.md",
+      "title": "Registration is blocked when a required field (email, password, first name or last name) is missing",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "negative",
+        "validation",
+        "EP"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-202",
+      "file": "TC-202.md",
+      "title": "Registration rejects invalid email formats with a validation error",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "negative",
+        "validation",
+        "email",
+        "EP"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-203",
+      "file": "TC-203.md",
+      "title": "Password of 7 characters is rejected and 8 characters meeting all rules is accepted",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "boundary",
+        "password",
+        "BVA"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-002"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-204",
+      "file": "TC-204.md",
+      "title": "Weak password missing an uppercase letter, lowercase letter, number or special character is rejected",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "negative",
+        "password",
+        "DT"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-002"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-205",
+      "file": "TC-205.md",
+      "title": "Registration with an already registered email shows a duplicate email error",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "negative",
+        "error-handling",
+        "duplicate",
+        "EG"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-206",
+      "file": "TC-206.md",
+      "title": "Email confirmation page shows the confirmation message, sent-to address, resend option and login link",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "email-confirmation",
+        "happy-path"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-002-email-confirmation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-009"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-207",
+      "file": "TC-207.md",
+      "title": "Unconfirmed account cannot log in until the email is confirmed, then can log in",
+      "priority": "high",
+      "tags": [
+        "registration",
+        "email-confirmation",
+        "security",
+        "ST"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration",
+        "docs/citizen-portal.md#req-citizen-002-email-confirmation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-008",
+        "AC-CITIZEN-PORTAL-010"
+      ],
+      "bugs": []
+    }
+  ]
+}

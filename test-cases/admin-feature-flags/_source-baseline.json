@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-700": {
+      "refs": {
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration": "sha256:0aaf1b21acdcfa9099fdc8a566f1abdce23ae1bc6b6f4e8ea45da1e2796a034f"
+      },
+      "criteria": {
+        "AC-ADMIN-PORTAL-013": "sha256:f764553b9bc206f8bd6fc838bf8a440b714248d68716f6608fad679639d056f0",
+        "AC-ADMIN-PORTAL-016": "sha256:0b57cac43f3c3f681c0c2e25b0969b7755226c920fe329d2603edb04f5d355ae",
+        "AC-ADMIN-PORTAL-020": "sha256:0fd893c67cfc57ebf6a7e9293453aeb0326c516f3240561750e922e6f3a75a99"
+      }
+    },
+    "TC-701": {
+      "refs": {
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration": "sha256:0aaf1b21acdcfa9099fdc8a566f1abdce23ae1bc6b6f4e8ea45da1e2796a034f"
+      },
+      "criteria": {
+        "AC-ADMIN-PORTAL-011": "sha256:ac7db71f238172d98ddf5744cf5f06450ccb845c85c28ce289772e771b055205",
+        "AC-ADMIN-PORTAL-012": "sha256:f0e45930cd5a6c8f85099477ef45eb1ae6f54eb9cb01f4876bd2aa7d220bef91",
+        "AC-ADMIN-PORTAL-016": "sha256:0b57cac43f3c3f681c0c2e25b0969b7755226c920fe329d2603edb04f5d355ae"
+      }
+    },
+    "TC-702": {
+      "refs": {
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration": "sha256:0aaf1b21acdcfa9099fdc8a566f1abdce23ae1bc6b6f4e8ea45da1e2796a034f"
+      },
+      "criteria": {
+        "AC-ADMIN-PORTAL-014": "sha256:a5afd589697399ff205b00e94193e52b3b50b1c5f71f0ed1d81df23c57ec8207",
+        "AC-ADMIN-PORTAL-015": "sha256:374c09bf7addd5f6e5bc9794f83bce44ad87de60b2dce24df967f62447411760"
+      }
+    },
+    "TC-703": {
+      "refs": {
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration": "sha256:0aaf1b21acdcfa9099fdc8a566f1abdce23ae1bc6b6f4e8ea45da1e2796a034f"
+      },
+      "criteria": {
+        "AC-ADMIN-PORTAL-017": "sha256:79ec632a78ddc9ab78f1c7d905e6367ab605f07d9429ca893b206118ad4882a4",
+        "AC-ADMIN-PORTAL-018": "sha256:219909a28eb66c4368e69f9cef120599553de5d7a70763235230f621aa18628d",
+        "AC-ADMIN-PORTAL-019": "sha256:e0c4e2296877186237aa9cc9ed5d724ca2b006dd29cf6580cc1f164b68711fe2",
+        "AC-ADMIN-PORTAL-020": "sha256:0fd893c67cfc57ebf6a7e9293453aeb0326c516f3240561750e922e6f3a75a99"
+      }
+    },
+    "TC-704": {
+      "refs": {
+        "docs/admin-portal.md#access-control": "sha256:d983f71f41ec1dcaeb270811fd0dfdd1a7da51f88ab344fdb36c6a66747f694a"
+      },
+      "criteria": {
+        "AC-ADMIN-PORTAL-076": "sha256:de9eaa06c084cf957916b7b795c02b884c226bec5dbac2be46df55f7c06ee14a"
+      }
+    },
+    "TC-705": {
+      "refs": {
+        "docs/admin-portal.md#response-times": "sha256:21e6d866a24e0e424619a713aefac3955ef2f922597663b7d67824118ad17755"
+      },
+      "criteria": {
+        "AC-ADMIN-PORTAL-079": "sha256:27a92971267479f0785446cbc795a8c9f9402a2e5cee03bf3aba72972f4c8c43"
+      }
+    },
+    "TC-706": {
+      "refs": {
+        "docs/test-data-and-feature-flags.md#1-bug-simulation-flags": "sha256:30744893fc4358e854fb196762b46f4316cc8e32e8ef3c2f321b6c6595a697a0",
+        "docs/test-data-and-feature-flags.md#via-api": "sha256:240bb2bcd67b27a8005a736591f5fc43d8edbfca87e4205a384616a876b828fc"
+      },
+      "criteria": {
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036": "sha256:73a40ed252ab778493dbab925f62297209b15158ed29e4325e29b527c6dd32e5"
+      }
+    },
+    "TC-707": {
+      "refs": {
+        "docs/test-data-and-feature-flags.md#2-feature-toggle-flags": "sha256:2924615bfb3c33ecb14c0d13187289a514b9482660cbf897359ba311de085283"
+      },
+      "criteria": {
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036": "sha256:73a40ed252ab778493dbab925f62297209b15158ed29e4325e29b527c6dd32e5"
+      }
+    },
+    "TC-708": {
+      "refs": {
+        "docs/test-data-and-feature-flags.md#via-api": "sha256:240bb2bcd67b27a8005a736591f5fc43d8edbfca87e4205a384616a876b828fc"
+      },
+      "criteria": {
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036": "sha256:73a40ed252ab778493dbab925f62297209b15158ed29e4325e29b527c6dd32e5"
+      }
+    },
+    "TC-709": {
+      "refs": {
+        "docs/test-data-and-feature-flags.md#via-api": "sha256:240bb2bcd67b27a8005a736591f5fc43d8edbfca87e4205a384616a876b828fc"
+      },
+      "criteria": {
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036": "sha256:73a40ed252ab778493dbab925f62297209b15158ed29e4325e29b527c6dd32e5"
+      }
+    }
+  }
+}

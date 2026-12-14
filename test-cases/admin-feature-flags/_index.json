@@ -1,0 +1,247 @@
+{
+  "suite": "admin-feature-flags",
+  "generated_at": "2026-12-14T22:29:40.021438Z",
+  "test_count": 10,
+  "tests": [
+    {
+      "id": "TC-700",
+      "file": "TC-700.md",
+      "title": "Admin toggles an individual feature flag on and off and the change takes effect immediately",
+      "priority": "high",
+      "tags": [
+        "feature-flags",
+        "admin",
+        "state-transition",
+        "happy-path"
+      ],
+      "component": "admin-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-ADMIN-PORTAL-013",
+        "AC-ADMIN-PORTAL-016",
+        "AC-ADMIN-PORTAL-020"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-701",
+      "file": "TC-701.md",
+      "title": "Flag management page lists all flags with descriptions grouped by the five categories",
+      "priority": "high",
+      "tags": [
+        "feature-flags",
+        "admin",
+        "equivalence-partitioning",
+        "happy-path"
+      ],
+      "component": "admin-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-ADMIN-PORTAL-011",
+        "AC-ADMIN-PORTAL-012",
+        "AC-ADMIN-PORTAL-016"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-702",
+      "file": "TC-702.md",
+      "title": "Searching flags by name or category and filtering by impact level narrows the flag list",
+      "priority": "medium",
+      "tags": [
+        "feature-flags",
+        "admin",
+        "search",
+        "filter",
+        "equivalence-partitioning"
+      ],
+      "component": "admin-portal",
+      "estimated_duration": "7m",
+      "source_refs": [
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-ADMIN-PORTAL-014",
+        "AC-ADMIN-PORTAL-015"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-703",
+      "file": "TC-703.md",
+      "title": "Master Control disables all testing flags while an individual flag can still be overridden",
+      "priority": "high",
+      "tags": [
+        "feature-flags",
+        "admin",
+        "master-control",
+        "decision-table"
+      ],
+      "component": "admin-portal",
+      "estimated_duration": "8m",
+      "source_refs": [
+        "docs/admin-portal.md#req-admin-002-feature-flag-configuration"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-ADMIN-PORTAL-017",
+        "AC-ADMIN-PORTAL-018",
+        "AC-ADMIN-PORTAL-019",
+        "AC-ADMIN-PORTAL-020"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-704",
+      "file": "TC-704.md",
+      "title": "Non-admin users are denied access to admin-only endpoints",
+      "priority": "high",
+      "tags": [
+        "feature-flags",
+        "security",
+        "access-control",
+        "equivalence-partitioning"
+      ],
+      "component": "admin-portal",
+      "estimated_duration": "8m",
+      "source_refs": [
+        "docs/admin-portal.md#access-control"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-ADMIN-PORTAL-076"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-705",
+      "file": "TC-705.md",
+      "title": "Flag toggle completes within the 500 ms response-time limit",
+      "priority": "medium",
+      "tags": [
+        "feature-flags",
+        "performance",
+        "boundary-value"
+      ],
+      "component": "admin-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/admin-portal.md#response-times"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-ADMIN-PORTAL-079"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-706",
+      "file": "TC-706.md",
+      "title": "UI_WrongDefaultSort on shows request lists oldest first; turning it off restores newest first",
+      "priority": "medium",
+      "tags": [
+        "feature-flags",
+        "bug-simulation",
+        "state-transition",
+        "sorting"
+      ],
+      "component": "test-data-and-feature-flags",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/test-data-and-feature-flags.md#1-bug-simulation-flags",
+        "docs/test-data-and-feature-flags.md#via-api"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-707",
+      "file": "TC-707.md",
+      "title": "Feature toggle flags have their documented defaults: AdvancedSearch, DarkMode and MobileOptimized on; BulkOperations, AIAssistant and EmailDigest off",
+      "priority": "medium",
+      "tags": [
+        "feature-flags",
+        "feature-toggles",
+        "defaults",
+        "equivalence-partitioning"
+      ],
+      "component": "test-data-and-feature-flags",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/test-data-and-feature-flags.md#2-feature-toggle-flags"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-708",
+      "file": "TC-708.md",
+      "title": "Feature flag update via API without a Bearer admin token is rejected",
+      "priority": "high",
+      "tags": [
+        "feature-flags",
+        "api",
+        "security",
+        "negative",
+        "error-guessing"
+      ],
+      "component": "test-data-and-feature-flags",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/test-data-and-feature-flags.md#via-api"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-709",
+      "file": "TC-709.md",
+      "title": "Updating an unknown flag name via the feature-flags API is not treated as a documented flag change",
+      "priority": "medium",
+      "tags": [
+        "feature-flags",
+        "api",
+        "negative",
+        "error-guessing"
+      ],
+      "component": "test-data-and-feature-flags",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/test-data-and-feature-flags.md#via-api"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036"
+      ],
+      "bugs": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-600": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-001-supervisor-login-and-authorization": "sha256:ae02a97b236cf2e0468b3b27f175544e05f3692528b47507a294b24ec94554bf"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-001": "sha256:67ba6f3f1882fa7d8771ff0e5b85778b41473fb107d23050caafde5f4e19afd3",
+        "AC-SUPERVISOR-PORTAL-002": "sha256:6a281fe04283dd8aa278d229e1629fb595b25f8af65e318aeafa36fdb942c4a0"
+      }
+    },
+    "TC-601": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-025": "sha256:1b8feac137045b59988db9d2be36f10317da6ad00b9531cc5f55b6fcaab2740b"
+      }
+    },
+    "TC-602": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-026": "sha256:0fa0e9ce2d3536f64558a4ea100baf7a6ebe1fc6db1e99bb20053fd5b2a522aa"
+      }
+    },
+    "TC-603": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-025": "sha256:1b8feac137045b59988db9d2be36f10317da6ad00b9531cc5f55b6fcaab2740b",
+        "AC-SUPERVISOR-PORTAL-026": "sha256:0fa0e9ce2d3536f64558a4ea100baf7a6ebe1fc6db1e99bb20053fd5b2a522aa"
+      }
+    },
+    "TC-604": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-026": "sha256:0fa0e9ce2d3536f64558a4ea100baf7a6ebe1fc6db1e99bb20053fd5b2a522aa"
+      }
+    },
+    "TC-605": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-025": "sha256:1b8feac137045b59988db9d2be36f10317da6ad00b9531cc5f55b6fcaab2740b",
+        "AC-SUPERVISOR-PORTAL-026": "sha256:0fa0e9ce2d3536f64558a4ea100baf7a6ebe1fc6db1e99bb20053fd5b2a522aa"
+      }
+    },
+    "TC-606": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-026": "sha256:0fa0e9ce2d3536f64558a4ea100baf7a6ebe1fc6db1e99bb20053fd5b2a522aa"
+      }
+    },
+    "TC-607": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-027": "sha256:6c88745c06ea15cee939147020c6b380d7eca2bf2e03365c2e1e2390d664a44b"
+      }
+    },
+    "TC-608": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-007-resource-allocation": "sha256:b7b9ddfdef110aa38c9f7ea06ee7d3d6330bb26434e3911decde1957e8714e01"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-026": "sha256:0fa0e9ce2d3536f64558a4ea100baf7a6ebe1fc6db1e99bb20053fd5b2a522aa",
+        "AC-SUPERVISOR-PORTAL-027": "sha256:6c88745c06ea15cee939147020c6b380d7eca2bf2e03365c2e1e2390d664a44b"
+      }
+    },
+    "TC-609": {
+      "refs": {
+        "docs/supervisor-portal.md#req-super-012-error-scenarios": "sha256:4d2be5edef2ae0a24847a1ef0bf80df85f919ddc47c6b11a7c7669bdd317387b"
+      },
+      "criteria": {
+        "AC-SUPERVISOR-PORTAL-052": "sha256:4b775efbcf726cffa1ec42d4d2f84b86c2b9d5d2c4377320d6f27cad73f69e72",
+        "AC-SUPERVISOR-PORTAL-053": "sha256:3b016eda0897b658b9f8a443f661d323d1425f386f54d0df0c563634a085ba7b"
+      }
+    }
+  }
+}

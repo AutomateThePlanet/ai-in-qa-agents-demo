@@ -1,0 +1,1 @@
+### color coding priority colors: - urgent: red (error) - high: orange (warning) - medium: blue (primary) - low: gray (secondary) status colors: - submitted: light blue (info) - triaged: blue (primary) - in_progress: orange (warning) - waiting_on_citizen: purple - resolved: green (success) - closed: gray (default) - rejected: red (error)

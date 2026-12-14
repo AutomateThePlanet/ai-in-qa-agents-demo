@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-500": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-001-field-agent-login-and-authorization": "sha256:b8b5360df6cfb00065b506d73609a4814c0c6735735726ca7e80f8faf4913f74"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-001": "sha256:bbb62edc5efe52b08c9cc291cc198cc7756fe8056f0f2aade3ce8c13db68a95b",
+        "AC-FIELD-AGENT-PORTAL-002": "sha256:8c2d332cee7b944ceb76361d2fd300a13a0620fdd3e4d831d3f355773507fc5e",
+        "AC-FIELD-AGENT-PORTAL-004": "sha256:2f886e8fd05758ec8185397eff53658f8dd7e685ee9e1120d0615565fab0cec7",
+        "AC-FIELD-AGENT-PORTAL-005": "sha256:9a4bed9f217b678dec8ea4a16a81355f4eae96f2a6369255df37dcaf0c50c2cb",
+        "AC-FIELD-AGENT-PORTAL-006": "sha256:e6624ad592d0e1462ea1267ce1fa8f5be57ee540f92ffc12516e2f84deb95958"
+      }
+    },
+    "TC-501": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-004-task-list-and-assignment": "sha256:ba041b5eaf6b3ec468f3f66944b648dfb471fd03bcd40b23840dd0e5a66bdf70"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-018": "sha256:1c428fba0b2ac449ecfad170d812891ebb61a4087c3153a18287aa518820d1fc",
+        "AC-FIELD-AGENT-PORTAL-019": "sha256:d4b9210bba6491c2aa554bc0db010018daed5bd0cd05fb5017c0fa81454b25cb",
+        "AC-FIELD-AGENT-PORTAL-021": "sha256:e950434c7422bfcef0006b5cc251ae02d81903eff2574d7d5c4abe0713a7a5c9"
+      }
+    },
+    "TC-502": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-004-task-list-and-assignment": "sha256:ba041b5eaf6b3ec468f3f66944b648dfb471fd03bcd40b23840dd0e5a66bdf70"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-018": "sha256:1c428fba0b2ac449ecfad170d812891ebb61a4087c3153a18287aa518820d1fc",
+        "AC-FIELD-AGENT-PORTAL-020": "sha256:9120938e2be2312011865489676d1837b0319736cbe8a5d366491895a7a5c5a0"
+      }
+    },
+    "TC-503": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-005-work-order-management": "sha256:63ca7471008e5b73b2cb4b482aee52ab4c9de6c10d0eb44a02128804780ffdcf"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-022": "sha256:807283bd6db4ab08a5aecc73aaae61efb1faad390d11dbbdd14208699b5367d7"
+      }
+    },
+    "TC-504": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-005-work-order-management": "sha256:63ca7471008e5b73b2cb4b482aee52ab4c9de6c10d0eb44a02128804780ffdcf"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-023": "sha256:4e6fa6202e3070881caa6ef9badfa053eceeb2a1d9e13c97851f843f4939357e"
+      }
+    },
+    "TC-505": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-005-work-order-management": "sha256:63ca7471008e5b73b2cb4b482aee52ab4c9de6c10d0eb44a02128804780ffdcf"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-023": "sha256:4e6fa6202e3070881caa6ef9badfa053eceeb2a1d9e13c97851f843f4939357e"
+      }
+    },
+    "TC-506": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-005-work-order-management": "sha256:63ca7471008e5b73b2cb4b482aee52ab4c9de6c10d0eb44a02128804780ffdcf",
+        "docs/field-agent-portal.md#req-agent-012-error-scenarios": "sha256:141024bd58300c1235d5893201cab71160d58c32fb593dcec7523c6c4679b82d"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-023": "sha256:4e6fa6202e3070881caa6ef9badfa053eceeb2a1d9e13c97851f843f4939357e",
+        "AC-FIELD-AGENT-PORTAL-064": "sha256:6f043b5f7515135e62ec5f3ec0123051f61ef13cefffe72027b96c45e4729632"
+      }
+    },
+    "TC-507": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-005-work-order-management": "sha256:63ca7471008e5b73b2cb4b482aee52ab4c9de6c10d0eb44a02128804780ffdcf"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-024": "sha256:0c4ba33d7417a21c785b23a5eaaccffb78fc18c41cfd26d0f1cedefb01b95489"
+      }
+    },
+    "TC-508": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-005-work-order-management": "sha256:63ca7471008e5b73b2cb4b482aee52ab4c9de6c10d0eb44a02128804780ffdcf",
+        "docs/field-agent-portal.md#req-agent-012-error-scenarios": "sha256:141024bd58300c1235d5893201cab71160d58c32fb593dcec7523c6c4679b82d"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-024": "sha256:0c4ba33d7417a21c785b23a5eaaccffb78fc18c41cfd26d0f1cedefb01b95489"
+      }
+    },
+    "TC-509": {
+      "refs": {
+        "docs/field-agent-portal.md#req-agent-012-error-scenarios": "sha256:141024bd58300c1235d5893201cab71160d58c32fb593dcec7523c6c4679b82d"
+      },
+      "criteria": {
+        "AC-FIELD-AGENT-PORTAL-064": "sha256:6f043b5f7515135e62ec5f3ec0123051f61ef13cefffe72027b96c45e4729632"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+#### via api http put /api/admin/feature-flags authorization: bearer {admin_token} content-type: application/json { "flag": "api_random500", "enabled": true }

@@ -1,0 +1,217 @@
+{
+  "suite": "supervisor-assignment",
+  "generated_at": "2026-12-14T22:19:37.2719504Z",
+  "test_count": 10,
+  "tests": [
+    {
+      "id": "TC-600",
+      "file": "TC-600.md",
+      "title": "Role-based access: supervisor reaches Dashboard, Staff Performance, Quality Review and Metrics but cannot access admin-only features",
+      "priority": "high",
+      "tags": [
+        "security",
+        "authorization",
+        "role-based-access",
+        "EP"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-001-supervisor-login-and-authorization"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-601",
+      "file": "TC-601.md",
+      "title": "Workload view shows agent task counts, current assignments, availability, skill matching and geographic distribution",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "workload",
+        "happy-path"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-602",
+      "file": "TC-602.md",
+      "title": "Supervisor reassigns a task to a new agent with a reassignment reason and a notification is sent",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "reassignment",
+        "happy-path"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-603",
+      "file": "TC-603.md",
+      "title": "Bulk reassignment moves several selected tasks to one new agent",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "bulk-reassignment",
+        "happy-path"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "7m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-604",
+      "file": "TC-604.md",
+      "title": "Reassignment without choosing a new agent is not carried out",
+      "priority": "medium",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "reassignment",
+        "negative"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-605",
+      "file": "TC-605.md",
+      "title": "Reassigning a task to the agent it is already assigned to does not change the workload",
+      "priority": "low",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "reassignment",
+        "edge-case"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-606",
+      "file": "TC-606.md",
+      "title": "Bulk reassignment with zero tasks selected cannot be performed",
+      "priority": "medium",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "bulk-reassignment",
+        "boundary"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-607",
+      "file": "TC-607.md",
+      "title": "Load balancing warns when an assignment would overload an agent",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "load-balancing",
+        "boundary"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-608",
+      "file": "TC-608.md",
+      "title": "Emergency reassignment of a high-priority task to an available agent",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "emergency-reassignment",
+        "decision-table"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-609",
+      "file": "TC-609.md",
+      "title": "Concurrent reassignment of the same task by two supervisor sessions is handled gracefully without data corruption",
+      "priority": "high",
+      "tags": [
+        "error-handling",
+        "concurrency",
+        "reassignment",
+        "EG"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-012-error-scenarios"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    }
+  ]
+}

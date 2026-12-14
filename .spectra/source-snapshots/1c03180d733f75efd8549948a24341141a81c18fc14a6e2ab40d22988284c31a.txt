@@ -1,0 +1,1 @@
+#### scenario 3: new user experience disable these flags: - feature_advancedsearch ✗ - feature_bulkoperations ✗ - feature_aiassistant ✗ test: simplified interface for new users
