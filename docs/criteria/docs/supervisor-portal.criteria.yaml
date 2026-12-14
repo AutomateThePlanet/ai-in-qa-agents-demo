@@ -1,0 +1,657 @@
+# Extracted from: docs/supervisor-portal.md
+# Doc hash: 53f25828a6bcca15c0e628f10b39947321f712685cc1d84d5599d81a4c755ae3
+# Generated at: 2026-12-14T10:59:04.8485008Z
+criteria:
+- id: AC-SUPERVISOR-PORTAL-001
+  text: A supervisor with valid credentials MUST be able to log in, receive a JWT token, and be redirected to the supervisor dashboard with supervisor menu items visible
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-001: Supervisor Login and Authorization'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - authentication
+  - login
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-SUPERVISOR-PORTAL-002
+  text: A supervisor MUST be able to access Dashboard, Staff Performance, Quality Review and Metrics, and MUST NOT be able to access admin-only features
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-001: Supervisor Login and Authorization'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - authorization
+  - role-based-access
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-SUPERVISOR-PORTAL-003
+  text: The system MUST enforce team visibility rules distinguishing department supervisors from cross-department supervisors
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-001: Supervisor Login and Authorization'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - authorization
+  - data-visibility
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-SUPERVISOR-PORTAL-004
+  text: On initialization the supervisor dashboard MUST load department metrics, team performance, alerts and recent activity with accurate, current data
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-001: Supervisor Login and Authorization'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - dashboard
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-005
+  text: The supervisor dashboard MUST provide functional Overview, Team Performance, Department Metrics, Quality Review and Alerts & Notifications tabs
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-002: Dashboard Overview'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - dashboard
+  - navigation
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-006
+  text: The dashboard MUST display total, pending and resolved request counts, the resolution rate percentage and the average quality score, accurately calculated
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-002: Dashboard Overview'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - dashboard
+  - metrics
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-007
+  text: 'The dashboard MUST show performance indicators: trend arrows, status color coding, goal progress bars, warning indicators and success highlights'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-002: Dashboard Overview'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - dashboard
+  - visual-indicators
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-008
+  text: Dashboard metrics MUST update in real time
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-002: Dashboard Overview'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - dashboard
+  - metrics
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-009
+  text: Department metrics MUST show request volume by category, status distribution, priority breakdown, time-based trends and comparison periods
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-003: Department Metrics'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - metrics
+  - department
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-010
+  text: Department metrics MUST render line, bar, pie and radial charts responsively, with tooltips showing details
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-003: Department Metrics'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - metrics
+  - charts
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-011
+  text: Department metrics MUST be filterable by date range, category, priority and agent, and the data MUST update when filters are applied
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-003: Department Metrics'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - metrics
+  - filtering
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-SUPERVISOR-PORTAL-012
+  text: Department metrics MUST support exporting data
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-003: Department Metrics'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - metrics
+  - export
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-013
+  text: The staff performance dashboard MUST list team members with current status, performance scores, task counts and availability status
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-004: Staff Performance Dashboard'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - staff-performance
+  - team
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-014
+  text: Individual performance MUST show tasks completed, average resolution time, quality scores, customer satisfaction and attendance, calculated correctly
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-004: Staff Performance Dashboard'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - staff-performance
+  - metrics
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-015
+  text: Performance comparison MUST show team rankings, top performers, performance trends, peer comparisons and department averages accurately
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-004: Staff Performance Dashboard'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - staff-performance
+  - comparison
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-016
+  text: A supervisor MUST be able to create goals with targets, deadlines, success criteria and milestones and assign them to individuals or teams
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-005: Performance Goals'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - goals
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-017
+  text: Goal tracking MUST show progress indicators, overdue warnings, upcoming deadlines, achievement status and historical performance
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-005: Performance Goals'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - goals
+  - tracking
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-SUPERVISOR-PORTAL-018
+  text: A supervisor MUST be able to edit goals, extend deadlines, adjust targets and archive completed goals
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-005: Performance Goals'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - goals
+  - management
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-SUPERVISOR-PORTAL-019
+  text: The system MUST generate goal reports correctly and send goal-related notifications
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-005: Performance Goals'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - goals
+  - reports
+  - notifications
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-020
+  text: The quality review queue MUST list completed work, be filterable by agent and date, sortable by priority, and support bulk review
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-006: Quality Review Process'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - quality-review
+  - filtering
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-021
+  text: A supervisor MUST be able to view work details, completion photos and resolution notes, and add feedback comments during quality assessment
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-006: Quality Review Process'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - quality-review
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-022
+  text: Quality ratings MUST be on a 1-5 star scale and MUST be saved correctly
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-006: Quality Review Process'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - quality-review
+  - rating
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-SUPERVISOR-PORTAL-023
+  text: A supervisor MUST be able to approve and close, reject with a reason, request rework, or escalate reviewed work
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-006: Quality Review Process'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - quality-review
+  - approval
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-SUPERVISOR-PORTAL-024
+  text: The quality review process MUST send notifications and maintain revision history
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-006: Quality Review Process'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - quality-review
+  - history
+  - notifications
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-025
+  text: The workload view MUST show agent task counts, current assignments, availability status, skill matching and geographic distribution
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-007: Resource Allocation'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - resource-allocation
+  - workload
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-026
+  text: A supervisor MUST be able to reassign tasks to a new agent with a reassignment reason, including bulk and emergency reassignment, and notifications MUST be sent
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-007: Resource Allocation'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - resource-allocation
+  - reassignment
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-SUPERVISOR-PORTAL-027
+  text: Load balancing MUST auto-suggest distribution considering skills, priority and location, and MUST warn when an agent is overloaded
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-007: Resource Allocation'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - resource-allocation
+  - load-balancing
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-SUPERVISOR-PORTAL-028
+  text: 'The system MUST generate standard reports: daily performance, weekly summary, monthly metrics, quality reports and SLA compliance'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-008: Report Generation'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - reports
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-029
+  text: A supervisor MUST be able to build custom reports by selecting metrics, date range, filter criteria and format (PDF/Excel), and schedule their delivery
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-008: Report Generation'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - reports
+  - custom
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-SUPERVISOR-PORTAL-030
+  text: The system MUST support data export to CSV and Excel, exporting charts as images, API data access and bulk data download
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-008: Report Generation'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - export
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-SUPERVISOR-PORTAL-031
+  text: A supervisor MUST be able to create team announcements with selected recipients, priority level and attachments, and track read status
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-009: Communication Tools'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - communication
+  - announcements
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-032
+  text: A supervisor MUST be able to send individual messages to team members, including performance feedback, task instructions, commendations and warning notices
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-009: Communication Tools'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - communication
+  - messaging
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-033
+  text: A supervisor MUST be able to schedule team meetings, send invitations, track attendance and record meeting notes and action items
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-009: Communication Tools'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - communication
+  - meetings
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-034
+  text: Communication tools MUST deliver messages, send notifications and maintain history
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-009: Communication Tools'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - communication
+  - history
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-035
+  text: The alert system MUST raise alerts for overdue tasks, quality issues, SLA violations, goal deadlines and team issues
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-010: Alert System'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - alerts
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-SUPERVISOR-PORTAL-036
+  text: A supervisor MUST be able to configure alert thresholds, notification method, recipients, check schedules and escalation rules
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-010: Alert System'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - alerts
+  - configuration
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-SUPERVISOR-PORTAL-037
+  text: A supervisor MUST be able to view alert details, take action, dismiss or snooze, add notes and track resolution, with actions recorded
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-010: Alert System'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - alerts
+  - response
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-SUPERVISOR-PORTAL-038
+  text: Alerts MUST trigger correctly, notifications MUST be timely and escalation MUST work
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-010: Alert System'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - alerts
+  - escalation
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-039
+  text: The portal MUST provide line, bar, pie and radial charts and heat maps
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-011: Charts and Graphs'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - charts
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-040
+  text: Charts MUST support hover details, drill-down on click, zoom, panning across time and filtering data points
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-011: Charts and Graphs'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - charts
+  - interaction
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-041
+  text: Charts MUST resize with the window, be mobile-optimized, print-formatted, exportable and use accessible colors
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-011: Charts and Graphs'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - charts
+  - responsive
+  - accessibility
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-042
+  text: The supervisor dashboard MUST load in less than 3 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Response Times
+  component: supervisor-portal
+  priority: high
+  tags:
+  - performance
+  - dashboard
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-SUPERVISOR-PORTAL-043
+  text: Report generation MUST complete in less than 5 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Response Times
+  component: supervisor-portal
+  priority: high
+  tags:
+  - performance
+  - reports
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-SUPERVISOR-PORTAL-044
+  text: Chart rendering MUST complete in less than 2 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Response Times
+  component: supervisor-portal
+  priority: high
+  tags:
+  - performance
+  - charts
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-SUPERVISOR-PORTAL-045
+  text: Data refresh MUST complete in less than 1 second
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Response Times
+  component: supervisor-portal
+  priority: high
+  tags:
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-SUPERVISOR-PORTAL-046
+  text: Export operations MUST complete in less than 10 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Response Times
+  component: supervisor-portal
+  priority: high
+  tags:
+  - performance
+  - export
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-SUPERVISOR-PORTAL-047
+  text: Metrics MUST be real-time, precisely calculated, historically consistent, with accurate trends and correct aggregations
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Data Accuracy
+  component: supervisor-portal
+  priority: high
+  tags:
+  - data-accuracy
+  - metrics
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-048
+  text: The system MUST enforce department-level data isolation, team member privacy, sensitive data protection and role-based filtering
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Data Visibility
+  component: supervisor-portal
+  priority: high
+  tags:
+  - security
+  - data-visibility
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-SUPERVISOR-PORTAL-049
+  text: All supervisor actions MUST be logged with user attribution, timestamp and change tracking, including report access logs
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: Actions Audit
+  component: supervisor-portal
+  priority: high
+  tags:
+  - security
+  - audit
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-050
+  text: The system MUST handle data errors (missing data, calculation errors, timeouts, API failures, database errors) gracefully with clear error messages and recovery options
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-012: Error Scenarios'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - error-handling
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-SUPERVISOR-PORTAL-051
+  text: The system MUST reject invalid input, unauthorized actions, validation failures and business rule violations with clear error messages
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-012: Error Scenarios'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - error-handling
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-SUPERVISOR-PORTAL-052
+  text: The system MUST handle conflicting and concurrent updates without data corruption
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-012: Error Scenarios'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - error-handling
+  - concurrency
+  linked_test_ids: []
+- id: AC-SUPERVISOR-PORTAL-053
+  text: The system MUST handle system errors (service unavailable, network issues, browser compatibility, session timeout) gracefully while maintaining the audit trail
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/supervisor-portal.md
+  source_section: 'REQ-SUPER-012: Error Scenarios'
+  component: supervisor-portal
+  priority: high
+  tags:
+  - error-handling
+  - resilience
+  linked_test_ids: []

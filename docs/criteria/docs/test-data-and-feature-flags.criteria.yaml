@@ -1,0 +1,731 @@
+# Extracted from: docs/test-data-and-feature-flags.md
+# Doc hash: f950d150d12e76b089fbe90a29c84cd6113d921fdbcf74f396c08fbd5f852f96
+# Generated at: 2026-12-14T10:59:54.9502096Z
+criteria:
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-001
+  text: All seeded test accounts MUST authenticate with the password 'password123'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Authentication Credentials
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - authentication
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-002
+  text: The seeded citizen accounts john@example.com (John Doe), jane@example.com (Jane Smith) and bob@example.com (Bob Wilson) MUST exist with role CITIZEN
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Citizen Users
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - users
+  - roles
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-003
+  text: The seeded clerk accounts mary.clerk@city.gov (Mary Johnson) and sarah.clerk@city.gov (Sarah Brown) MUST exist with role CLERK in the Customer Service department
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: City Staff
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - users
+  - roles
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-004
+  text: The seeded field agent accounts agent1@city.gov (Public Works), agent2@city.gov (Parks & Recreation) and agent3@city.gov (Utilities) MUST exist with role FIELD_AGENT in their respective departments
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Field Agents
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - users
+  - roles
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-005
+  text: The seeded supervisor accounts supervisor1@city.gov (Public Works, team of 5 agents) and supervisor2@city.gov (All Departments, cross-department oversight) MUST exist with role SUPERVISOR
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Supervisors
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - users
+  - roles
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-006
+  text: The seeded admin account admin@city.gov MUST exist with role ADMIN and full system access, including system configuration, user management and feature flags
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: System Administrator
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - users
+  - admin
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-007
+  text: The database MUST be seeded with at least 50 service requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Request Distribution
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-008
+  text: Seeded requests MUST be distributed by status as DRAFT 3, SUBMITTED 8, IN_REVIEW 7, ASSIGNED 10, IN_PROGRESS 12, COMPLETED 8 and CLOSED 5
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: By Status
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  - status
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-009
+  text: Seeded requests MUST be distributed by category as Roads & Transportation 15, Parks & Recreation 12, Utilities 10, Waste Management 8 and Public Safety 5
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: By Category
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  - category
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-010
+  text: Seeded requests MUST be distributed by priority as URGENT 5, HIGH 12, MEDIUM 20 and LOW 13
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: By Priority
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  - priority
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-011
+  text: Seeded request REQ-2024-001 'Major Pothole on Main Street' MUST have status IN_PROGRESS, category Roads & Transportation, priority HIGH, reporter John Doe, assignee Agent One, 2 photo attachments and 3 comments
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Sample Request Details
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-012
+  text: Seeded request REQ-2024-002 'Broken Playground Equipment' MUST have status ASSIGNED, category Parks & Recreation, priority URGENT, reporter Jane Smith, assignee Agent Two, 1 photo attachment and 1 comment
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Sample Request Details
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-013
+  text: Seeded request REQ-2024-003 'Water Leak on Oak Avenue' MUST have status COMPLETED, category Utilities, priority HIGH, reporter Bob Wilson, assignee Agent Three, 3 photo attachments and resolution 'Main line repaired'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Sample Request Details
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-014
+  text: Feature flags MUST be manageable through the Admin interface at /admin/flags
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Feature Flags System
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - admin
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-015
+  text: When API_Random500 is enabled (default false), the API MUST randomly return HTTP 500 errors on approximately 5% of calls across all endpoints
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Bug Simulation Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - bug-simulation
+  - api
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-016
+  text: When UI_WrongDefaultSort is enabled (default false), request lists MUST show oldest first instead of newest first by default
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Bug Simulation Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - bug-simulation
+  - sorting
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-017
+  text: When API_SlowRequests is enabled (default false), the API MUST add a 3-5 second delay to approximately 10% of requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Bug Simulation Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - bug-simulation
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-018
+  text: When API_UploadIntermittentFail is enabled (default false), approximately 20% of file uploads MUST fail, affecting file upload endpoints only
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Bug Simulation Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - bug-simulation
+  - uploads
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-019
+  text: When DB_ConnectionTimeout is enabled (default false), the system MUST simulate database connection timeouts on approximately 2% of queries
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Bug Simulation Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - bug-simulation
+  - database
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-020
+  text: When Auth_SessionExpireEarly is enabled (default false), user sessions MUST expire after 5 minutes instead of 30 minutes for all authenticated users
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Bug Simulation Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - bug-simulation
+  - session
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-021
+  text: FEATURE_AdvancedSearch MUST default to true and, when enabled, MUST enable advanced search functionality in the search interface and API
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Feature Toggle Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - search
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-022
+  text: FEATURE_BulkOperations MUST default to false and, when enabled, MUST enable bulk request operations in the request list interface
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Feature Toggle Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - bulk-operations
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-023
+  text: FEATURE_AIAssistant MUST default to false and, when enabled, MUST enable AI-powered request categorization in the request submission flow
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Feature Toggle Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - ai
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-024
+  text: FEATURE_DarkMode MUST default to true and, when enabled, MUST make a dark mode toggle available across UI components
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Feature Toggle Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - theme
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-025
+  text: FEATURE_EmailDigest MUST default to false and, when enabled, MUST enable a daily email digest for staff
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Feature Toggle Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - notifications
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-026
+  text: FEATURE_MobileOptimized MUST default to true and, when enabled, MUST enable mobile-optimized views on mobile browsers
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Feature Toggle Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - mobile
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-027
+  text: PERF_DisableCache MUST default to false and, when enabled, MUST disable all caching mechanisms
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Performance Testing Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - performance
+  - cache
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-028
+  text: PERF_VerboseLogging MUST default to false and, when enabled, MUST enable detailed performance logging
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Performance Testing Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - performance
+  - logging
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-029
+  text: PERF_SimulateHighLoad MUST default to false and, when enabled, MUST simulate high system load through artificial CPU/memory usage
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Performance Testing Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - performance
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-030
+  text: PERF_LimitConcurrency MUST be a numeric flag with default value 100 that limits concurrent request processing
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Performance Testing Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - performance
+  - concurrency
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-031
+  text: TEST_MockEmails MUST default to true in the QA environment and, when enabled, MUST prevent actual email sending and log emails instead
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Testing Mode Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - email
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-032
+  text: TEST_FastAnimations MUST default to false and, when enabled, MUST speed up all UI animations 10x
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Testing Mode Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - ui
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-033
+  text: TEST_ShowTestData MUST default to false and, when enabled, MUST add visual indicators for test data in the UI
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Testing Mode Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - ui
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-034
+  text: TEST_BypassValidation MUST default to false and, when enabled, MUST bypass client-side validation on form submissions so that server-side validation still applies
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Testing Mode Flags
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - validation
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-035
+  text: Feature flag changes made by toggling flags in the Admin UI after logging in with admin credentials MUST take effect immediately
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Via Admin UI
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - admin
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-036
+  text: The API MUST allow an admin to change a feature flag via PUT /api/admin/feature-flags with a Bearer admin token and a JSON body containing flag and enabled
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Via API
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - api
+  - admin
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-037
+  text: Feature flags MUST be stored in the FeatureFlag database table with name and enabled columns, and updating the table MUST change the flag state
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Via Database
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - database
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-038
+  text: With API_Random500, API_SlowRequests, API_UploadIntermittentFail and DB_ConnectionTimeout enabled together, the system SHOULD remain usable despite errors
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: 'Scenario 1: Chaos Testing'
+  component: test-data-and-feature-flags
+  priority: medium
+  tags:
+  - feature-flags
+  - chaos
+  - resilience
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-039
+  text: With FEATURE_AdvancedSearch, FEATURE_BulkOperations and FEATURE_AIAssistant disabled, the system SHOULD present a simplified interface for new users
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: 'Scenario 3: New User Experience'
+  component: test-data-and-feature-flags
+  priority: medium
+  tags:
+  - feature-flags
+  - ux
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-040
+  text: Request IDs MUST follow the format REQ-YYYY-XXXX where YYYY is the year and XXXX is a sequential number
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Request IDs
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - test-data
+  - request-id
+  - format
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-041
+  text: Seeded requests MUST have creation dates between 30 days ago and today, and seeded completed requests MUST be 5-10 days old
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Timestamps
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - test-data
+  - timestamps
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-042
+  text: The system MUST accept the standard test attachments test-image-1.jpg (500KB), test-image-2.png (1MB), test-document.pdf (2MB) and large-file.pdf (9MB)
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: File Attachments
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - test-data
+  - uploads
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-043
+  text: The system MUST reject the upload of invalid-file.exe
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: File Attachments
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - test-data
+  - uploads
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-044
+  text: Seed data MUST associate 10-15 requests with John Doe, 1-3 requests with Jane Smith and 20+ requests with Bob Wilson
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: User-Request Associations
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - requests
+  - users
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-045
+  text: Seed data MUST give Agent One 5-8 active assignments, Agent Two 3-5 active assignments and Agent Three 10+ assignments
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Agent Workload
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - seed-data
+  - agents
+  - workload
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-046
+  text: Seeded requests SHOULD be distributed by department approximately as Public Works 40%, Parks & Recreation 25%, Utilities 20% and Other 15%
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Department Distribution
+  component: test-data-and-feature-flags
+  priority: medium
+  tags:
+  - seed-data
+  - departments
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-047
+  text: Running 'npm run db:reset' in city-services-portal/api MUST delete all data and reset the database
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Full Reset
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - database
+  - reset
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-048
+  text: Running 'npm run db:seed' MUST seed data while preserving the database structure
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Seed Only
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - database
+  - seeding
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-049
+  text: "'npm run db:seed' MUST support selective seeding with --users (users only), --requests (requests only) and --count=N (specific number of requests)"
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Selective Seeding
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - database
+  - seeding
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-050
+  text: The API MUST allow only admins to generate custom test data via POST /api/admin/generate-test-data with type, count and options (category, priority, status)
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Custom Test Data Generation
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - test-data
+  - api
+  - authorization
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-051
+  text: Running 'npm run db:studio' MUST open the Prisma Studio browser interface for direct data manipulation
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Via Prisma Studio
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - database
+  - tooling
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-052
+  text: Testers SHOULD reset feature flags to their defaults after testing and SHOULD test both enabled and disabled states
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Using Feature Flags
+  component: test-data-and-feature-flags
+  priority: medium
+  tags:
+  - feature-flags
+  - best-practice
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-053
+  text: Testers SHOULD NOT modify core seed data and SHOULD clean up test-specific data after test runs
+  rfc2119: SHOULD NOT
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Working with Seed Data
+  component: test-data-and-feature-flags
+  priority: medium
+  tags:
+  - seed-data
+  - best-practice
+  linked_test_ids: []
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-054
+  text: The API feature flag cache TTL MUST be 60 seconds, so a flag change MUST take effect via the API within 60 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Troubleshooting
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - feature-flags
+  - cache
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-TEST-DATA-AND-FEATURE-FLAGS-055
+  text: A user account MUST be locked after 5 failed login attempts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/test-data-and-feature-flags.md
+  source_section: Troubleshooting
+  component: test-data-and-feature-flags
+  priority: high
+  tags:
+  - authentication
+  - security
+  - lockout
+  linked_test_ids: []
+  technique_hint: BVA

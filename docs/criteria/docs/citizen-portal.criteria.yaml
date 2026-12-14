@@ -1,0 +1,1033 @@
+# Extracted from: docs/citizen-portal.md
+# Doc hash: 2251df7069cc152cfb8837d5f0e971a72c31608a604f2c1ca109383dcd044e37
+# Generated at: 2026-12-14T10:56:29.5647427Z
+criteria:
+- id: AC-CITIZEN-PORTAL-001
+  text: Registration MUST require a valid email, password, first name and last name, and acceptance of the terms and conditions; phone number MAY be omitted
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-002
+  text: 'Registration MUST enforce password strength: at least 8 characters including an uppercase letter, a lowercase letter, a number and a special character'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  - password
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-003
+  text: Registration MUST reject an email address that is already registered with a duplicate-email error
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-004
+  text: Registration MUST reject invalid email formats with a validation error
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-005
+  text: Registration fields MUST be validated in real time with a 300ms debounce
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  - validation
+  - ux
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-006
+  text: Registration MUST show a clear error when a server error (500) occurs
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  - error-handling
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-007
+  text: On successful registration the system MUST create the account, display a confirmation message and redirect the user to the email confirmation page
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-008
+  text: A newly registered user MUST NOT be able to log in until the email address is confirmed
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-001: New User Registration'
+  component: citizen-portal
+  priority: high
+  tags:
+  - registration
+  - authentication
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-009
+  text: The email confirmation page MUST display a confirmation message, the email address the confirmation was sent to, an option to resend the email and a link to the login page
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-002: Email Confirmation'
+  component: citizen-portal
+  priority: high
+  tags:
+  - email-confirmation
+  - ui
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-010
+  text: Clicking the confirmation link MUST validate the token and activate the account, after which the user MUST be able to log in
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-002: Email Confirmation'
+  component: citizen-portal
+  priority: high
+  tags:
+  - email-confirmation
+  - authentication
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-011
+  text: Login with valid email and password MUST store a JWT token and redirect the citizen to the citizen requests page
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-003: Login and Authentication'
+  component: citizen-portal
+  priority: high
+  tags:
+  - authentication
+  - login
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-012
+  text: The login form SHOULD offer a Remember me option
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-003: Login and Authentication'
+  component: citizen-portal
+  priority: medium
+  tags:
+  - authentication
+  - login
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-013
+  text: Login with invalid credentials or an unconfirmed account MUST fail with a proper error message
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-003: Login and Authentication'
+  component: citizen-portal
+  priority: high
+  tags:
+  - authentication
+  - login
+  - error-handling
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CITIZEN-PORTAL-014
+  text: The account MUST be locked after 5 failed login attempts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-003: Login and Authentication'
+  component: citizen-portal
+  priority: high
+  tags:
+  - authentication
+  - security
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-015
+  text: The session MUST time out after 30 minutes
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-003: Login and Authentication'
+  component: citizen-portal
+  priority: high
+  tags:
+  - authentication
+  - session
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-016
+  text: Password reset MUST provide a Forgot password link, send an email with a reset token and present a reset form that validates password requirements
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-003: Login and Authentication'
+  component: citizen-portal
+  priority: high
+  tags:
+  - authentication
+  - password-reset
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-017
+  text: Step 1 of the request form MUST require a title of at least 10 characters and a description of at least 50 characters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-018
+  text: Step 1 MUST provide a category dropdown with 14 categories and a priority selection of LOW, MEDIUM, HIGH and URGENT
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-019
+  text: Step 1 MUST display a character count with color indicators
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - ux
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-020
+  text: Step 2 MUST provide manual text entry (no map widget) for address, city, state/province, postal code and country, with country defaulting to USA
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - location
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-021
+  text: Step 3 MUST provide an optional phone number, an email pre-populated from the profile, a preferred contact method and a best time to contact
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - contact
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-022
+  text: Step 4 MUST provide optional additional notes and reference number fields, and MUST ask for an urgency explanation when priority is HIGH or URGENT
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CITIZEN-PORTAL-023
+  text: Step 5 MUST show a summary of all entered information with edit capability for each section and a terms and conditions checkbox
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - review
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-024
+  text: A loading indicator MUST be shown during request submission
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - ux
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-025
+  text: Users MUST be able to navigate between form steps without losing data
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - navigation
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-026
+  text: Validation errors MUST prevent progression to the next form step
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - validation
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-027
+  text: A successful submission MUST create the request with a unique ID and display a success message
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-004: Multi-Step Request Form'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-form
+  - submission
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-028
+  text: Title MUST be between 10 and 200 characters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - validation
+  - request-form
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-029
+  text: Description MUST be between 50 and 2000 characters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - validation
+  - request-form
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-030
+  text: Required fields MUST NOT be empty, email MUST have a valid format and phone number MUST have a valid format when provided
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-031
+  text: Form validation MUST be debounced by 300ms and show inline error messages below the fields, with an error icon and red border on invalid fields
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - validation
+  - ux
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-032
+  text: Character counts MUST be color-coded green, yellow or red
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - validation
+  - ux
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-033
+  text: Form fields MUST have ARIA labels for accessibility
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - accessibility
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-034
+  text: Request submission MUST be limited to 5 attempts per minute, showing a clear error message and a countdown timer until the next attempt is allowed
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - rate-limiting
+  - security
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-035
+  text: The submission rate limit MUST persist across page refreshes
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - rate-limiting
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-036
+  text: 'Input MUST be sanitized: script tags removed, HTML entities escaped, SQL injection attempts blocked and special characters handled properly'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - security
+  - xss
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-037
+  text: The system MUST NOT submit a request with invalid data
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-005: Form Validation and Error Handling'
+  component: citizen-portal
+  priority: high
+  tags:
+  - validation
+  - submission
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-038
+  text: Request form data MUST be auto-saved to localStorage under the key 'new-request-form-data' every 30 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-006: Local Storage and Form Persistence'
+  component: citizen-portal
+  priority: high
+  tags:
+  - persistence
+  - localstorage
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-039
+  text: Saved form data MUST persist across browser refreshes and be restorable after a browser crash or accidental navigation, with a prompt to restore the previous session
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-006: Local Storage and Form Persistence'
+  component: citizen-portal
+  priority: high
+  tags:
+  - persistence
+  - recovery
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-040
+  text: Users MUST be able to clear stored form data
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-006: Local Storage and Form Persistence'
+  component: citizen-portal
+  priority: high
+  tags:
+  - persistence
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-041
+  text: Stored form data MUST be cleared after a successful submission
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-006: Local Storage and Form Persistence'
+  component: citizen-portal
+  priority: high
+  tags:
+  - persistence
+  - submission
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-042
+  text: When localStorage is disabled, in privacy mode or the storage quota is exceeded, the form SHOULD fall back to session storage without data loss
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-006: Local Storage and Form Persistence'
+  component: citizen-portal
+  priority: medium
+  tags:
+  - persistence
+  - error-handling
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CITIZEN-PORTAL-043
+  text: The My Requests page MUST show the title 'My Requests', a 'Create New Request' button at the top right, a collapsible filter panel, a data grid and pagination controls
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-007: My Requests Page'
+  component: citizen-portal
+  priority: high
+  tags:
+  - my-requests
+  - ui
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-044
+  text: The My Requests grid MUST show columns Code, Title, Category, Priority, Status, Date, Upvotes and Comments, sorted by ID descending by default
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-007: My Requests Page'
+  component: citizen-portal
+  priority: high
+  tags:
+  - my-requests
+  - grid
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-045
+  text: The My Requests grid MUST paginate with 10 items per page by default
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-007: My Requests Page'
+  component: citizen-portal
+  priority: high
+  tags:
+  - my-requests
+  - pagination
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-046
+  text: Clicking a row in the requests grid MUST navigate to the request detail page
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-007: My Requests Page'
+  component: citizen-portal
+  priority: high
+  tags:
+  - my-requests
+  - navigation
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-047
+  text: The My Requests filter panel MUST provide search, status, category, priority, resolved status, date range From/To and a clear filters button
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-007: My Requests Page'
+  component: citizen-portal
+  priority: high
+  tags:
+  - filtering
+  - my-requests
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-048
+  text: The My Requests page MUST load within 3 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-007: My Requests Page'
+  component: citizen-portal
+  priority: high
+  tags:
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-049
+  text: The request detail view MUST display request ID and code, title, description, status badge, priority, category, submission date, last updated timestamp and location
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-008: Request Detail View'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-detail
+  - ui
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-050
+  text: The request detail view MUST show all comments with author name and timestamp, sorted by date
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-008: Request Detail View'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-detail
+  - comments
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-051
+  text: The request detail view MUST provide a back to list button and a status history timeline
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-008: Request Detail View'
+  component: citizen-portal
+  priority: high
+  tags:
+  - request-detail
+  - navigation
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-052
+  text: The request detail view MAY show an upvote button when enabled and assigned staff information when visible
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-008: Request Detail View'
+  component: citizen-portal
+  priority: low
+  tags:
+  - request-detail
+  - feature-flags
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CITIZEN-PORTAL-053
+  text: Request status MUST be one of SUBMITTED, TRIAGED, IN_PROGRESS, WAITING_ON_CITIZEN, RESOLVED, CLOSED or REJECTED
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-009: Request Status Management'
+  component: citizen-portal
+  priority: high
+  tags:
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CITIZEN-PORTAL-054
+  text: Statuses MUST be displayed as color-coded badges with text in the user's language
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-009: Request Status Management'
+  component: citizen-portal
+  priority: high
+  tags:
+  - status
+  - i18n
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-055
+  text: Only staff MUST be able to change request status; citizens MUST only see the current status
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-009: Request Status Management'
+  component: citizen-portal
+  priority: high
+  tags:
+  - status
+  - authorization
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CITIZEN-PORTAL-056
+  text: Status filtering MUST return only requests with the selected status
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-009: Request Status Management'
+  component: citizen-portal
+  priority: high
+  tags:
+  - status
+  - filtering
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-057
+  text: Text search MUST match title and description case-insensitively with partial word matching
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-010: Search and Filter Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - search
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-058
+  text: The search field MUST be clearable with an X button
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-010: Search and Filter Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - search
+  - ux
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-059
+  text: The resolved status filter MUST offer All, Resolved and Not Resolved
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-010: Search and Filter Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - filtering
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-060
+  text: Filters MUST apply immediately without a page refresh
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-010: Search and Filter Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - filtering
+  - ux
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-061
+  text: Multiple filters MUST combine with AND logic
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-010: Search and Filter Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - filtering
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CITIZEN-PORTAL-062
+  text: Filter state MUST persist during the session
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-010: Search and Filter Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - filtering
+  - session
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-063
+  text: The filter panel SHOULD show a count of active filters
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-010: Search and Filter Functionality'
+  component: citizen-portal
+  priority: medium
+  tags:
+  - filtering
+  - ux
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-064
+  text: The public board at /public MUST be accessible without login and show all public requests in a read-only view with basic filtering
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-011: Public Board Access'
+  component: citizen-portal
+  priority: high
+  tags:
+  - public-board
+  - access
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-065
+  text: The public board MUST show request title, description, category, status, submission date and upvote counts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-011: Public Board Access'
+  component: citizen-portal
+  priority: high
+  tags:
+  - public-board
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-066
+  text: The public board MUST NOT show citizen names, contact information or any other personal information
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-011: Public Board Access'
+  component: citizen-portal
+  priority: high
+  tags:
+  - public-board
+  - privacy
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-067
+  text: The app header MUST show the logo, a user menu, a language selector and a logout option, with a hamburger menu on mobile
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-012: Navigation and Layout'
+  component: citizen-portal
+  priority: high
+  tags:
+  - navigation
+  - responsive
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-068
+  text: The citizen menu MUST include My Requests, All Requests, Create New Request, Public Board and Community Ranking, and all links MUST work
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-012: Navigation and Layout'
+  component: citizen-portal
+  priority: high
+  tags:
+  - navigation
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-069
+  text: Pages MUST have a consistent header/footer, breadcrumb navigation, loading indicators, error boundaries and responsive design
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-012: Navigation and Layout'
+  component: citizen-portal
+  priority: high
+  tags:
+  - layout
+  - responsive
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-070
+  text: Adding a comment MUST reject empty comments and comments exceeding the maximum length
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-013: Comment System'
+  component: citizen-portal
+  priority: high
+  tags:
+  - comments
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-071
+  text: Comment content MUST be sanitized to prevent XSS
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-013: Comment System'
+  component: citizen-portal
+  priority: high
+  tags:
+  - comments
+  - security
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-072
+  text: A posted comment MUST appear immediately in chronological order with author name and timestamp
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-013: Comment System'
+  component: citizen-portal
+  priority: high
+  tags:
+  - comments
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-073
+  text: The requests grid MUST show the comment count, and comments SHOULD be paginated when there are many
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-013: Comment System'
+  component: citizen-portal
+  priority: medium
+  tags:
+  - comments
+  - grid
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-074
+  text: The language selector MUST offer English, Spanish and Bulgarian with flag icons
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-014: Multi-Language Support'
+  component: citizen-portal
+  priority: high
+  tags:
+  - i18n
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-075
+  text: The language SHOULD default to the browser language and MUST persist during the session
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-014: Multi-Language Support'
+  component: citizen-portal
+  priority: high
+  tags:
+  - i18n
+  - session
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-076
+  text: All UI labels, status names, category names and error messages MUST be translated, with no mixed languages
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-014: Multi-Language Support'
+  component: citizen-portal
+  priority: high
+  tags:
+  - i18n
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-077
+  text: Dates and times MUST be formatted according to the selected locale
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-014: Multi-Language Support'
+  component: citizen-portal
+  priority: high
+  tags:
+  - i18n
+  - formatting
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-078
+  text: Translated text MUST NOT be truncated and MUST use proper character encoding and alignment
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-014: Multi-Language Support'
+  component: citizen-portal
+  priority: high
+  tags:
+  - i18n
+  - layout
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-079
+  text: The data grid MUST support column sorting by clicking a header, column resizing, column reordering, row selection and pagination
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-015: Data Grid Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - grid
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-080
+  text: The data grid MUST format dates, numbers, status badges and priority indicators properly and show an empty state message when there are no rows
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-015: Data Grid Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - grid
+  - formatting
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-081
+  text: The data grid MUST handle 100+ rows with smooth scrolling, fast sorting and quick page changes
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-015: Data Grid Functionality'
+  component: citizen-portal
+  priority: high
+  tags:
+  - grid
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CITIZEN-PORTAL-082
+  text: The UI MUST handle API errors (500, 404, 401, network timeout and slow responses) gracefully with clear error messages
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-016: Error Scenarios'
+  component: citizen-portal
+  priority: high
+  tags:
+  - error-handling
+  - api
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CITIZEN-PORTAL-083
+  text: The UI MUST handle session timeout and concurrent edit conflicts without data loss
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-016: Error Scenarios'
+  component: citizen-portal
+  priority: high
+  tags:
+  - error-handling
+  linked_test_ids: []
+- id: AC-CITIZEN-PORTAL-084
+  text: On errors the UI SHOULD provide retry mechanisms, fallback UI and recovery instructions
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/citizen-portal.md
+  source_section: 'REQ-CITIZEN-016: Error Scenarios'
+  component: citizen-portal
+  priority: medium
+  tags:
+  - error-handling
+  - recovery
+  linked_test_ids: []

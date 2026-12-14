@@ -1,0 +1,869 @@
+# Extracted from: docs/field-agent-portal.md
+# Doc hash: 4f2e145992cdac625bbcae5106ecee72ea2892e2d21124d74823e6a24554a364
+# Generated at: 2026-12-14T10:58:12.0474791Z
+criteria:
+- id: AC-FIELD-AGENT-PORTAL-001
+  text: A field agent with valid credentials MUST be able to log in, receive a JWT token and be redirected to the agent dashboard
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-001: Field Agent Login and Authorization'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - authentication
+  - login
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-002
+  text: After login the field agent MUST see role-specific menu items
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-001: Field Agent Login and Authorization'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - authorization
+  - navigation
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-003
+  text: The field agent portal MUST be responsive and usable on tablets and phones with touch-optimized controls
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-001: Field Agent Login and Authorization'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - mobile
+  - responsive
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-004
+  text: A field agent MUST be able to access Agent Tasks, Work Orders and Time Tracking
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-001: Field Agent Login and Authorization'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - authorization
+  - rbac
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-005
+  text: A field agent MUST NOT be able to access Admin, Clerk or Supervisor features
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-001: Field Agent Login and Authorization'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - authorization
+  - rbac
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-006
+  text: API endpoints MUST enforce the field agent role restrictions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-001: Field Agent Login and Authorization'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - authorization
+  - api
+  - security
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-007
+  text: The agent dashboard MUST display today's assignments count, completed tasks count, pending tasks count, average completion time and current status
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-002: Dashboard Overview'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - dashboard
+  - statistics
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-008
+  text: 'The agent dashboard MUST provide quick actions: Check In/Out, Start/Stop work timer, quick status update, emergency contact and navigation shortcuts'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-002: Dashboard Overview'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - dashboard
+  - quick-actions
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-009
+  text: The agent dashboard MUST auto-refresh every 30 seconds, showing new assignments and status updates without UI disruption
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-002: Dashboard Overview'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - dashboard
+  - auto-refresh
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-010
+  text: Dashboard metrics MUST be accurate
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-002: Dashboard Overview'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - dashboard
+  - statistics
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-011
+  text: A field agent MUST be able to set status to AVAILABLE, BUSY, ON_BREAK, OFF_DUTY or IN_TRANSIT
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-003: Agent Status Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-FIELD-AGENT-PORTAL-012
+  text: Agent status MUST be selectable via a toggle button group with a visual status indicator and last update timestamp
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-003: Agent Status Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - status
+  - ui
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-013
+  text: Agent status MUST persist across sessions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-003: Agent Status Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - status
+  - persistence
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-014
+  text: A field agent MUST NOT be able to set status to OFF_DUTY while having an active task
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-003: Agent Status Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - status
+  - validation
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-FIELD-AGENT-PORTAL-015
+  text: Break time MUST be tracked when the agent is ON_BREAK
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-003: Agent Status Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - status
+  - time-tracking
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-016
+  text: Agent status MUST affect task assignment and be visible to supervisors
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-003: Agent Status Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - status
+  - assignment
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-017
+  text: Status changes MUST take effect immediately with clear visual feedback and a maintained status history
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-003: Agent Status Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - status
+  - history
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-FIELD-AGENT-PORTAL-018
+  text: The task list MUST show assigned work orders with color-coded priority indicators, due time, location and status badges
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-004: Task List and Assignment'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - tasks
+  - task-list
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-019
+  text: Tasks MUST be ordered by priority with URGENT at top (red), then HIGH (orange), MEDIUM (blue) and LOW (gray)
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-004: Task List and Assignment'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - tasks
+  - priority
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-020
+  text: Overdue tasks MUST display an overdue indicator
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-004: Task List and Assignment'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - tasks
+  - deadline
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-021
+  text: Task details MUST show full description, location with map link, contact information, special instructions and attachments/photos
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-004: Task List and Assignment'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - tasks
+  - details
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-022
+  text: The work order view MUST show request details, citizen information, problem description, location details and previous history
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-005: Work Order Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - work-orders
+  - details
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-023
+  text: A field agent MUST be able to mark a work order as IN_PROGRESS and then COMPLETED
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-005: Work Order Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - work-orders
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-FIELD-AGENT-PORTAL-024
+  text: A field agent MUST be able to add timestamped field notes and upload photos to a work order
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-005: Work Order Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - work-orders
+  - field-notes
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-025
+  text: A field agent MUST be able to request assistance on a work order
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-005: Work Order Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - work-orders
+  - assistance
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-026
+  text: Field updates SHOULD support GPS location tagging and material usage tracking
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-005: Work Order Management'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - work-orders
+  - field-updates
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-027
+  text: Field updates MAY support voice notes where supported
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-005: Work Order Management'
+  component: field-agent-portal
+  priority: low
+  tags:
+  - work-orders
+  - field-updates
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-028
+  text: A field agent MUST be able to check in at start of day and check out at end of day
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - time-tracking
+  - clock-in
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-FIELD-AGENT-PORTAL-029
+  text: The system MUST calculate overtime from clock in/out times
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - time-tracking
+  - overtime
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-030
+  text: Clock in/out SHOULD verify the agent location
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - time-tracking
+  - location
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-031
+  text: A field agent MUST be able to start, pause and resume a timer on a task, and the timer MUST auto-stop on task completion
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - time-tracking
+  - task-timer
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-FIELD-AGENT-PORTAL-032
+  text: The system MUST provide a time summary per task and a daily time report
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - time-tracking
+  - reports
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-033
+  text: A field agent MUST be able to start a break timer, with lunch break tracking and break history
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - time-tracking
+  - breaks
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-034
+  text: The system MUST warn when break limits are exceeded and SHOULD send auto-resume reminders
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - time-tracking
+  - breaks
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-035
+  text: The task timer MUST keep running in the background
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-006: Time Management'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - time-tracking
+  - task-timer
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-036
+  text: A Get directions button MUST open the map application showing the task location
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-007: Location Services'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - location
+  - navigation
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-037
+  text: The system SHOULD calculate distance and optimize routes to tasks
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-007: Location Services'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - location
+  - navigation
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-038
+  text: The system SHOULD track current location, keep location history, apply geofencing for arrival confirmation and share location with dispatch
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-007: Location Services'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - location
+  - tracking
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-039
+  text: The map view SHOULD show all tasks, cluster nearby tasks and allow filtering by priority
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-007: Location Services'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - location
+  - map
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-040
+  text: Location tracking MUST respect privacy controls
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-007: Location Services'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - location
+  - privacy
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-041
+  text: A field agent MUST be able to capture multiple photos, including before/after photos, with automatic timestamps and annotations
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-008: Photo Documentation'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - photos
+  - capture
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-042
+  text: Photo upload MUST compress images, show a progress indicator, generate thumbnails and retry on failure
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-008: Photo Documentation'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - photos
+  - upload
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-043
+  text: Photos taken offline MUST be queued for upload
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-008: Photo Documentation'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - photos
+  - offline
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-044
+  text: A field agent MUST be able to view, delete and caption uploaded photos organized by task, and generate a photo report
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-008: Photo Documentation'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - photos
+  - management
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-045
+  text: A field agent SHOULD be able to message dispatch and receive notifications and priority alerts with read receipts and quick responses
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-009: Communication Tools'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - communication
+  - dispatch
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-046
+  text: A field agent SHOULD be able to call or SMS the citizen with contact history while protecting citizen privacy and honoring do-not-disturb settings
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-009: Communication Tools'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - communication
+  - citizen-contact
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-047
+  text: A field agent SHOULD be able to message other agents, request assistance, share location and send emergency broadcasts
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-009: Communication Tools'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - communication
+  - team
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-048
+  text: Emergency communication features MUST be accessible
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-009: Communication Tools'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - communication
+  - emergency
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-049
+  text: While offline, a field agent MUST be able to view assigned tasks, task details and maps/directions, take photos and add notes
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-010: Offline Mode'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - offline
+  - tasks
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-050
+  text: While offline, the system MUST queue status updates, store photos locally, save time entries, cache task data and preserve field notes
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-010: Offline Mode'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - offline
+  - storage
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-051
+  text: On reconnection the system MUST auto-detect connectivity, upload queued data, resolve conflicts, update the task list and notify of sync
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-010: Offline Mode'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - offline
+  - sync
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-FIELD-AGENT-PORTAL-052
+  text: Offline data MUST NOT be lost
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-010: Offline Mode'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - offline
+  - data-integrity
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-053
+  text: The app MUST launch in under 3 seconds and load tasks in under 2 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Performance Requirements
+  component: field-agent-portal
+  priority: high
+  tags:
+  - performance
+  - mobile
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-054
+  text: GPS accuracy MUST be within 10 meters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Performance Requirements
+  component: field-agent-portal
+  priority: high
+  tags:
+  - performance
+  - location
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-055
+  text: Battery usage MUST be under 10% per hour of active use
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Performance Requirements
+  component: field-agent-portal
+  priority: high
+  tags:
+  - performance
+  - battery
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-056
+  text: The portal MUST work on iPhone 12+ (iOS 14+), Samsung Galaxy S21+ (Android 11+) and iPad/Android tablets
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Device Compatibility
+  component: field-agent-portal
+  priority: high
+  tags:
+  - compatibility
+  - mobile
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-057
+  text: Touch targets MUST be at least 44px
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-011: Mobile Interface'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - mobile
+  - touch
+  - accessibility
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-058
+  text: The mobile interface SHOULD support swipe gestures, pull to refresh, pinch to zoom on maps/photos and long press actions
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-011: Mobile Interface'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - mobile
+  - touch
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-059
+  text: The interface MUST adapt to portrait and landscape orientation with responsive layouts, readable text and no UI overflow
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-011: Mobile Interface'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - mobile
+  - responsive
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-060
+  text: The app SHOULD support hardware back button, app switching, background operation and push notifications
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-011: Mobile Interface'
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - mobile
+  - platform
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-061
+  text: The app MAY support widgets
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-011: Mobile Interface'
+  component: field-agent-portal
+  priority: low
+  tags:
+  - mobile
+  - platform
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-062
+  text: On network errors (lost or slow connection, API failure, timeout) the system MUST degrade gracefully with clear error messages and retry mechanisms
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-012: Error Scenarios'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - error-handling
+  - network
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-063
+  text: When GPS is unavailable, poor or permission is denied, the system MUST fall back to manual location entry
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-012: Error Scenarios'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - error-handling
+  - gps
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-FIELD-AGENT-PORTAL-064
+  text: The system MUST handle data conflicts (task reassigned, status conflicts, time entry overlaps, version mismatches) with recovery options and no data loss
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: 'REQ-AGENT-012: Error Scenarios'
+  component: field-agent-portal
+  priority: high
+  tags:
+  - error-handling
+  - conflicts
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-FIELD-AGENT-PORTAL-065
+  text: Location data MUST be encrypted, and photos and personal information MUST be secured with secure API calls
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Data Protection
+  component: field-agent-portal
+  priority: high
+  tags:
+  - security
+  - privacy
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-066
+  text: The agent SHOULD have privacy controls for location sharing, photo permissions, contact info visibility and break time
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Privacy Controls
+  component: field-agent-portal
+  priority: medium
+  tags:
+  - privacy
+  - settings
+  linked_test_ids: []
+- id: AC-FIELD-AGENT-PORTAL-067
+  text: Dashboard MUST load in under 2 seconds and task list refresh in under 1 second
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Response Times
+  component: field-agent-portal
+  priority: high
+  tags:
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-068
+  text: Status update MUST complete in under 500ms and time entry save in under 300ms
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Response Times
+  component: field-agent-portal
+  priority: high
+  tags:
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-069
+  text: Photo upload MUST complete in under 5 seconds per photo
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Response Times
+  component: field-agent-portal
+  priority: high
+  tags:
+  - performance
+  - photos
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-FIELD-AGENT-PORTAL-070
+  text: The system MUST achieve 99% uptime, photo upload success rate above 95% and location accuracy above 90%
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/field-agent-portal.md
+  source_section: Reliability
+  component: field-agent-portal
+  priority: high
+  tags:
+  - reliability
+  linked_test_ids: []
+  technique_hint: BVA

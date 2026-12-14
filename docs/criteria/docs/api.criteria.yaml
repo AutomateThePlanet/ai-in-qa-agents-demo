@@ -1,0 +1,811 @@
+# Extracted from: docs/api.md
+# Doc hash: 159b6839c47626f6ed349ec1aec828fea8a880ba4805807b799423a4ae886c42
+# Generated at: 2026-12-14T10:55:36.9667948Z
+criteria:
+- id: AC-API-001
+  text: All API requests and responses MUST use the application/json content type unless specified otherwise
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Content Type
+  component: api
+  priority: high
+  tags:
+  - content-type
+  - contract
+  linked_test_ids: []
+- id: AC-API-002
+  text: Protected endpoints MUST require a JWT access token in the Authorization header using the Bearer scheme
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Authentication
+  component: api
+  priority: high
+  tags:
+  - auth
+  - security
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-003
+  text: The access token MUST expire 30 minutes after issue
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Token Lifetime
+  component: api
+  priority: high
+  tags:
+  - auth
+  - token
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-004
+  text: The refresh token MUST expire 7 days after issue
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Token Lifetime
+  component: api
+  priority: high
+  tags:
+  - auth
+  - token
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-005
+  text: The JWT MUST include the userId, email, role, iat and exp claims
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Token Lifetime
+  component: api
+  priority: high
+  tags:
+  - auth
+  - token
+  linked_test_ids: []
+- id: AC-API-006
+  text: 'Successful responses MUST contain success: true, a data object, a correlationId and a timestamp'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Success Response
+  component: api
+  priority: high
+  tags:
+  - response-format
+  - contract
+  linked_test_ids: []
+- id: AC-API-007
+  text: 'Error responses MUST contain success: false, an error object with code, message and field-level details, a correlationId and a timestamp'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Error Response
+  component: api
+  priority: high
+  tags:
+  - response-format
+  - errors
+  linked_test_ids: []
+- id: AC-API-008
+  text: Paginated responses MUST include a pagination object with page, limit, total, totalPages, hasNext and hasPrev
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Pagination Response
+  component: api
+  priority: high
+  tags:
+  - pagination
+  - contract
+  linked_test_ids: []
+- id: AC-API-009
+  text: 'The API MUST map error codes to HTTP statuses: UNAUTHORIZED 401, FORBIDDEN 403, NOT_FOUND 404, VALIDATION_ERROR 400, DUPLICATE_ENTRY 409, RATE_LIMIT_EXCEEDED 429, INTERNAL_ERROR 500, SERVICE_UNAVAILABLE 503'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Error Codes
+  component: api
+  priority: high
+  tags:
+  - errors
+  - http-status
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-010
+  text: POST /api/auth/register MUST create a citizen account with role CITIZEN and return 201 Created with the user and a token
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/register
+  component: api
+  priority: high
+  tags:
+  - auth
+  - registration
+  linked_test_ids: []
+- id: AC-API-011
+  text: Registration MUST reject an email that is not in a valid format or is already registered
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/register
+  component: api
+  priority: high
+  tags:
+  - registration
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-012
+  text: Registration MUST require a password of at least 8 characters containing at least 1 uppercase letter, 1 lowercase letter, 1 number and 1 special character
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/register
+  component: api
+  priority: high
+  tags:
+  - registration
+  - validation
+  - password
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-013
+  text: Registration MAY omit the phone number, but when provided it MUST be in a valid phone format
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/register
+  component: api
+  priority: low
+  tags:
+  - registration
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-014
+  text: POST /api/auth/login MUST return 200 OK with the user, an access token and a refresh token for valid credentials
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/login
+  component: api
+  priority: high
+  tags:
+  - auth
+  - login
+  linked_test_ids: []
+- id: AC-API-015
+  text: POST /api/auth/login MUST return 401 for invalid credentials
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/login
+  component: api
+  priority: high
+  tags:
+  - auth
+  - login
+  - negative
+  linked_test_ids: []
+- id: AC-API-016
+  text: POST /api/auth/login MUST return 423 when the account is locked after too many failed attempts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/login
+  component: api
+  priority: high
+  tags:
+  - auth
+  - login
+  - lockout
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-API-017
+  text: POST /api/auth/refresh MUST return a new access token and refresh token for a valid refresh token
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/refresh
+  component: api
+  priority: high
+  tags:
+  - auth
+  - token
+  linked_test_ids: []
+- id: AC-API-018
+  text: POST /api/auth/logout MUST invalidate the user's tokens and return 200 OK
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/logout
+  component: api
+  priority: high
+  tags:
+  - auth
+  - logout
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-API-019
+  text: POST /api/auth/forgot-password MUST send a password reset email and return 200 OK
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/forgot-password
+  component: api
+  priority: high
+  tags:
+  - auth
+  - password-reset
+  linked_test_ids: []
+- id: AC-API-020
+  text: POST /api/auth/reset-password MUST reset the password using the token from the reset email and return 200 OK
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/auth/reset-password
+  component: api
+  priority: high
+  tags:
+  - auth
+  - password-reset
+  linked_test_ids: []
+- id: AC-API-021
+  text: GET /api/requests MUST support page, limit, status, category, priority, search, sortBy, sortOrder, dateFrom and dateTo query parameters, defaulting to page 1, limit 20, sortBy createdAt and sortOrder desc
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/requests
+  component: api
+  priority: high
+  tags:
+  - requests
+  - filtering
+  - pagination
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-022
+  text: 'GET /api/requests MUST filter results by role: CITIZEN sees only own requests, CLERK and ADMIN see all requests, FIELD_AGENT sees assigned requests, SUPERVISOR sees department requests'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/requests
+  component: api
+  priority: high
+  tags:
+  - requests
+  - authorization
+  - rbac
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-API-023
+  text: GET /api/requests/:id MUST return the request details including location, reporter, assignee, attachments, comments, status history and metadata
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/requests/:id
+  component: api
+  priority: high
+  tags:
+  - requests
+  - details
+  linked_test_ids: []
+- id: AC-API-024
+  text: POST /api/requests MUST create a service request with status SUBMITTED and a generated requestId, returning 201 Created
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests
+  component: api
+  priority: high
+  tags:
+  - requests
+  - create
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-API-025
+  text: Creating a request MUST require a title of 10-200 characters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests
+  component: api
+  priority: high
+  tags:
+  - requests
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-026
+  text: Creating a request MUST require a description of 50-2000 characters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests
+  component: api
+  priority: high
+  tags:
+  - requests
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-027
+  text: Creating a request MUST require a category from the valid enum and a location
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests
+  component: api
+  priority: high
+  tags:
+  - requests
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-028
+  text: PUT /api/requests/:id MUST support partial updates and return 200 OK with the updated fields
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: PUT /api/requests/:id
+  component: api
+  priority: high
+  tags:
+  - requests
+  - update
+  linked_test_ids: []
+- id: AC-API-029
+  text: 'PUT /api/requests/:id MUST enforce role permissions: CITIZEN may update only own draft requests, CLERK may update status, priority and assignment, FIELD_AGENT may update status and add notes, SUPERVISOR and ADMIN have full update access'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: PUT /api/requests/:id
+  component: api
+  priority: high
+  tags:
+  - requests
+  - authorization
+  - rbac
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-API-030
+  text: DELETE /api/requests/:id MUST only delete requests in DRAFT status
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: DELETE /api/requests/:id
+  component: api
+  priority: high
+  tags:
+  - requests
+  - delete
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-API-031
+  text: DELETE /api/requests/:id MUST only be allowed for the request's creator or an ADMIN
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: DELETE /api/requests/:id
+  component: api
+  priority: high
+  tags:
+  - requests
+  - delete
+  - authorization
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-API-032
+  text: POST /api/requests/:id/comments MUST add a comment (public or internal) and return 201 Created with the comment and its author
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests/:id/comments
+  component: api
+  priority: high
+  tags:
+  - comments
+  linked_test_ids: []
+- id: AC-API-033
+  text: POST /api/requests/:id/attachments MUST accept multipart/form-data uploads and return 201 Created with the attachment metadata
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests/:id/attachments
+  component: api
+  priority: high
+  tags:
+  - attachments
+  - upload
+  linked_test_ids: []
+- id: AC-API-034
+  text: Attachment uploads MUST be rejected when the file exceeds 10MB
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests/:id/attachments
+  component: api
+  priority: high
+  tags:
+  - attachments
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-035
+  text: Attachment uploads MUST only allow jpg, png, pdf and docx file types
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests/:id/attachments
+  component: api
+  priority: high
+  tags:
+  - attachments
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-036
+  text: A service request MUST NOT have more than 5 attachments
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/requests/:id/attachments
+  component: api
+  priority: high
+  tags:
+  - attachments
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-037
+  text: GET /api/users MUST be restricted to ADMIN and support page, limit, role and search filters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/users
+  component: api
+  priority: high
+  tags:
+  - users
+  - authorization
+  linked_test_ids: []
+- id: AC-API-038
+  text: GET /api/users/:id MUST return the user's details
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/users/:id
+  component: api
+  priority: high
+  tags:
+  - users
+  linked_test_ids: []
+- id: AC-API-039
+  text: PUT /api/users/:id MUST allow users to update their own profile but MUST NOT allow them to change their own role
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: PUT /api/users/:id
+  component: api
+  priority: high
+  tags:
+  - users
+  - authorization
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-API-040
+  text: PUT /api/users/:id MUST allow ADMIN to update any user including role
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: PUT /api/users/:id
+  component: api
+  priority: high
+  tags:
+  - users
+  - authorization
+  linked_test_ids: []
+- id: AC-API-041
+  text: DELETE /api/users/:id MUST deactivate the user account and be restricted to ADMIN
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: DELETE /api/users/:id
+  component: api
+  priority: high
+  tags:
+  - users
+  - authorization
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-API-042
+  text: GET /api/reports/dashboard MUST return summary statistics and breakdowns by status, category, priority and daily trends, filterable by dateFrom, dateTo and department
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/reports/dashboard
+  component: api
+  priority: high
+  tags:
+  - reports
+  linked_test_ids: []
+- id: AC-API-043
+  text: GET /api/reports/performance MUST return agent and department performance metrics, filterable by date range and groupable by agent, department or category
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/reports/performance
+  component: api
+  priority: high
+  tags:
+  - reports
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-044
+  text: POST /api/reports/export MUST return a download URL and an expiry time for the exported report
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/reports/export
+  component: api
+  priority: high
+  tags:
+  - reports
+  - export
+  linked_test_ids: []
+- id: AC-API-045
+  text: GET /api/admin/feature-flags MUST return all feature flags with name, description, enabled state, type and value
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/admin/feature-flags
+  component: api
+  priority: high
+  tags:
+  - admin
+  - feature-flags
+  linked_test_ids: []
+- id: AC-API-046
+  text: PUT /api/admin/feature-flags/:name MUST update the flag's enabled state and value and return the updated flag
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: PUT /api/admin/feature-flags/:name
+  component: api
+  priority: high
+  tags:
+  - admin
+  - feature-flags
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-API-047
+  text: GET /api/admin/audit-logs MUST return paginated audit log entries filterable by action, userId and date range
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/admin/audit-logs
+  component: api
+  priority: high
+  tags:
+  - admin
+  - audit
+  linked_test_ids: []
+- id: AC-API-048
+  text: POST /api/admin/generate-test-data MUST only be available in the QA environment
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/admin/generate-test-data
+  component: api
+  priority: high
+  tags:
+  - admin
+  - test-data
+  - environment
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-049
+  text: POST /api/admin/generate-test-data MUST create the requested number of test records and return 201 Created with a summary
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: POST /api/admin/generate-test-data
+  component: api
+  priority: high
+  tags:
+  - admin
+  - test-data
+  linked_test_ids: []
+- id: AC-API-050
+  text: GET /api/search MUST search across requests and/or users according to the type parameter (requests/users/all) and return matches with score and total results
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/search
+  component: api
+  priority: high
+  tags:
+  - search
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-API-051
+  text: GET /api/files/:id MUST return the file as an attachment with a Content-Type matching the file type
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/files/:id
+  component: api
+  priority: high
+  tags:
+  - files
+  - download
+  linked_test_ids: []
+- id: AC-API-052
+  text: DELETE /api/files/:id MUST delete the file attachment and return 200 OK
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: DELETE /api/files/:id
+  component: api
+  priority: high
+  tags:
+  - files
+  linked_test_ids: []
+- id: AC-API-053
+  text: GET /api/health MUST return the system status, version and the status of the database, redis and email services without authentication
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/health
+  component: api
+  priority: high
+  tags:
+  - health
+  linked_test_ids: []
+- id: AC-API-054
+  text: GET /api/health/detailed MUST be restricted to ADMIN and return detailed service and system metrics
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: GET /api/health/detailed
+  component: api
+  priority: high
+  tags:
+  - health
+  - authorization
+  linked_test_ids: []
+- id: AC-API-055
+  text: WebSocket connections MUST authenticate with a JWT token
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Connection
+  component: api
+  priority: high
+  tags:
+  - websocket
+  - auth
+  linked_test_ids: []
+- id: AC-API-056
+  text: The server MUST emit a request:updated event when a request is updated and a request:commented event when a comment is added
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Events
+  component: api
+  priority: high
+  tags:
+  - websocket
+  - events
+  linked_test_ids: []
+- id: AC-API-057
+  text: The server MUST emit personal notification events to the affected user, such as REQUEST_ASSIGNED
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Events
+  component: api
+  priority: high
+  tags:
+  - websocket
+  - notifications
+  linked_test_ids: []
+- id: AC-API-058
+  text: 'The API MUST enforce rate limits per window: Authentication 5/1 min, Read (GET) 100/1 min, Write (POST/PUT) 50/1 min, File Upload 10/5 min, Reports 10/1 min'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Limits by Endpoint Type
+  component: api
+  priority: high
+  tags:
+  - rate-limiting
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-059
+  text: Responses MUST include X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset headers
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Rate Limit Headers
+  component: api
+  priority: high
+  tags:
+  - rate-limiting
+  - headers
+  linked_test_ids: []
+- id: AC-API-060
+  text: When a rate limit is exceeded the API MUST return 429 with error code RATE_LIMIT_EXCEEDED and a retryAfter value
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Rate Limit Exceeded Response
+  component: api
+  priority: high
+  tags:
+  - rate-limiting
+  - errors
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-API-061
+  text: Webhooks MUST be sent for request.created, request.updated, request.completed, user.registered and system.alert events with event, timestamp, data and signature
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Webhook Configuration
+  component: api
+  priority: high
+  tags:
+  - webhooks
+  linked_test_ids: []
+- id: AC-API-062
+  text: Webhook payloads MUST carry an HMAC signature for validation
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Webhook Security
+  component: api
+  priority: high
+  tags:
+  - webhooks
+  - security
+  linked_test_ids: []
+- id: AC-API-063
+  text: Failed webhook deliveries MUST be retried with exponential backoff and moved to a dead letter queue when retries are exhausted
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Webhook Security
+  component: api
+  priority: high
+  tags:
+  - webhooks
+  - reliability
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-API-064
+  text: Swagger documentation MUST be available at /api-docs
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Swagger Documentation
+  component: api
+  priority: high
+  tags:
+  - docs
+  linked_test_ids: []
+- id: AC-API-065
+  text: A Postman collection MUST be downloadable from /api/postman-collection
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/api.md
+  source_section: Postman Collection
+  component: api
+  priority: high
+  tags:
+  - docs
+  linked_test_ids: []

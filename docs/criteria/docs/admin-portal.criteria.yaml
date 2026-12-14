@@ -1,0 +1,1106 @@
+# Extracted from: docs/admin-portal.md
+# Doc hash: 6bf6e8f5585b9cbc5892dd2f9ecb9ad9fb894733c6c978d305237e8c5d26e54a
+# Generated at: 2026-12-14T10:54:19.6778369Z
+criteria:
+- id: AC-ADMIN-PORTAL-001
+  text: The system MUST allow an admin to log in with valid admin credentials (admin@city.gov / password123)
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: high
+  tags:
+  - authentication
+  - admin
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-002
+  text: The system MUST require multi-factor authentication for admin login when MFA is enabled
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: high
+  tags:
+  - authentication
+  - security
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-003
+  text: The system MUST grant an authenticated admin super user privileges with full system access
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: high
+  tags:
+  - authorization
+  - admin
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-004
+  text: All menu items MUST be visible to an admin user
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: high
+  tags:
+  - authorization
+  - navigation
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-005
+  text: An admin MAY impersonate other users
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: low
+  tags:
+  - authorization
+  - impersonation
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-006
+  text: The system MUST deny access to admin functionality for non-admin users
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: high
+  tags:
+  - authorization
+  - security
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-007
+  text: The system MUST restrict admin access to whitelisted IP addresses when IP whitelisting is configured
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: high
+  tags:
+  - security
+  - access-control
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-008
+  text: Admin sessions MUST use a stricter session timeout than other roles
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: high
+  tags:
+  - security
+  - session
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-009
+  text: The system SHOULD raise alerts on suspicious admin activity
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: medium
+  tags:
+  - security
+  - monitoring
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-010
+  text: The system SHOULD provide emergency access procedures for admins
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-001: Admin Login and Super Access'
+  component: admin-portal
+  priority: medium
+  tags:
+  - security
+  - emergency
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-011
+  text: The admin portal MUST display testing flags grouped into Bug Simulation, Feature Toggle, Performance Testing, Testing Mode and Master Control categories
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - ui
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-012
+  text: The admin portal MUST display all flags with their descriptions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - ui
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-013
+  text: An admin MUST be able to toggle an individual flag on and off, and the change MUST take effect immediately
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-014
+  text: An admin MUST be able to search flags by name or category
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - search
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-015
+  text: An admin MUST be able to filter flags by impact level (HIGH, MEDIUM, LOW)
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - filter
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-016
+  text: The admin portal MUST display flag statistics that update in real time when flags change
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - statistics
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-017
+  text: The Master Control flag MUST enable or disable all testing flags at once
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - master-control
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-018
+  text: An admin MUST be able to override individual flags independently of the Master Control flag
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - master-control
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-019
+  text: The Master Control MUST provide an emergency shutdown that disables all testing flags
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - emergency
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-020
+  text: Toggling flags MUST NOT cause system instability
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-002: Feature Flag Configuration'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-flags
+  - stability
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-021
+  text: When API_Random500 is enabled, the API MUST return random server errors (HTTP 500) on approximately 5% of requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - api
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-022
+  text: When API_SlowRequests is enabled, approximately 10% of API requests MUST respond slowly
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-023
+  text: When API_UploadIntermittentFail is enabled, approximately 20% of uploads MUST fail
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - upload
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-024
+  text: When DB_ConnectionTimeout is enabled, approximately 2% of database queries MUST time out
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - database
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-025
+  text: When UI_WrongDefaultSort is enabled, lists MUST use an incorrect default sort order
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - ui
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-026
+  text: When UI_BrokenPagination is enabled, pagination MUST exhibit simulated defects
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - ui
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-027
+  text: When UI_MissingTranslations is enabled, the UI MUST show missing translations
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - i18n
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-028
+  text: When UI_LayoutShift is enabled, the UI MUST exhibit simulated CSS layout shifts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - ui
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-029
+  text: When Auth_SessionExpireEarly is enabled, user sessions MUST expire after 5 minutes
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - session
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-030
+  text: When Auth_RandomLogout is enabled, users MUST be randomly logged out
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - authentication
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-031
+  text: When Auth_SlowLogin is enabled, authentication MUST be delayed
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - authentication
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-032
+  text: When Auth_TokenRefreshFail is enabled, token refresh MUST fail
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - authentication
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-033
+  text: Bug simulation flags MUST be easy to reset to their disabled state, and the system MUST remain stable while they are active
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-003: Bug Simulation Flags'
+  component: admin-portal
+  priority: high
+  tags:
+  - bug-simulation
+  - stability
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-034
+  text: Enabling a feature toggle (FEATURE_AdvancedSearch, FEATURE_BulkOperations, FEATURE_AIAssistant, FEATURE_DarkMode, FEATURE_MobileOptimized) MUST enable the corresponding feature, and disabling it MUST disable the feature
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-004: Feature Toggle Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-toggles
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-035
+  text: The system MUST respect parent-child dependencies between flags
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-004: Feature Toggle Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-toggles
+  - dependencies
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-036
+  text: The system MUST warn the admin when conflicting or incompatible flags are enabled together
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-004: Feature Toggle Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-toggles
+  - dependencies
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-037
+  text: The system MUST enforce required flag combinations
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-004: Feature Toggle Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-toggles
+  - dependencies
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-038
+  text: The admin MUST be able to apply flag presets (Chaos Testing, Performance Testing, New User Experience, Mobile Testing), and each preset MUST set its flags correctly
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-004: Feature Toggle Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - feature-toggles
+  - presets
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-039
+  text: An admin MUST be able to create, view, edit and deactivate or delete users
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: high
+  tags:
+  - user-management
+  - crud
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-040
+  text: An admin SHOULD be able to perform bulk user operations
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: medium
+  tags:
+  - user-management
+  - bulk
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-041
+  text: An admin MUST be able to assign and change user roles (CITIZEN, CLERK, AGENT, SUPERVISOR, ADMIN), and role changes MUST take effect immediately
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: high
+  tags:
+  - user-management
+  - roles
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-042
+  text: The system MAY support multiple roles per user, role inheritance and custom permissions
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: low
+  tags:
+  - user-management
+  - roles
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-043
+  text: An admin MUST be able to search users by name or email
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: high
+  tags:
+  - user-management
+  - search
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-044
+  text: An admin MUST be able to filter users by role, status (active/inactive) and department
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: high
+  tags:
+  - user-management
+  - filter
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-045
+  text: An admin MUST be able to sort the user list by various criteria
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: high
+  tags:
+  - user-management
+  - sort
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-046
+  text: Permissions MUST be enforced according to the user's assigned role
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-005: User Administration'
+  component: admin-portal
+  priority: high
+  tags:
+  - user-management
+  - authorization
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-047
+  text: An admin MUST be able to assign staff to departments, teams, reporting hierarchy, skills and schedules
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-006: Staff Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - staff-management
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-048
+  text: An admin MUST be able to view a permissions grid and grant or revoke permissions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-006: Staff Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - staff-management
+  - permissions
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-049
+  text: An admin SHOULD be able to apply permission templates and bulk permission updates
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-006: Staff Management'
+  component: admin-portal
+  priority: medium
+  tags:
+  - staff-management
+  - permissions
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-050
+  text: An admin MUST be able to reset passwords, unlock accounts and force logout users
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-006: Staff Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - staff-management
+  - accounts
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-051
+  text: The system MUST maintain and display login history and active sessions for each account
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-006: Staff Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - staff-management
+  - sessions
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-052
+  text: An admin MUST be able to view database statistics
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-007: Database Operations'
+  component: admin-portal
+  priority: high
+  tags:
+  - database
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-053
+  text: Admin database queries MUST be read-only
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-007: Database Operations'
+  component: admin-portal
+  priority: high
+  tags:
+  - database
+  - security
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-054
+  text: An admin MUST be able to export data and import test data, with imported data validated
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-007: Database Operations'
+  component: admin-portal
+  priority: high
+  tags:
+  - database
+  - import-export
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-055
+  text: An admin MUST be able to create, schedule, verify and restore backups, including partial restore
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-007: Database Operations'
+  component: admin-portal
+  priority: high
+  tags:
+  - database
+  - backup
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-056
+  text: An admin MUST be able to seed, generate, clean test data, reset sequences and anonymize data
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-007: Database Operations'
+  component: admin-portal
+  priority: high
+  tags:
+  - database
+  - test-data
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-057
+  text: Database operations MUST NOT corrupt data
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-007: Database Operations'
+  component: admin-portal
+  priority: high
+  tags:
+  - database
+  - integrity
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-058
+  text: 'An admin MUST be able to configure global settings: system name and branding, default language, time zone, date/time formats and currency'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-008: System Settings'
+  component: admin-portal
+  priority: high
+  tags:
+  - system-settings
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-059
+  text: An admin MUST be able to configure SMTP settings, email templates, notification rules and the email queue, and send a test email
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-008: System Settings'
+  component: admin-portal
+  priority: high
+  tags:
+  - system-settings
+  - email
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-060
+  text: An admin MUST be able to configure API rate limiting, CORS, API keys, webhooks and external integrations
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-008: System Settings'
+  component: admin-portal
+  priority: high
+  tags:
+  - system-settings
+  - api
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-061
+  text: System setting changes MUST apply correctly and MUST be logged
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-008: System Settings'
+  component: admin-portal
+  priority: high
+  tags:
+  - system-settings
+  - audit
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-062
+  text: 'The admin portal MUST display performance metrics: CPU usage, memory utilization, database performance, API response times and error rates'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-009: System Monitoring'
+  component: admin-portal
+  priority: high
+  tags:
+  - monitoring
+  - performance
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-063
+  text: 'The admin portal MUST display usage analytics: active users, request statistics, feature usage, browser statistics and geographic distribution'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-009: System Monitoring'
+  component: admin-portal
+  priority: high
+  tags:
+  - monitoring
+  - analytics
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-064
+  text: The admin portal MUST display health checks for services, database connectivity, external services, queues and cache
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-009: System Monitoring'
+  component: admin-portal
+  priority: high
+  tags:
+  - monitoring
+  - health
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-065
+  text: Monitoring metrics MUST be accurate, update in real time, and historical data MUST be available
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-009: System Monitoring'
+  component: admin-portal
+  priority: high
+  tags:
+  - monitoring
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-066
+  text: Monitoring alerts MUST be functional
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-009: System Monitoring'
+  component: admin-portal
+  priority: high
+  tags:
+  - monitoring
+  - alerts
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-067
+  text: The system MUST log all admin actions, user modifications, configuration changes, data access and security events
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-010: Audit Trail'
+  component: admin-portal
+  priority: high
+  tags:
+  - audit
+  - logging
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-068
+  text: The admin portal MUST provide user activity, configuration change history, security audit, compliance and access log reports
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-010: Audit Trail'
+  component: admin-portal
+  priority: high
+  tags:
+  - audit
+  - reports
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-069
+  text: An admin MUST be able to view, search, filter and export logs
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-010: Audit Trail'
+  component: admin-portal
+  priority: high
+  tags:
+  - audit
+  - logs
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-070
+  text: The system MUST apply configurable log retention policies
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-010: Audit Trail'
+  component: admin-portal
+  priority: high
+  tags:
+  - audit
+  - retention
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-071
+  text: The admin MUST be able to toggle maintenance mode
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-011: Crisis Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - emergency
+  - maintenance
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-072
+  text: During emergency shutdown the system MUST disable all logins, freeze data changes, send emergency notifications and lock down the system
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-011: Crisis Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - emergency
+  - lockdown
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-073
+  text: 'The admin MUST be able to perform recovery procedures: system restart, service recovery, data recovery, session cleanup and cache clearing'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-011: Crisis Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - emergency
+  - recovery
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-074
+  text: The admin MUST be able to roll back configuration, database, feature flags, user permissions and system state
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-011: Crisis Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - emergency
+  - rollback
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-ADMIN-PORTAL-075
+  text: Emergency procedures MUST NOT cause data loss
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-011: Crisis Management'
+  component: admin-portal
+  priority: high
+  tags:
+  - emergency
+  - integrity
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-076
+  text: Admin endpoints MUST be accessible only to admin users
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Access Control
+  component: admin-portal
+  priority: high
+  tags:
+  - security
+  - authorization
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-077
+  text: Sensitive data and PII MUST be protected, encrypted as required, and sanitized in logs
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Data Protection
+  component: admin-portal
+  priority: high
+  tags:
+  - security
+  - privacy
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-078
+  text: Backups MUST be stored securely
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Data Protection
+  component: admin-portal
+  priority: high
+  tags:
+  - security
+  - backup
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-079
+  text: Flag toggle MUST complete in under 500ms
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Response Times
+  component: admin-portal
+  priority: high
+  tags:
+  - performance
+  - feature-flags
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-080
+  text: User search MUST complete in under 1 second
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Response Times
+  component: admin-portal
+  priority: high
+  tags:
+  - performance
+  - search
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-081
+  text: Report generation MUST complete in under 5 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Response Times
+  component: admin-portal
+  priority: high
+  tags:
+  - performance
+  - reports
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-082
+  text: System statistics MUST be displayed in real time
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Response Times
+  component: admin-portal
+  priority: high
+  tags:
+  - performance
+  - monitoring
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-083
+  text: The admin portal MUST provide 99.99% uptime
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: Reliability
+  component: admin-portal
+  priority: high
+  tags:
+  - reliability
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-ADMIN-PORTAL-084
+  text: The system MUST validate settings and reject invalid configuration with a clear error message
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-012: Error Scenarios'
+  component: admin-portal
+  priority: high
+  tags:
+  - error-handling
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-085
+  text: The system MUST detect and report conflicting flags and permission conflicts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-012: Error Scenarios'
+  component: admin-portal
+  priority: high
+  tags:
+  - error-handling
+  - conflicts
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-086
+  text: On backup, restore, user operation, database or service failure, the system MUST show a clear error message and log the error
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-012: Error Scenarios'
+  component: admin-portal
+  priority: high
+  tags:
+  - error-handling
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-ADMIN-PORTAL-087
+  text: On failed operations the system SHOULD automatically roll back and MUST allow manual recovery
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-012: Error Scenarios'
+  component: admin-portal
+  priority: medium
+  tags:
+  - error-handling
+  - recovery
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-ADMIN-PORTAL-088
+  text: The system SHOULD send support notifications on operation failures
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-012: Error Scenarios'
+  component: admin-portal
+  priority: medium
+  tags:
+  - error-handling
+  - notifications
+  linked_test_ids: []
+- id: AC-ADMIN-PORTAL-089
+  text: The system MUST remain stable and preserve the audit trail when errors occur
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/admin-portal.md
+  source_section: 'REQ-ADMIN-012: Error Scenarios'
+  component: admin-portal
+  priority: high
+  tags:
+  - error-handling
+  - stability
+  linked_test_ids: []

@@ -1,0 +1,1298 @@
+# Extracted from: docs/user-requirements.md
+# Doc hash: d4cdbd8b34ca98683d0a50af7bd3caf73d50f41fe39c4897a2e3ebcb58ae7817
+# Generated at: 2026-12-14T11:00:53.9670416Z
+criteria:
+- id: AC-USER-REQUIREMENTS-001
+  text: Citizens MUST be able to submit service requests through a multi-step wizard that displays a progress indicator
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - request-submission
+  - wizard
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-USER-REQUIREMENTS-002
+  text: The request form MUST require selection of a category from Roads, Parks, Utilities, Waste, or Public Safety
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - request-submission
+  - category
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-003
+  text: The request form MUST provide location input with map integration
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - request-submission
+  - location
+  - map
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-004
+  text: The request description MUST support rich text and MUST be limited to 2000 characters
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - request-submission
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-005
+  text: A service request MUST allow at most 5 file attachments
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - attachments
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-006
+  text: Each attached file MUST NOT exceed 10MB
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - attachments
+  - validation
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-007
+  text: Attachments MUST be limited to the supported formats JPG, PNG, PDF, and DOCX; other formats MUST be rejected
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - attachments
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-008
+  text: The request form MUST validate the contact information entered
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - request-submission
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-009
+  text: Citizens MUST be able to save a request as a draft and resume it later
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - request-submission
+  - draft
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-010
+  text: The system MUST send a confirmation receipt via email after a request is submitted
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.1 Request Submission
+  component: user-requirements
+  priority: high
+  tags:
+  - request-submission
+  - email
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-011
+  text: Users MUST be able to track the status of their submitted requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.2 Request Tracking
+  component: user-requirements
+  priority: high
+  tags:
+  - tracking
+  - status
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-012
+  text: Requests MUST follow the status workflow DRAFT → SUBMITTED → IN_REVIEW → ASSIGNED → IN_PROGRESS → COMPLETED → CLOSED
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.2 Request Tracking
+  component: user-requirements
+  priority: high
+  tags:
+  - tracking
+  - workflow
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-USER-REQUIREMENTS-013
+  text: A request MUST be CLOSED only after verification of the COMPLETED work
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.2 Request Tracking
+  component: user-requirements
+  priority: high
+  tags:
+  - workflow
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-USER-REQUIREMENTS-014
+  text: City staff MUST be able to review requests in a split-view interface
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.3 Request Processing
+  component: user-requirements
+  priority: high
+  tags:
+  - processing
+  - clerk
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-015
+  text: City staff MUST be able to update request status using quick actions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.3 Request Processing
+  component: user-requirements
+  priority: high
+  tags:
+  - processing
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-USER-REQUIREMENTS-016
+  text: City staff MUST be able to assign requests to departments or agents
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.3 Request Processing
+  component: user-requirements
+  priority: high
+  tags:
+  - processing
+  - assignment
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-017
+  text: City staff MUST be able to set request priority to Low, Medium, High, or Urgent
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.3 Request Processing
+  component: user-requirements
+  priority: high
+  tags:
+  - processing
+  - priority
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-018
+  text: City staff MUST be able to add internal notes and comments to a request
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.3 Request Processing
+  component: user-requirements
+  priority: high
+  tags:
+  - processing
+  - comments
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-019
+  text: The system MUST detect duplicate requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.3 Request Processing
+  component: user-requirements
+  priority: high
+  tags:
+  - processing
+  - duplicates
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-020
+  text: City staff MUST be able to perform batch operations on multiple requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR1.3 Request Processing
+  component: user-requirements
+  priority: high
+  tags:
+  - processing
+  - batch
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-021
+  text: CITIZEN users MUST be able to view only their own requests and submit requests, and MUST NOT be able to process, assign, access reports, or access admin functions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.1 Role-Based Access Control
+  component: user-requirements
+  priority: high
+  tags:
+  - rbac
+  - citizen
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-022
+  text: CLERK users MUST be able to view all requests, submit, process, and assign, and MUST NOT access reports or admin functions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.1 Role-Based Access Control
+  component: user-requirements
+  priority: high
+  tags:
+  - rbac
+  - clerk
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-023
+  text: FIELD_AGENT users MUST be able to view only assigned requests, submit, and process, and MUST NOT assign, access reports, or access admin functions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.1 Role-Based Access Control
+  component: user-requirements
+  priority: high
+  tags:
+  - rbac
+  - field-agent
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-024
+  text: SUPERVISOR users MUST be able to view department requests, submit, process, assign, and access reports, and MUST NOT access admin functions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.1 Role-Based Access Control
+  component: user-requirements
+  priority: high
+  tags:
+  - rbac
+  - supervisor
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-025
+  text: ADMIN users MUST be able to view all requests and have submit, process, assign, reports, and admin permissions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.1 Role-Based Access Control
+  component: user-requirements
+  priority: high
+  tags:
+  - rbac
+  - admin
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-026
+  text: The system MUST authenticate users with email and password using JWT tokens
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.2 Authentication
+  component: user-requirements
+  priority: high
+  tags:
+  - authentication
+  - security
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-027
+  text: Passwords MUST be at least 8 characters long
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.2 Authentication
+  component: user-requirements
+  priority: high
+  tags:
+  - authentication
+  - password
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-028
+  text: Passwords MUST contain at least one uppercase letter, one lowercase letter, one number, and one special character
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.2 Authentication
+  component: user-requirements
+  priority: high
+  tags:
+  - authentication
+  - password
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-029
+  text: User sessions MUST time out after 30 minutes of inactivity
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.2 Authentication
+  component: user-requirements
+  priority: high
+  tags:
+  - authentication
+  - session
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-030
+  text: The system MUST provide a Remember me option that keeps the user signed in for 7 days
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.2 Authentication
+  component: user-requirements
+  priority: high
+  tags:
+  - authentication
+  - session
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-031
+  text: Users MUST be able to reset their password via email
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.2 Authentication
+  component: user-requirements
+  priority: high
+  tags:
+  - authentication
+  - password-reset
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-032
+  text: Accounts MUST be locked after 5 failed login attempts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR2.2 Authentication
+  component: user-requirements
+  priority: high
+  tags:
+  - authentication
+  - security
+  - lockout
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-033
+  text: Users MUST be able to perform full-text search across request title and description
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR3.1 Advanced Search
+  component: user-requirements
+  priority: high
+  tags:
+  - search
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-034
+  text: Users MUST be able to filter requests by status (multi-select), category, priority, date range, department, assigned agent, and location/area
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR3.1 Advanced Search
+  component: user-requirements
+  priority: high
+  tags:
+  - search
+  - filtering
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-035
+  text: Users MUST be able to sort requests by date created/updated, priority, status, and category
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR3.1 Advanced Search
+  component: user-requirements
+  priority: high
+  tags:
+  - search
+  - sorting
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-036
+  text: Users MUST be able to save their search preferences
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR3.1 Advanced Search
+  component: user-requirements
+  priority: high
+  tags:
+  - search
+  - preferences
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-037
+  text: Users MUST be able to export search results to CSV
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR3.1 Advanced Search
+  component: user-requirements
+  priority: high
+  tags:
+  - search
+  - export
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-038
+  text: The system MUST send automated email notifications on request submission, status change, assignment to an agent, request completion, additional information required, and staff comment added
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR4.1 Email Notifications
+  component: user-requirements
+  priority: high
+  tags:
+  - notifications
+  - email
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-039
+  text: Each request SHOULD have a threaded comment communication thread
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR4.2 In-App Messaging
+  component: user-requirements
+  priority: medium
+  tags:
+  - messaging
+  - comments
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-040
+  text: In-app messaging SHOULD support @mentions for staff
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR4.2 In-App Messaging
+  component: user-requirements
+  priority: medium
+  tags:
+  - messaging
+  - mentions
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-041
+  text: In-app comments SHOULD support rich text formatting and file attachments
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR4.2 In-App Messaging
+  component: user-requirements
+  priority: medium
+  tags:
+  - messaging
+  - attachments
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-042
+  text: In-app messaging SHOULD provide read receipts
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR4.2 In-App Messaging
+  component: user-requirements
+  priority: medium
+  tags:
+  - messaging
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-043
+  text: The system SHOULD send an email digest of unread messages
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR4.2 In-App Messaging
+  component: user-requirements
+  priority: medium
+  tags:
+  - messaging
+  - email
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-044
+  text: 'The dashboard MUST display real-time metrics: total requests by status, average resolution time, requests by category (pie chart), trending issues (heat map), agent performance metrics, SLA compliance rate, and citizen satisfaction scores'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR5.1 Dashboard
+  component: user-requirements
+  priority: high
+  tags:
+  - dashboard
+  - analytics
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-045
+  text: The system SHOULD provide performance reports by agent/department, category analysis, geographic distribution, time-based trend analysis, and quality review reports
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR5.2 Reports
+  component: user-requirements
+  priority: medium
+  tags:
+  - reports
+  - analytics
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-046
+  text: The system SHOULD provide a custom report builder
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR5.2 Reports
+  component: user-requirements
+  priority: medium
+  tags:
+  - reports
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-047
+  text: All screens MUST have responsive layouts with touch-optimized controls for mobile devices
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR6.1 Responsive Web Design
+  component: user-requirements
+  priority: high
+  tags:
+  - mobile
+  - responsive
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-048
+  text: The system MUST support mobile-friendly file upload with camera integration for photos
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR6.1 Responsive Web Design
+  component: user-requirements
+  priority: high
+  tags:
+  - mobile
+  - attachments
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-049
+  text: The system MUST provide offline capability for critical functions on mobile
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR6.1 Responsive Web Design
+  component: user-requirements
+  priority: high
+  tags:
+  - mobile
+  - offline
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-050
+  text: The system MUST support GPS integration for location
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: FR6.1 Responsive Web Design
+  component: user-requirements
+  priority: high
+  tags:
+  - mobile
+  - location
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-051
+  text: Pages MUST load in less than 3 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR1: Performance'
+  component: user-requirements
+  priority: high
+  tags:
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-052
+  text: API responses MUST complete in less than 500ms for 95% of requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR1: Performance'
+  component: user-requirements
+  priority: high
+  tags:
+  - performance
+  - api
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-053
+  text: The system MUST support 1000 concurrent users
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR1: Performance'
+  component: user-requirements
+  priority: high
+  tags:
+  - performance
+  - load
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-054
+  text: The system SHOULD use image optimization and lazy loading and a CDN for static assets
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR1: Performance'
+  component: user-requirements
+  priority: medium
+  tags:
+  - performance
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-055
+  text: All traffic MUST be encrypted using HTTPS
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR2: Security'
+  component: user-requirements
+  priority: high
+  tags:
+  - security
+  - transport
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-056
+  text: The system MUST comply with the OWASP Top 10
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR2: Security'
+  component: user-requirements
+  priority: high
+  tags:
+  - security
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-057
+  text: The system MUST validate and sanitize all input to prevent SQL injection and XSS
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR2: Security'
+  component: user-requirements
+  priority: high
+  tags:
+  - security
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-058
+  text: The system MUST use CSRF tokens
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR2: Security'
+  component: user-requirements
+  priority: high
+  tags:
+  - security
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-059
+  text: The system MUST rate limit to 100 requests per minute per user
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR2: Security'
+  component: user-requirements
+  priority: high
+  tags:
+  - security
+  - rate-limiting
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-060
+  text: The system MUST write audit logs for all actions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR2: Security'
+  component: user-requirements
+  priority: high
+  tags:
+  - security
+  - audit
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-061
+  text: The system MUST meet a 99.9% uptime SLA
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR3: Availability'
+  component: user-requirements
+  priority: high
+  tags:
+  - availability
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-062
+  text: The system MUST perform automated backups every 6 hours
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR3: Availability'
+  component: user-requirements
+  priority: high
+  tags:
+  - availability
+  - backup
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-063
+  text: The system MUST degrade gracefully when non-critical features fail
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR3: Availability'
+  component: user-requirements
+  priority: high
+  tags:
+  - availability
+  - resilience
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-064
+  text: The system MUST expose health monitoring endpoints and automatically alert on failures
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR3: Availability'
+  component: user-requirements
+  priority: high
+  tags:
+  - availability
+  - monitoring
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-065
+  text: The system MUST have a disaster recovery plan
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR3: Availability'
+  component: user-requirements
+  priority: high
+  tags:
+  - availability
+  - disaster-recovery
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-066
+  text: The user interface MUST comply with WCAG 2.1 AA
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR4: Usability'
+  component: user-requirements
+  priority: high
+  tags:
+  - accessibility
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-067
+  text: The system MUST support English, Spanish, and Bulgarian languages
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR4: Usability'
+  component: user-requirements
+  priority: high
+  tags:
+  - usability
+  - i18n
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-068
+  text: The system MUST provide contextual help and tooltips
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR4: Usability'
+  component: user-requirements
+  priority: high
+  tags:
+  - usability
+  - help
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-069
+  text: The system MUST support keyboard navigation and screen readers
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR4: Usability'
+  component: user-requirements
+  priority: high
+  tags:
+  - accessibility
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-070
+  text: The system MUST provide a user onboarding tour
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR4: Usability'
+  component: user-requirements
+  priority: high
+  tags:
+  - usability
+  - onboarding
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-071
+  text: Error messages MUST be clear and state the action the user should take
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR4: Usability'
+  component: user-requirements
+  priority: high
+  tags:
+  - usability
+  - errors
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-072
+  text: The system SHOULD support horizontal scaling, load balancing, and Redis caching
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR5: Scalability'
+  component: user-requirements
+  priority: medium
+  tags:
+  - scalability
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-073
+  text: The system SHOULD use a message queue for asynchronous operations
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR5: Scalability'
+  component: user-requirements
+  priority: medium
+  tags:
+  - scalability
+  - async
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-074
+  text: The API MUST have comprehensive documentation
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR6: Maintainability'
+  component: user-requirements
+  priority: high
+  tags:
+  - maintainability
+  - api
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-075
+  text: Code coverage MUST be greater than 80%
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR6: Maintainability'
+  component: user-requirements
+  priority: high
+  tags:
+  - maintainability
+  - testing
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-076
+  text: The system MUST support feature flags for gradual rollout
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'NFR6: Maintainability'
+  component: user-requirements
+  priority: high
+  tags:
+  - maintainability
+  - feature-flags
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-077
+  text: Email notifications MUST be sent through SMTP integration using managed templates
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR1: Email Service'
+  component: user-requirements
+  priority: high
+  tags:
+  - integration
+  - email
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-078
+  text: The email service MUST handle bounces and unsubscribe requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR1: Email Service'
+  component: user-requirements
+  priority: high
+  tags:
+  - integration
+  - email
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-079
+  text: Fee-based services MAY be paid through a payment gateway that is PCI DSS compliant, supports multiple payment methods, and generates receipts
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR2: Payment Gateway (Future)'
+  component: user-requirements
+  priority: low
+  tags:
+  - integration
+  - payment
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-080
+  text: The system MUST integrate a GIS map for location selection and validate addresses
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR3: GIS System'
+  component: user-requirements
+  priority: high
+  tags:
+  - integration
+  - gis
+  - location
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-081
+  text: The system MUST enforce service area boundaries for request locations
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR3: GIS System'
+  component: user-requirements
+  priority: high
+  tags:
+  - integration
+  - gis
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-082
+  text: The system SHOULD provide route optimization for field agents
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR3: GIS System'
+  component: user-requirements
+  priority: medium
+  tags:
+  - integration
+  - gis
+  - field-agent
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-083
+  text: Uploaded files MUST be stored in S3-compatible storage and scanned for viruses
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR4: Document Management'
+  component: user-requirements
+  priority: high
+  tags:
+  - integration
+  - attachments
+  - security
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-084
+  text: The system MUST provide document preview and version control for attachments
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR4: Document Management'
+  component: user-requirements
+  priority: high
+  tags:
+  - integration
+  - attachments
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-085
+  text: The system SHOULD integrate Google Analytics with custom event, user behavior, and conversion funnel tracking
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'IR5: Analytics Platform'
+  component: user-requirements
+  priority: medium
+  tags:
+  - integration
+  - analytics
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-086
+  text: 'Data MUST be retained as follows: active requests indefinitely, closed requests 7 years, audit logs 3 years, user sessions 30 days, temporary files 24 hours'
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'DR1: Data Retention'
+  component: user-requirements
+  priority: high
+  tags:
+  - data
+  - retention
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-087
+  text: The system MUST comply with GDPR, including the right to be forgotten and data portability
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'DR2: Data Privacy'
+  component: user-requirements
+  priority: high
+  tags:
+  - privacy
+  - gdpr
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-088
+  text: Personal data MUST be encrypted
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'DR2: Data Privacy'
+  component: user-requirements
+  priority: high
+  tags:
+  - privacy
+  - security
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-089
+  text: Users MUST accept the privacy policy and the system MUST manage cookie consent
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'DR2: Data Privacy'
+  component: user-requirements
+  priority: high
+  tags:
+  - privacy
+  - consent
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-090
+  text: The system MUST perform daily full backups and hourly incremental backups stored off-site
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'DR3: Data Backup'
+  component: user-requirements
+  priority: high
+  tags:
+  - data
+  - backup
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-091
+  text: The system MUST support point-in-time recovery, and backups MUST be tested quarterly
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'DR3: Data Backup'
+  component: user-requirements
+  priority: high
+  tags:
+  - data
+  - backup
+  - recovery
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-092
+  text: All user interfaces MUST be intuitive and require minimal training
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: System-Wide Criteria
+  component: user-requirements
+  priority: high
+  tags:
+  - usability
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-093
+  text: The system MUST handle a peak load of 500 simultaneous request submissions
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: System-Wide Criteria
+  component: user-requirements
+  priority: high
+  tags:
+  - performance
+  - load
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-094
+  text: All critical user journeys MUST be completable in under 5 clicks
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: System-Wide Criteria
+  component: user-requirements
+  priority: high
+  tags:
+  - usability
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-095
+  text: The system MUST be usable on devices with a minimum width of 360px
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: System-Wide Criteria
+  component: user-requirements
+  priority: high
+  tags:
+  - responsive
+  - mobile
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-USER-REQUIREMENTS-096
+  text: All forms MUST have both client-side and server-side validation
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: System-Wide Criteria
+  component: user-requirements
+  priority: high
+  tags:
+  - validation
+  - forms
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-097
+  text: The system MUST support the browser back button without data loss
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: System-Wide Criteria
+  component: user-requirements
+  priority: high
+  tags:
+  - navigation
+  - forms
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-098
+  text: All timestamps MUST be displayed in the user's local timezone
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: System-Wide Criteria
+  component: user-requirements
+  priority: high
+  tags:
+  - i18n
+  - timestamps
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-099
+  text: Integration tests MUST exist for all API endpoints and E2E tests for critical user journeys
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: Testing Requirements
+  component: user-requirements
+  priority: high
+  tags:
+  - testing
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-100
+  text: The system MUST be tested for performance under load, security penetration, and accessibility with screen readers
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: Testing Requirements
+  component: user-requirements
+  priority: high
+  tags:
+  - testing
+  - security
+  - accessibility
+  linked_test_ids: []
+- id: AC-USER-REQUIREMENTS-101
+  text: The system MUST be tested on Chrome, Firefox, Safari, and Edge, and on iOS and Android mobile devices
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: Testing Requirements
+  component: user-requirements
+  priority: high
+  tags:
+  - testing
+  - compatibility
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-USER-REQUIREMENTS-102
+  text: URGENT requests MUST have a 1 hour response time and 24 hour resolution time
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'Appendix B: Priority Matrix'
+  component: user-requirements
+  priority: high
+  tags:
+  - sla
+  - priority
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-103
+  text: HIGH requests MUST have a 4 hour response time and 48 hour resolution time
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'Appendix B: Priority Matrix'
+  component: user-requirements
+  priority: high
+  tags:
+  - sla
+  - priority
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-104
+  text: MEDIUM requests MUST have a 24 hour response time and 5 day resolution time
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'Appendix B: Priority Matrix'
+  component: user-requirements
+  priority: high
+  tags:
+  - sla
+  - priority
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-USER-REQUIREMENTS-105
+  text: LOW requests MUST have a 48 hour response time and 14 day resolution time
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/user-requirements.md
+  source_section: 'Appendix B: Priority Matrix'
+  component: user-requirements
+  priority: high
+  tags:
+  - sla
+  - priority
+  linked_test_ids: []
+  technique_hint: DT

@@ -1,0 +1,1054 @@
+# Extracted from: docs/clerk-portal.md
+# Doc hash: a88915cc75c23d47380fbf1e9903dfe2f6486fdfa44288bd629d9a672e1458ac
+# Generated at: 2026-12-14T10:57:23.2679509Z
+criteria:
+- id: AC-CLERK-PORTAL-001
+  text: A clerk with valid credentials MUST be able to log in, receive a JWT token, and be redirected to the Clerk Inbox
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - authentication
+  - login
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-002
+  text: After login, the clerk MUST see only the menu items appropriate for the clerk role
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - authorization
+  - navigation
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-003
+  text: A clerk MUST be able to access the Clerk Inbox and All Requests pages
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - authorization
+  - access-control
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-004
+  text: A clerk MUST NOT be able to access Admin panels or Supervisor dashboards
+  rfc2119: MUST NOT
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - authorization
+  - access-control
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-005
+  text: API endpoints MUST enforce role permissions and MUST return 403 for unauthorized access by a clerk
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - authorization
+  - api
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-006
+  text: The clerk session MUST time out after 30 minutes of inactivity
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - session
+  - security
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-007
+  text: The system MUST support refresh tokens to renew the clerk session
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - session
+  - authentication
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-008
+  text: The system MUST handle concurrent sessions for the same clerk account
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - session
+  - concurrency
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-009
+  text: Logging out MUST clear the clerk session
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - session
+  - logout
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-010
+  text: Authentication failures MUST display clear error messages
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-001: Clerk Login and Access Control'
+  component: clerk-portal
+  priority: high
+  tags:
+  - authentication
+  - error-handling
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-011
+  text: The Clerk Inbox MUST display a split view with the request list in the left panel and request details in the right panel
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-002: Split-View Layout'
+  component: clerk-portal
+  priority: high
+  tags:
+  - ui
+  - layout
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-012
+  text: The split-view panels SHOULD have an adjustable width and both panels MUST scroll independently
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-002: Split-View Layout'
+  component: clerk-portal
+  priority: medium
+  tags:
+  - ui
+  - layout
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-013
+  text: The request list MUST show all submitted requests with ID, Title, Status, Priority and Date for each
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-002: Split-View Layout'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-014
+  text: The request list MUST show color-coded priority badges and status chips with appropriate colors
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-002: Split-View Layout'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-015
+  text: Selecting a request MUST show its full information in the detail panel, including all submitted fields, attachments/images, the comments section and the action buttons
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-002: Split-View Layout'
+  component: clerk-portal
+  priority: high
+  tags:
+  - detail-view
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-016
+  text: The split-view layout SHOULD behave responsively on mobile devices
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-002: Split-View Layout'
+  component: clerk-portal
+  priority: medium
+  tags:
+  - ui
+  - responsive
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-017
+  text: The request list MUST be sorted by ID descending by default, showing the latest requests first
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - sorting
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-018
+  text: The request list MUST load 20 requests per page and provide a "Load More" button to load the next 20
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - pagination
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-019
+  text: The request list MUST display the total count of requests
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-020
+  text: Clicking a request MUST highlight it as selected and load its details in the right panel, showing a loading indicator while fetching
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - selection
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-021
+  text: The system MUST show an error message when loading request details fails
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - error-handling
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-022
+  text: The request list MUST provide a manual refresh button
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - refresh
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-023
+  text: The request list MAY auto-refresh
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: low
+  tags:
+  - request-list
+  - refresh
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-024
+  text: Refreshing the request list MUST keep the current selection and show new requests at the top
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - request-list
+  - refresh
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-025
+  text: The request list MUST load in under 2 seconds
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-003: Request List Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - performance
+  - request-list
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-026
+  text: The status filter MUST offer All and each request status (SUBMITTED, TRIAGED, IN_PROGRESS, etc.) and MUST update the list and the count immediately when applied
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - filtering
+  - status
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-027
+  text: The priority filter MUST offer All, LOW, MEDIUM, HIGH and URGENT
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - filtering
+  - priority
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-028
+  text: The priority filter MUST be combinable with the status filter, and visual priority indicators MUST remain visible in the filtered list
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - filtering
+  - priority
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CLERK-PORTAL-029
+  text: Filter selections MUST persist for the duration of the session
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - filtering
+  - session
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-030
+  text: The search field MUST search request titles and descriptions with a 300ms debounce delay
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - search
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-031
+  text: The search MUST provide a clear-search button
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - search
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-032
+  text: Search results SHOULD highlight the matching text
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: medium
+  tags:
+  - search
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-033
+  text: Multiple filters and search MUST work together, showing only requests that match all active criteria and the results count with the filters applied
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - filtering
+  - search
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CLERK-PORTAL-034
+  text: The filter area MUST provide a clear-all-filters option and indicate which filters are active
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-004: Filter Functionality'
+  component: clerk-portal
+  priority: high
+  tags:
+  - filtering
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-035
+  text: Clicking the status action MUST open a Status Update dialog showing the current status, a new-status dropdown, a reason/notes field and Confirm and Cancel buttons
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-005: Status Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - status
+  - dialog
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-036
+  text: The system MUST allow the status transitions SUBMITTED → TRIAGED, TRIAGED → IN_PROGRESS and IN_PROGRESS → WAITING_ON_CITIZEN
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-005: Status Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - status
+  - workflow
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-037
+  text: The system MUST allow transitioning a request from any status to REJECTED only when a reason is provided
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-005: Status Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - status
+  - rejection
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-038
+  text: The system MUST reject invalid status transitions with a clear validation error
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-005: Status Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - status
+  - validation
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-039
+  text: The system MUST record the status history of each request as an audit trail
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-005: Status Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - status
+  - audit
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-040
+  text: During a status update the system MUST show a loading indicator, and on completion MUST show a success message and update the request list and detail view
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-005: Status Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - status
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-041
+  text: The system MUST show an error message when a status update fails
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-005: Status Management'
+  component: clerk-portal
+  priority: high
+  tags:
+  - status
+  - error-handling
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-042
+  text: A clerk MUST be able to assign a request to a department chosen from a dropdown (e.g. Public Works, Parks & Recreation, Utilities), and the assigned department MUST be saved and shown in the details
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-006: Assignment Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - assignment
+  - department
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-043
+  text: A clerk MUST be able to assign a request to an agent from the available agents filtered by the selected department
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-006: Assignment Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - assignment
+  - agent
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CLERK-PORTAL-044
+  text: The agent selection MUST show each agent's current workload
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-006: Assignment Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - assignment
+  - workload
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-045
+  text: Assigning a request to an agent MUST send an assignment notification to the agent
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-006: Assignment Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - assignment
+  - notifications
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-046
+  text: A clerk MUST be able to reassign a request, providing a reason, and the previously assigned agent MUST be notified
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-006: Assignment Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - assignment
+  - reassignment
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-047
+  text: The system MUST keep a history of assignments for each request
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-006: Assignment Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - assignment
+  - audit
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-048
+  text: The detail view MUST display all submitted fields, formatted dates and times, priority and status badges, category, location information and citizen contact details
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-007: Detail View Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - detail-view
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-049
+  text: Image attachments MUST be displayed as thumbnails that open at full size when clicked
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-007: Detail View Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - attachments
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-050
+  text: A clerk MUST be able to download attachments, and multiple attachments per request MUST be supported
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-007: Detail View Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - attachments
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-051
+  text: Attachment images MUST be loaded only with authentication
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-007: Detail View Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - attachments
+  - security
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-052
+  text: The detail view MUST clearly show the request address and coordinates
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-007: Detail View Features'
+  component: clerk-portal
+  priority: high
+  tags:
+  - location
+  - detail-view
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-053
+  text: The detail view MAY show a map component and location verification tools when available
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-007: Detail View Features'
+  component: clerk-portal
+  priority: low
+  tags:
+  - location
+  - map
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-054
+  text: A clerk MUST be able to add and save internal notes, which are automatically timestamped and record the author
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-008: Internal Notes and Comments'
+  component: clerk-portal
+  priority: high
+  tags:
+  - notes
+  - audit
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-055
+  text: Internal notes MUST be visible to staff only and MUST NOT be visible to citizens
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-008: Internal Notes and Comments'
+  component: clerk-portal
+  priority: high
+  tags:
+  - notes
+  - privacy
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-056
+  text: A clerk MUST be able to view citizen comments and add staff responses
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-008: Internal Notes and Comments'
+  component: clerk-portal
+  priority: high
+  tags:
+  - comments
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-057
+  text: Comments MUST be threaded and every comment MUST show a timestamp
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-008: Internal Notes and Comments'
+  component: clerk-portal
+  priority: high
+  tags:
+  - comments
+  - ui
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-058
+  text: A clerk MAY edit their own comments only within a limited time window
+  rfc2119: MAY
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-008: Internal Notes and Comments'
+  component: clerk-portal
+  priority: low
+  tags:
+  - comments
+  - editing
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-059
+  text: The communication history MUST show the full conversation thread in chronological order, distinguishing staff comments from citizen comments
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-008: Internal Notes and Comments'
+  component: clerk-portal
+  priority: high
+  tags:
+  - comments
+  - history
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-060
+  text: A clerk SHOULD be able to search within the comments of a request
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-008: Internal Notes and Comments'
+  component: clerk-portal
+  priority: medium
+  tags:
+  - comments
+  - search
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-061
+  text: In selection mode each request MUST have a checkbox, with a select-all option, a displayed selection count and a clear-selection button
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-009: Bulk Actions'
+  component: clerk-portal
+  priority: high
+  tags:
+  - bulk-actions
+  - selection
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-062
+  text: A clerk MUST be able to apply a new status to all selected requests after confirming in a confirmation dialog, with a progress indicator shown
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-009: Bulk Actions'
+  component: clerk-portal
+  priority: high
+  tags:
+  - bulk-actions
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-063
+  text: A clerk MUST be able to assign multiple selected requests to a department or an agent
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-009: Bulk Actions'
+  component: clerk-portal
+  priority: high
+  tags:
+  - bulk-actions
+  - assignment
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-064
+  text: Bulk assignment MUST validate compatibility of the selected requests and handle failures with an error message
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-009: Bulk Actions'
+  component: clerk-portal
+  priority: high
+  tags:
+  - bulk-actions
+  - validation
+  linked_test_ids: []
+  technique_hint: DT
+- id: AC-CLERK-PORTAL-065
+  text: A failed bulk operation MUST be rolled back
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-009: Bulk Actions'
+  component: clerk-portal
+  priority: high
+  tags:
+  - bulk-actions
+  - error-handling
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-066
+  text: The Triage button MUST be available only for SUBMITTED requests and MUST mark the request as TRIAGED after confirmation, updating immediately
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-010: Quick Action Buttons'
+  component: clerk-portal
+  priority: high
+  tags:
+  - quick-actions
+  - status
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-067
+  text: The Reject button MUST open a reason dialog that requires an explanation, mark the request as REJECTED and send a notification to the citizen
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-010: Quick Action Buttons'
+  component: clerk-portal
+  priority: high
+  tags:
+  - quick-actions
+  - rejection
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-068
+  text: The Escalate button MUST raise the request priority to the next higher level, add an escalation note with the reason and notify the supervisor
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-010: Quick Action Buttons'
+  component: clerk-portal
+  priority: high
+  tags:
+  - quick-actions
+  - escalation
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-069
+  text: Quick actions MUST be recorded in the audit trail
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-010: Quick Action Buttons'
+  component: clerk-portal
+  priority: high
+  tags:
+  - quick-actions
+  - audit
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-070
+  text: The Clerk Inbox MUST handle 1000+ requests with smooth pagination and responsive filtering and search
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-011: Performance Under Load'
+  component: clerk-portal
+  priority: high
+  tags:
+  - performance
+  - scalability
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-071
+  text: When multiple clerks work concurrently, updates SHOULD be visible in real time and the system MUST prevent data conflicts using optimistic locking
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-011: Performance Under Load'
+  component: clerk-portal
+  priority: high
+  tags:
+  - concurrency
+  - performance
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-072
+  text: Large attachments MUST load progressively, with thumbnails first, without blocking the UI
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-011: Performance Under Load'
+  component: clerk-portal
+  priority: high
+  tags:
+  - performance
+  - attachments
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-073
+  text: The system MUST display an error message and offer retry or recovery options on API failures (500 errors) and network timeouts
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-012: Error Scenarios'
+  component: clerk-portal
+  priority: high
+  tags:
+  - error-handling
+  - network
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-074
+  text: The system MUST display clear validation errors for invalid status transitions, missing required fields and invalid assignments
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-012: Error Scenarios'
+  component: clerk-portal
+  priority: high
+  tags:
+  - error-handling
+  - validation
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-075
+  text: When a request has already been updated by someone else, the system MUST show a stale data warning and prompt the clerk to refresh, without data loss
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: 'REQ-CLERK-012: Error Scenarios'
+  component: clerk-portal
+  priority: high
+  tags:
+  - concurrency
+  - error-handling
+  linked_test_ids: []
+  technique_hint: ST
+- id: AC-CLERK-PORTAL-076
+  text: Priority badges MUST use the colors URGENT red, HIGH orange, MEDIUM blue and LOW gray
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Color Coding
+  component: clerk-portal
+  priority: high
+  tags:
+  - ui
+  - color-coding
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-077
+  text: Status chips MUST use the colors SUBMITTED light blue, TRIAGED blue, IN_PROGRESS orange, WAITING_ON_CITIZEN purple, RESOLVED green, CLOSED gray and REJECTED red
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Color Coding
+  component: clerk-portal
+  priority: high
+  tags:
+  - ui
+  - color-coding
+  linked_test_ids: []
+  technique_hint: EP
+- id: AC-CLERK-PORTAL-078
+  text: All clerk portal elements MUST be reachable with Tab, Enter MUST select/submit, Escape MUST close dialogs and arrow keys MUST navigate dropdowns
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Keyboard Navigation
+  component: clerk-portal
+  priority: high
+  tags:
+  - accessibility
+  - keyboard
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-079
+  text: The clerk portal SHOULD provide keyboard shortcuts for common actions
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Keyboard Navigation
+  component: clerk-portal
+  priority: medium
+  tags:
+  - accessibility
+  - keyboard
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-080
+  text: The clerk portal MUST provide ARIA labels and role attributes, announce status changes and errors to screen readers, and manage focus correctly
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Screen Reader Support
+  component: clerk-portal
+  priority: high
+  tags:
+  - accessibility
+  - screen-reader
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-081
+  text: The clerk portal SHOULD receive live updates via WebSocket, including status change and new request alerts
+  rfc2119: SHOULD
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Real-time Updates
+  component: clerk-portal
+  priority: medium
+  tags:
+  - real-time
+  - notifications
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-082
+  text: Page load MUST take under 2 seconds, request selection under 500ms, filter application under 300ms, status update under 1 second and search results under 500ms
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Response Times
+  component: clerk-portal
+  priority: high
+  tags:
+  - performance
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-083
+  text: The system MUST support 100+ concurrent clerks, process 500+ requests per hour and support 10,000+ total requests while maintaining filter performance
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Capacity
+  component: clerk-portal
+  priority: high
+  tags:
+  - performance
+  - scalability
+  linked_test_ids: []
+  technique_hint: BVA
+- id: AC-CLERK-PORTAL-084
+  text: The clerk portal MUST handle PII in compliance with data protection rules, load images securely and log actions for audit
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Data Protection
+  component: clerk-portal
+  priority: high
+  tags:
+  - security
+  - privacy
+  linked_test_ids: []
+- id: AC-CLERK-PORTAL-085
+  text: The system MUST enforce role-based access control, API endpoint protection, data visibility rules and action permissions for clerks
+  rfc2119: MUST
+  source_type: document
+  source_doc: docs/clerk-portal.md
+  source_section: Authorization
+  component: clerk-portal
+  priority: high
+  tags:
+  - security
+  - authorization
+  linked_test_ids: []
+  technique_hint: EP
