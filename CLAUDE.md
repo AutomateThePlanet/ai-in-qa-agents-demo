@@ -19,8 +19,9 @@ Windows: `start.bat` (first time: `install-and-run.bat`). The UI is http://local
 http://localhost:3001/api-docs.
 
 Test accounts (password `password123` for all): citizen `john@example.com`, clerk `mary.clerk@city.gov`,
-field agent `agent1@city.gov`, supervisor `supervisor1@city.gov`, admin `admin@city.gov`.
-More in `docs/test-data-and-feature-flags.md`.
+field agent `field.agent@city.gov`, supervisor `supervisor@city.gov`, admin `admin@city.gov`. These are the accounts
+`npm run db:seed` creates (`city-services-portal/api/prisma/seed.ts`); `docs/test-data-and-feature-flags.md` lists
+some that the seed does not create (`agent1@city.gov`, `supervisor1@city.gov`).
 
 ## Build and run the tests
 
