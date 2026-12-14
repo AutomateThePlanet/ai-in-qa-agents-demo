@@ -1,6 +1,6 @@
 {
   "suite": "citizen-requests",
-  "generated_at": "2026-12-14T21:54:31.4573734Z",
+  "generated_at": "2026-12-14T23:27:10.9105597Z",
   "test_count": 14,
   "tests": [
     {
@@ -18,7 +18,9 @@
       "source_refs": [
         "docs/citizen-portal.md#req-citizen-004-multi-step-request-form"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-CITIZEN-PORTAL-020",
@@ -170,7 +172,9 @@
       "source_refs": [
         "docs/citizen-portal.md#req-citizen-007-my-requests-page"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-CITIZEN-PORTAL-043",
@@ -196,7 +200,9 @@
         "docs/citizen-portal.md#req-citizen-007-my-requests-page",
         "docs/citizen-portal.md#req-citizen-008-request-detail-view"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-CITIZEN-PORTAL-046",

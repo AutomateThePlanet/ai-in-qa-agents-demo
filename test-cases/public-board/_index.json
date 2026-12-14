@@ -1,6 +1,6 @@
 {
   "suite": "public-board",
-  "generated_at": "2026-12-14T22:01:51.6696866Z",
+  "generated_at": "2026-12-14T23:04:36.1101046Z",
   "test_count": 6,
   "tests": [
     {
@@ -19,7 +19,9 @@
       "source_refs": [
         "docs/citizen-portal.md#req-citizen-011-public-board-access"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/PublicBoard/PublicBoardTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-CITIZEN-PORTAL-064"

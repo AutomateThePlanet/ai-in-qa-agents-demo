@@ -1,6 +1,6 @@
 {
   "suite": "clerk-inbox",
-  "generated_at": "2026-12-14T22:10:13.3874415Z",
+  "generated_at": "2026-12-14T23:45:07.4686999Z",
   "test_count": 12,
   "tests": [
     {
@@ -21,7 +21,9 @@
         "docs/clerk-portal.md#req-clerk-001-clerk-login-and-access-control",
         "docs/clerk-portal.md#req-clerk-002-split-view-layout"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/ClerkInbox/ClerkInboxTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-CLERK-PORTAL-001",
