@@ -3,5 +3,12 @@
   "attribution": {
     "commit": "",
     "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(spectra *)",
+      "Write(.spectra/**)",
+      "Edit(.spectra/**)"
+    ]
   }
 }

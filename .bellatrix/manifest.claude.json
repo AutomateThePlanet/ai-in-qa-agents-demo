@@ -1,0 +1,67 @@
+{
+  "version": "2.5",
+  "target": "claude",
+  "language": "csharp",
+  "files": [
+    {
+      "path": ".bellatrix/bellatrix.instructions.md",
+      "sha256": "7ecef5fb8fa565d298dbf7f0cbdc360d8ca1a7c347051ad048b18ca1567fb6b0"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-app-services/SKILL.md",
+      "sha256": "97d19d210ad85c811321cedf666e1599ee4506837e08bfbcf338625e18f9ddf9"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-automate-spectra-test/SKILL.md",
+      "sha256": "9d323ae503ba65ab92a18e98c0738cc329aee1b6f467759a9afd176cc66cc9ae"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-components/SKILL.md",
+      "sha256": "4b02c62c8c654a2e633ecb646b168a5a2342008ff396386eda4c8157ba910792"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-execute-scenario/SKILL.md",
+      "sha256": "a45a89409ed7ce10f5fcc4b84262bdf7554beaa2411f2d34efbfdaaa1283d294"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-execute-spectra-test/SKILL.md",
+      "sha256": "21b8be4e9ff7873ea2f7ad34e18b14ac33de81b7d515ef621f5729db1d9f3059"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-generate-code/SKILL.md",
+      "sha256": "caeb5162d98f2e34ec20b58514ff4d53d9d8536904d9c58f7b0eaf906be0ed1a"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-locators-and-waits/SKILL.md",
+      "sha256": "b7704b4b76a852746505c029014938e39659cc89756c4740c0164c62b7a1ef0b"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-page-objects-and-patterns/SKILL.md",
+      "sha256": "e179a2b648838762472fc1f776c76ba36bb1dc435e12198dcfa192b389915e40"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-project-structure/SKILL.md",
+      "sha256": "83fe9c906815b9862b83ba896acb601b638033837fba6f696c83cb80f7132756"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-system-tests-recipes/SKILL.md",
+      "sha256": "075aece0fa46a3fa402a67ed50cd1feaf99013a7d4a88ae63554e79649bffdeb"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-test-structure-and-lifecycle/SKILL.md",
+      "sha256": "e81fc83ab298fcaf6cfe837ab076b5d4e6ef0f5884b254b6f4a28648dc64579e"
+    },
+    {
+      "path": ".claude/skills/bellatrix-web-validations-and-assertions/SKILL.md",
+      "sha256": "abe442b43f946d5c3cf6389517e30ac0333f19a5024071872b828c6622cbef46"
+    },
+    {
+      "path": ".claude/agents/bellatrix-web-locator-specialist.md",
+      "sha256": "9a0d731decca484ed54cd1bad19b1efd6624fc08efd6fa755a766eedb8301614"
+    },
+    {
+      "path": ".claude/agents/bellatrix-web-system-tests-generator.md",
+      "sha256": "27fade707dd9dd4412980eda361b0f69cde8f7b4dbdf7874873065c94b229d61"
+    }
+  ]
+}

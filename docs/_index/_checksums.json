@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "generated_at": "2026-12-14T10:51:38.7581295+00:00",
+  "checksums": {
+    "docs/admin-portal.md": "6bf6e8f5585b9cbc5892dd2f9ecb9ad9fb894733c6c978d305237e8c5d26e54a",
+    "docs/api.md": "159b6839c47626f6ed349ec1aec828fea8a880ba4805807b799423a4ae886c42",
+    "docs/citizen-portal.md": "2251df7069cc152cfb8837d5f0e971a72c31608a604f2c1ca109383dcd044e37",
+    "docs/clerk-portal.md": "a88915cc75c23d47380fbf1e9903dfe2f6486fdfa44288bd629d9a672e1458ac",
+    "docs/field-agent-portal.md": "4f2e145992cdac625bbcae5106ecee72ea2892e2d21124d74823e6a24554a364",
+    "docs/supervisor-portal.md": "53f25828a6bcca15c0e628f10b39947321f712685cc1d84d5599d81a4c755ae3",
+    "docs/test-data-and-feature-flags.md": "f950d150d12e76b089fbe90a29c84cd6113d921fdbcf74f396c08fbd5f852f96",
+    "docs/user-requirements.md": "d4cdbd8b34ca98683d0a50af7bd3caf73d50f41fe39c4897a2e3ebcb58ae7817"
+  }
+}

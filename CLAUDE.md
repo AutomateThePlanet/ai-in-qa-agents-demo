@@ -37,3 +37,7 @@ The app must be running before you run a test.
 - Prefer `data-testid` locators (`cs-*`); the UI has them on most controls.
 - Commits, tags and releases are authored by Anton only: no `Co-Authored-By`, `Claude-Session` or
   "Generated with Claude Code" lines.
+
+# Tool instructions
+
+@.bellatrix/bellatrix.instructions.md

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AutomateThePlanet/BELLATRIX-Agent/v3.2.0/schemas/bellatrix-config.v1.schema.json",
+  "version": 1,
+  "testCasesDir": "test-cases",
+  "domains": {
+    "web": {
+      "project": {
+        "path": "Demo.WebTests/Demo.WebTests.csproj",
+        "name": "Demo.WebTests",
+        "rootNamespace": "Demo.WebTests",
+        "buildCommand": "dotnet build Demo.WebTests/Demo.WebTests.csproj"
+      }
+    }
+  }
+}

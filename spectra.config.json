@@ -1,0 +1,114 @@
+{
+  "source": {
+    "mode": "local",
+    "local_dir": "docs/",
+    "max_file_size_kb": 50,
+    "include_patterns": [
+      "**/*.md"
+    ],
+    "exclude_patterns": [
+      "**/CHANGELOG.md",
+      "docs/criteria/**"
+    ]
+  },
+  "tests": {
+    "dir": "test-cases/",
+    "id_prefix": "TC",
+    "id_start": 100
+  },
+  "coverage": {
+    "criteria_dir": "docs/criteria",
+    "criteria_file": "docs/criteria/_criteria_index.yaml",
+    "automation_dirs": [
+      "Demo.WebTests"
+    ]
+  },
+  "ai": {
+    "_comment_ai": "Spec 069: SPECTRA no longer runs an in-process model \u2014 all inference is your Claude Code session \u2014 so there is no \u0060providers\u0060 block. The critic runs as the \u0060spectra-critic\u0060 subagent on \u0060critic.model\u0060 (an alias such as sonnet or opus, a model id, or inherit); run \u0060spectra update-skills\u0060 after changing it. The generation batch size is \u0060generation.batch_size\u0060.",
+    "critic": {
+      "model": "sonnet"
+    },
+    "generation_timeout_minutes": 5,
+    "analysis_timeout_minutes": 2
+  },
+  "generation": {
+    "default_count": 15,
+    "require_review": true,
+    "duplicate_threshold": 0.6,
+    "coverage_threshold": 0.6,
+    "categories": [
+      "happy_path",
+      "negative",
+      "boundary",
+      "integration"
+    ]
+  },
+  "validation": {
+    "required_fields": [
+      "id",
+      "priority"
+    ],
+    "allowed_priorities": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "max_steps": 20,
+    "id_pattern": "^TC-\\d{3,}$"
+  },
+  "dashboard": {
+    "output_dir": "./site",
+    "include_coverage": true,
+    "include_runs": true,
+    "max_trend_points": 30,
+    "cloudflare_project_name": "spectra-dashboard",
+    "branding": {
+      "company_name": "SPECTRA",
+      "logo": "assets/spectra-logo.svg",
+      "favicon": "assets/favicon.ico",
+      "theme": "light",
+      "_comment_theme": "Options: \u0027light\u0027 or \u0027dark\u0027",
+      "colors": {
+        "primary": null,
+        "accent": null,
+        "_comment_colors": "Override theme colors: primary, accent, background, text, surface, border. Use CSS color values (#hex, rgb(), hsl(), named)."
+      },
+      "custom_css": null,
+      "_comment_custom_css": "Path to a custom CSS file loaded after default styles for full override control."
+    }
+  },
+  "execution": {
+    "copilot_space": null,
+    "copilot_space_owner": null
+  },
+  "bug_tracking": {
+    "provider": "auto",
+    "template": "templates/bug-report.md",
+    "default_severity": "medium",
+    "auto_attach_screenshots": true,
+    "auto_prompt_on_failure": true
+  },
+  "git": {
+    "auto_branch": true,
+    "branch_prefix": "spectra/",
+    "auto_commit": true,
+    "auto_pr": false
+  },
+  "testimize": {
+    "enabled": false,
+    "_comment": "v1.48.3: in-process algorithmic test data generation via the Testimize NuGet library (no child process, no MCP). When enabled, SPECTRA extracts field constraints from behavior analysis and runs the engine before sending the generation prompt, embedding optimized BVA/EP/pairwise values as authoritative facts.",
+    "mode": "exploratory",
+    "_comment_mode": "all | valid | validation. Maps to Testimize.TestCaseCategory. \u0027exploratory\u0027 and any unknown value defaults to \u0027all\u0027 (valid \u002B invalid \u002B boundary).",
+    "strategy": "HybridArtificialBeeColony",
+    "_comment_strategy": "HybridArtificialBeeColony (default, thorough) | Pairwise (fast, minimal) | Combinatorial | OptimizedPairwise | OptimizedCombinatorial"
+  },
+  "debug": {
+    "enabled": false,
+    "_comment": "Spec 040: opt-in .spectra-debug.log. Set enabled=true to persist per-call AI diagnostics, or run any AI command with --verbosity diagnostic to force-enable for a single run.",
+    "log_file": ".spectra-debug.log",
+    "error_log_file": ".spectra-errors.log",
+    "_comment_error_log_file": "Spec 043: dedicated error log. Written only when debug.enabled is true AND at least one error occurs during the run. On clean runs the file is not created.",
+    "mode": "append",
+    "_comment_mode": "append (default): keep existing log content and add a separator \u002B header before each new run. overwrite: truncate the file at run start, keeping only the latest run."
+  }
+}
