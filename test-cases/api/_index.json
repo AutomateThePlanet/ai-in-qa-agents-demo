@@ -1,6 +1,6 @@
 {
   "suite": "api",
-  "generated_at": "2026-12-14T22:39:57.720426Z",
+  "generated_at": "2026-12-14T22:58:19.8391025Z",
   "test_count": 12,
   "tests": [
     {
@@ -42,10 +42,19 @@
       ],
       "component": "api",
       "estimated_duration": "3m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#get-apirequests",
+        "docs/api.md#error-codes",
+        "docs/api.md#error-response"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-022",
+        "AC-API-002",
+        "AC-API-009",
+        "AC-API-007"
+      ],
       "bugs": []
     },
     {
@@ -61,10 +70,18 @@
       ],
       "component": "api",
       "estimated_duration": "3m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#get-apirequestsid",
+        "docs/api.md#error-codes",
+        "docs/api.md#error-response"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-023",
+        "AC-API-009",
+        "AC-API-007"
+      ],
       "bugs": []
     },
     {
@@ -81,10 +98,14 @@
       ],
       "component": "api",
       "estimated_duration": "5m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#post-apirequests"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-024"
+      ],
       "bugs": []
     },
     {
@@ -101,10 +122,18 @@
       ],
       "component": "api",
       "estimated_duration": "5m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#post-apirequests",
+        "docs/api.md#error-codes",
+        "docs/api.md#error-response"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-025",
+        "AC-API-009",
+        "AC-API-007"
+      ],
       "bugs": []
     },
     {
@@ -121,10 +150,18 @@
       ],
       "component": "api",
       "estimated_duration": "5m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#post-apirequests",
+        "docs/api.md#error-codes",
+        "docs/api.md#error-response"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-026",
+        "AC-API-009",
+        "AC-API-007"
+      ],
       "bugs": []
     },
     {
@@ -141,10 +178,18 @@
       ],
       "component": "api",
       "estimated_duration": "4m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#post-apirequests",
+        "docs/api.md#error-codes",
+        "docs/api.md#error-response"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-027",
+        "AC-API-009",
+        "AC-API-007"
+      ],
       "bugs": []
     },
     {
@@ -186,10 +231,14 @@
       ],
       "component": "api",
       "estimated_duration": "5m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#delete-apirequestsid"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-030"
+      ],
       "bugs": []
     },
     {
@@ -205,10 +254,15 @@
       ],
       "component": "api",
       "estimated_duration": "10m",
-      "source_refs": [],
+      "source_refs": [
+        "docs/api.md#post-apirequestsidattachments"
+      ],
       "automated_by": [],
       "requirements": [],
-      "criteria": [],
+      "criteria": [
+        "AC-API-033",
+        "AC-API-034"
+      ],
       "bugs": []
     },
     {

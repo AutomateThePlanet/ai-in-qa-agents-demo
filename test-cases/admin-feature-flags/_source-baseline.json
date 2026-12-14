@@ -43,10 +43,16 @@
     },
     "TC-704": {
       "refs": {
-        "docs/admin-portal.md#access-control": "sha256:d983f71f41ec1dcaeb270811fd0dfdd1a7da51f88ab344fdb36c6a66747f694a"
+        "docs/admin-portal.md#access-control": "sha256:d983f71f41ec1dcaeb270811fd0dfdd1a7da51f88ab344fdb36c6a66747f694a",
+        "docs/api.md#error-codes": "sha256:fc3763a347262e9bb2b4564dd47ea90bfc076053d99c117b8539b4c22253e702",
+        "docs/api.md#get-apiusers": "sha256:40854a930ba897e9ffc056f6f8cbddae3acba4384412ac715c69ed6389e123b5",
+        "docs/test-data-and-feature-flags.md#seeded-user-accounts": "sha256:90cee5b7d62119fda2a1a8ff8b0dbd18c9063a448f8bffc7737bc1dd9dd0bece"
       },
       "criteria": {
-        "AC-ADMIN-PORTAL-076": "sha256:de9eaa06c084cf957916b7b795c02b884c226bec5dbac2be46df55f7c06ee14a"
+        "AC-ADMIN-PORTAL-076": "sha256:de9eaa06c084cf957916b7b795c02b884c226bec5dbac2be46df55f7c06ee14a",
+        "AC-API-009": "sha256:1aa1ee2181ca7e9985ec0e9f1a27e5a57ae5d2ed20c77110383c4f811cbbbc93",
+        "AC-API-037": "sha256:9016ef7e4872d246373e96b85ab00f47d112851d6b7f6ffc425f26932ffbee1f",
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-006": "sha256:8f1c03637b5ac799b0e839427bd9cacdaf4df05aa41389a3b5b95c7181eace3a"
       }
     },
     "TC-705": {
@@ -76,17 +82,13 @@
     },
     "TC-708": {
       "refs": {
+        "docs/api.md#authentication": "sha256:9c3b5afcfef216bf2e7f4be222ab662d5af950f6447baa62b420c32561abda6a",
+        "docs/api.md#error-codes": "sha256:fc3763a347262e9bb2b4564dd47ea90bfc076053d99c117b8539b4c22253e702",
         "docs/test-data-and-feature-flags.md#via-api": "sha256:240bb2bcd67b27a8005a736591f5fc43d8edbfca87e4205a384616a876b828fc"
       },
       "criteria": {
-        "AC-TEST-DATA-AND-FEATURE-FLAGS-036": "sha256:73a40ed252ab778493dbab925f62297209b15158ed29e4325e29b527c6dd32e5"
-      }
-    },
-    "TC-709": {
-      "refs": {
-        "docs/test-data-and-feature-flags.md#via-api": "sha256:240bb2bcd67b27a8005a736591f5fc43d8edbfca87e4205a384616a876b828fc"
-      },
-      "criteria": {
+        "AC-API-002": "sha256:16bc6768df0748b30c1063b5e1b83872d3556cad648c15ee1cfefa1503206689",
+        "AC-API-009": "sha256:1aa1ee2181ca7e9985ec0e9f1a27e5a57ae5d2ed20c77110383c4f811cbbbc93",
         "AC-TEST-DATA-AND-FEATURE-FLAGS-036": "sha256:73a40ed252ab778493dbab925f62297209b15158ed29e4325e29b527c6dd32e5"
       }
     }

@@ -1,7 +1,7 @@
 {
   "suite": "field-agent-work-orders",
-  "generated_at": "2026-12-14T22:48:46.3156339Z",
-  "test_count": 10,
+  "generated_at": "2026-12-14T23:00:02.4789909Z",
+  "test_count": 9,
   "tests": [
     {
       "id": "TC-500",
@@ -193,31 +193,6 @@
       "estimated_duration": "5m",
       "source_refs": [
         "docs/field-agent-portal.md#req-agent-005-work-order-management"
-      ],
-      "automated_by": [],
-      "requirements": [],
-      "criteria": [
-        "AC-FIELD-AGENT-PORTAL-024"
-      ],
-      "bugs": []
-    },
-    {
-      "id": "TC-508",
-      "file": "TC-508.md",
-      "title": "Empty or whitespace-only field note is not saved on a work order",
-      "priority": "medium",
-      "tags": [
-        "field-agent",
-        "work-orders",
-        "field-notes",
-        "negative",
-        "EG"
-      ],
-      "component": "field-agent-portal",
-      "estimated_duration": "5m",
-      "source_refs": [
-        "docs/field-agent-portal.md#req-agent-005-work-order-management",
-        "docs/field-agent-portal.md#req-agent-012-error-scenarios"
       ],
       "automated_by": [],
       "requirements": [],

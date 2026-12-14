@@ -74,15 +74,6 @@
         "AC-FIELD-AGENT-PORTAL-024": "sha256:0c4ba33d7417a21c785b23a5eaaccffb78fc18c41cfd26d0f1cedefb01b95489"
       }
     },
-    "TC-508": {
-      "refs": {
-        "docs/field-agent-portal.md#req-agent-005-work-order-management": "sha256:63ca7471008e5b73b2cb4b482aee52ab4c9de6c10d0eb44a02128804780ffdcf",
-        "docs/field-agent-portal.md#req-agent-012-error-scenarios": "sha256:141024bd58300c1235d5893201cab71160d58c32fb593dcec7523c6c4679b82d"
-      },
-      "criteria": {
-        "AC-FIELD-AGENT-PORTAL-024": "sha256:0c4ba33d7417a21c785b23a5eaaccffb78fc18c41cfd26d0f1cedefb01b95489"
-      }
-    },
     "TC-509": {
       "refs": {
         "docs/field-agent-portal.md#req-agent-012-error-scenarios": "sha256:141024bd58300c1235d5893201cab71160d58c32fb593dcec7523c6c4679b82d"

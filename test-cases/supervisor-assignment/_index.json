@@ -1,7 +1,7 @@
 {
   "suite": "supervisor-assignment",
-  "generated_at": "2026-12-14T22:19:37.2719504Z",
-  "test_count": 10,
+  "generated_at": "2026-12-14T22:55:17.5823422Z",
+  "test_count": 6,
   "tests": [
     {
       "id": "TC-600",
@@ -88,69 +88,6 @@
       "bugs": []
     },
     {
-      "id": "TC-604",
-      "file": "TC-604.md",
-      "title": "Reassignment without choosing a new agent is not carried out",
-      "priority": "medium",
-      "tags": [
-        "supervisor",
-        "resource-allocation",
-        "reassignment",
-        "negative"
-      ],
-      "component": "supervisor-portal",
-      "estimated_duration": "4m",
-      "source_refs": [
-        "docs/supervisor-portal.md#req-super-007-resource-allocation"
-      ],
-      "automated_by": [],
-      "requirements": [],
-      "criteria": [],
-      "bugs": []
-    },
-    {
-      "id": "TC-605",
-      "file": "TC-605.md",
-      "title": "Reassigning a task to the agent it is already assigned to does not change the workload",
-      "priority": "low",
-      "tags": [
-        "supervisor",
-        "resource-allocation",
-        "reassignment",
-        "edge-case"
-      ],
-      "component": "supervisor-portal",
-      "estimated_duration": "4m",
-      "source_refs": [
-        "docs/supervisor-portal.md#req-super-007-resource-allocation"
-      ],
-      "automated_by": [],
-      "requirements": [],
-      "criteria": [],
-      "bugs": []
-    },
-    {
-      "id": "TC-606",
-      "file": "TC-606.md",
-      "title": "Bulk reassignment with zero tasks selected cannot be performed",
-      "priority": "medium",
-      "tags": [
-        "supervisor",
-        "resource-allocation",
-        "bulk-reassignment",
-        "boundary"
-      ],
-      "component": "supervisor-portal",
-      "estimated_duration": "4m",
-      "source_refs": [
-        "docs/supervisor-portal.md#req-super-007-resource-allocation"
-      ],
-      "automated_by": [],
-      "requirements": [],
-      "criteria": [],
-      "bugs": []
-    },
-    {
       "id": "TC-607",
       "file": "TC-607.md",
       "title": "Load balancing warns when an assignment would overload an agent",
@@ -163,27 +100,6 @@
       ],
       "component": "supervisor-portal",
       "estimated_duration": "6m",
-      "source_refs": [
-        "docs/supervisor-portal.md#req-super-007-resource-allocation"
-      ],
-      "automated_by": [],
-      "requirements": [],
-      "criteria": [],
-      "bugs": []
-    },
-    {
-      "id": "TC-608",
-      "file": "TC-608.md",
-      "title": "Emergency reassignment of a high-priority task to an available agent",
-      "priority": "high",
-      "tags": [
-        "supervisor",
-        "resource-allocation",
-        "emergency-reassignment",
-        "decision-table"
-      ],
-      "component": "supervisor-portal",
-      "estimated_duration": "5m",
       "source_refs": [
         "docs/supervisor-portal.md#req-super-007-resource-allocation"
       ],

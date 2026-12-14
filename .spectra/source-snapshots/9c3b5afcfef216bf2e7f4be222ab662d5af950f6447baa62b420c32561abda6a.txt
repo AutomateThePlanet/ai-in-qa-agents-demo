@@ -1,0 +1,1 @@
+## authentication ### overview the api uses jwt (json web tokens) for authentication. tokens must be included in the authorization header for protected endpoints. ### token format authorization: bearer <token> ### token lifetime - access token: 30 minutes - refresh token: 7 days - token includes: userid, email, role, iat, exp

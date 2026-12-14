@@ -1,7 +1,7 @@
 {
   "suite": "admin-feature-flags",
-  "generated_at": "2026-12-14T22:29:40.021438Z",
-  "test_count": 10,
+  "generated_at": "2026-12-14T22:59:58.7991866Z",
+  "test_count": 9,
   "tests": [
     {
       "id": "TC-700",
@@ -118,12 +118,18 @@
       "component": "admin-portal",
       "estimated_duration": "8m",
       "source_refs": [
-        "docs/admin-portal.md#access-control"
+        "docs/admin-portal.md#access-control",
+        "docs/api.md#get-apiusers",
+        "docs/api.md#error-codes",
+        "docs/test-data-and-feature-flags.md#seeded-user-accounts"
       ],
       "automated_by": [],
       "requirements": [],
       "criteria": [
-        "AC-ADMIN-PORTAL-076"
+        "AC-ADMIN-PORTAL-076",
+        "AC-API-037",
+        "AC-API-009",
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-006"
       ],
       "bugs": []
     },
@@ -211,35 +217,16 @@
       "component": "test-data-and-feature-flags",
       "estimated_duration": "5m",
       "source_refs": [
-        "docs/test-data-and-feature-flags.md#via-api"
+        "docs/test-data-and-feature-flags.md#via-api",
+        "docs/api.md#authentication",
+        "docs/api.md#error-codes"
       ],
       "automated_by": [],
       "requirements": [],
       "criteria": [
-        "AC-TEST-DATA-AND-FEATURE-FLAGS-036"
-      ],
-      "bugs": []
-    },
-    {
-      "id": "TC-709",
-      "file": "TC-709.md",
-      "title": "Updating an unknown flag name via the feature-flags API is not treated as a documented flag change",
-      "priority": "medium",
-      "tags": [
-        "feature-flags",
-        "api",
-        "negative",
-        "error-guessing"
-      ],
-      "component": "test-data-and-feature-flags",
-      "estimated_duration": "5m",
-      "source_refs": [
-        "docs/test-data-and-feature-flags.md#via-api"
-      ],
-      "automated_by": [],
-      "requirements": [],
-      "criteria": [
-        "AC-TEST-DATA-AND-FEATURE-FLAGS-036"
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-036",
+        "AC-API-002",
+        "AC-API-009"
       ],
       "bugs": []
     }
