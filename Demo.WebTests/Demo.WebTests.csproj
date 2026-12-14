@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\BELLATRIX\shared\SharedAssemblyInfo.targets" />
+
+  <ItemGroup>
+    <PackageReference Include="ReportPortal.VSTest.TestLogger" Version="3.8.0" />
+    
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="NUnit" Version="4.4.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <PackageReference Include="Unity" Version="5.11.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BELLATRIX\src\Bellatrix.Core\Bellatrix.Core.csproj" />
+    <ProjectReference Include="..\BELLATRIX\src\Bellatrix.Layout\Bellatrix.Layout.csproj" />
+    <ProjectReference Include="..\BELLATRIX\src\Bellatrix.Plugins.Screenshots\Bellatrix.Plugins.Screenshots.csproj" />
+    <ProjectReference Include="..\BELLATRIX\src\Bellatrix.Plugins.Video\Bellatrix.Plugins.Video.csproj" />
+    <ProjectReference Include="..\BELLATRIX\src\Bellatrix.Web\Bellatrix.Web.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="testFrameworkSettings.$(Configuration).json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

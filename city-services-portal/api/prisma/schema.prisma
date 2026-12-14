@@ -1,0 +1,786 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  role         String   // CITIZEN, CLERK, FIELD_AGENT, SUPERVISOR, ADMIN
+  passwordHash String
+  departmentId String?
+  
+  // Email verification
+  emailConfirmed Boolean @default(false)
+  emailConfirmationToken String?
+  emailConfirmationExpires DateTime?
+  
+  // Password reset
+  passwordResetToken String?
+  passwordResetExpires DateTime?
+  
+  // Account status with enhanced lifecycle management
+  status String @default("PENDING_EMAIL_VERIFICATION") // ACTIVE, INACTIVE, PENDING_EMAIL_VERIFICATION, PASSWORD_RESET_REQUIRED, SUSPENDED, ARCHIVED
+  isActive Boolean @default(true) // Legacy field, kept for backward compatibility
+  statusChangedAt DateTime?
+  statusChangeReason String?
+  
+  // Profile fields
+  firstName    String?
+  lastName     String?
+  phone        String?
+  alternatePhone String?
+  streetAddress String?
+  city         String?
+  state        String?
+  postalCode   String?
+  country      String?
+  
+  // Preferences
+  preferredLanguage String? @default("EN")
+  communicationMethod String? @default("EMAIL")
+  emailNotifications Boolean @default(true)
+  smsNotifications Boolean @default(false)
+  marketingEmails Boolean @default(false)
+  serviceUpdates Boolean @default(true)
+  twoFactorEnabled Boolean @default(false)
+  securityQuestion String?
+  securityAnswer String?
+  
+  // Staff account management
+  isStaffAccount Boolean @default(false)
+  createdById String? // User who created this staff account
+  employeeId String? // Optional employee ID for staff
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  department       Department?      @relation(fields: [departmentId], references: [id])
+  createdRequests  ServiceRequest[] @relation("CreatedBy")
+  assignedRequests ServiceRequest[] @relation("AssignedTo")
+  comments         Comment[]
+  attachments      Attachment[]
+  assignments      Assignment[]     @relation("AssignedBy")
+  assignedTasks    Assignment[]     @relation("AssignedTo")
+  upvotes          Upvote[]
+
+  // Role management relations
+  rolePermissions  UserRolePermission[]
+  roleHistory      RoleChangeHistory[] @relation("RoleChangeUser")
+  performedRoleChanges RoleChangeHistory[] @relation("RoleChangePerformer")
+  createdStaffAccounts User[] @relation("StaffAccountCreator")
+  createdByStaff   User? @relation("StaffAccountCreator", fields: [createdById], references: [id])
+  
+  // Supervisor role relations
+  qualityReviews           QualityReview[]
+  staffPerformance         StaffPerformance[]
+  workloadAssignments      WorkloadAssignment[] @relation("WorkloadAssignee")
+  supervisedAssignments    WorkloadAssignment[] @relation("WorkloadSupervisor")
+  previousAssignments      WorkloadAssignment[] @relation("WorkloadPrevious")
+  performanceGoalsAsUser   PerformanceGoal[]    @relation("GoalUser")
+  performanceGoalsAsSupervisor PerformanceGoal[] @relation("GoalSupervisor")
+  createdCollaborations    TeamCollaboration[]  @relation("CollaborationCreator")
+  
+  // Field Agent relations
+  fieldWorkOrders          FieldWorkOrder[]     @relation("AssignedAgent")
+  supervisedWorkOrders     FieldWorkOrder[]     @relation("SupervisorAgent")
+  agentTimeTracking        AgentTimeTracking[]
+  agentStatusUpdates       AgentStatus[]
+  fieldPhotos              FieldPhoto[]
+  additionalIssuesReported AdditionalIssue[]
+  partsUsed                PartUsage[]
+  
+  // Community ranking relations
+  communityStats           CommunityStats[]
+  achievements             UserAchievement[]
+
+  @@map("users")
+}
+
+model Department {
+  id   String @id @default(uuid())
+  name String
+  slug String @unique
+
+  users           User[]
+  serviceRequests ServiceRequest[]
+  
+  // Supervisor role relations
+  departmentMetrics   DepartmentMetrics[]
+  staffPerformance    StaffPerformance[]
+  teamCollaborations  TeamCollaboration[]
+
+  @@map("departments")
+}
+
+model ServiceRequest {
+  id           String    @id @default(uuid())
+  code         String    @unique
+  title        String
+  description  String
+  category     String
+  priority     String    @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  status       String    @default("DRAFT")  // DRAFT, SUBMITTED, TRIAGED, etc.
+  
+  // Date fields
+  dateOfRequest DateTime
+  
+  // Location fields
+  streetAddress String?
+  city          String?
+  postalCode    String?
+  locationText  String
+  landmark      String?
+  accessInstructions String?
+  lat           Float?
+  lng           Float?
+  
+  // Contact fields
+  contactMethod     String?    // EMAIL, PHONE, SMS
+  email             String?
+  phone             String?
+  alternatePhone    String?
+  bestTimeToContact String?
+  
+  // Mailing address
+  mailingStreetAddress String?
+  mailingCity          String?
+  mailingPostalCode    String?
+  
+  // Issue details
+  issueType         String?
+  severity          Int?       // 1-10 scale
+  isRecurring       Boolean    @default(false)
+  isEmergency       Boolean    @default(false)
+  hasPermits        Boolean    @default(false)
+  
+  // Service impact
+  affectedServices  String?    // JSON array stored as string
+  estimatedValue    Float?
+  
+  // Additional contacts (JSON array stored as string)
+  additionalContacts String?
+  
+  // User experience
+  satisfactionRating Int?      // 1-5 scale
+  formComments       String?   // Additional comments from form (renamed to avoid conflict)
+  
+  // Legal and preferences
+  agreesToTerms      Boolean   @default(true)
+  wantsUpdates       Boolean   @default(true)
+  
+  // Scheduled service
+  preferredDate      DateTime?
+  preferredTime      String?
+  
+  // System fields
+  createdBy    String
+  assignedTo   String?
+  departmentId String?
+  version      Int       @default(1)
+  slaDueAt     DateTime?
+  closedAt     DateTime?
+  reopenUntil  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  creator     User        @relation("CreatedBy", fields: [createdBy], references: [id])
+  assignee    User?       @relation("AssignedTo", fields: [assignedTo], references: [id])
+  department  Department? @relation(fields: [departmentId], references: [id])
+  comments    Comment[]
+  attachments Attachment[]
+  assignments Assignment[]
+  eventLogs   EventLog[]
+  upvotes     Upvote[]
+  
+  // Supervisor role relations
+  qualityReviews      QualityReview[]
+  workloadAssignments WorkloadAssignment[]
+  
+  // Field Agent relations
+  fieldWorkOrders     FieldWorkOrder[]
+
+  @@map("service_requests")
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  requestId  String
+  authorId   String
+  body       String
+  visibility String   // PUBLIC, INTERNAL
+  createdAt  DateTime @default(now())
+
+  request ServiceRequest @relation(fields: [requestId], references: [id])
+  author  User          @relation(fields: [authorId], references: [id])
+
+  @@map("comments")
+}
+
+model Attachment {
+  id           String   @id @default(uuid())
+  requestId    String
+  uploadedById String
+  filename     String
+  mime         String
+  size         Int
+  data         Bytes    // Store image data directly in database
+  url          String?  // Optional external URL (for backward compatibility)
+  createdAt    DateTime @default(now())
+
+  request    ServiceRequest @relation(fields: [requestId], references: [id])
+  uploadedBy User           @relation(fields: [uploadedById], references: [id])
+
+  @@map("attachments")
+}
+
+model Assignment {
+  id           String   @id @default(uuid())
+  requestId    String
+  assigneeId   String
+  assignedById String
+  assignedAt   DateTime @default(now())
+
+  request    ServiceRequest @relation(fields: [requestId], references: [id])
+  assignee   User           @relation("AssignedTo", fields: [assigneeId], references: [id])
+  assignedBy User           @relation("AssignedBy", fields: [assignedById], references: [id])
+
+  @@map("assignments")
+}
+
+model EventLog {
+  id        String   @id @default(uuid())
+  requestId String
+  type      String
+  payload   String   // JSON stored as string
+  createdAt DateTime @default(now())
+
+  request ServiceRequest @relation(fields: [requestId], references: [id])
+
+  @@map("event_logs")
+}
+
+model Upvote {
+  id        String   @id @default(uuid())
+  userId    String
+  requestId String
+  createdAt DateTime @default(now())
+
+  user    User           @relation(fields: [userId], references: [id])
+  request ServiceRequest @relation(fields: [requestId], references: [id])
+
+  @@unique([userId, requestId])
+  @@map("upvotes")
+}
+
+// Legacy feature flag model (kept for backward compatibility)
+model FeatureFlag {
+  key   String @id
+  value String // JSON stored as string
+
+  @@map("feature_flags")
+}
+
+// Enhanced feature flag system for testing and bug simulation
+model TestingFeatureFlag {
+  id                 String   @id @default(uuid())
+  key                String   @unique
+  name               String
+  description        String
+  category           String   // Authentication, ServiceRequests, UI/UX, Search, Notifications
+  impactLevel        String   // HIGH, MEDIUM, LOW
+  isEnabled          Boolean  @default(false)
+  isMasterControlled Boolean  @default(true)
+  defaultValue       Boolean  @default(false)
+  metadata           String?  // JSON for additional configuration
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([category])
+  @@index([isEnabled])
+  @@map("testing_feature_flags")
+}
+
+// Supervisor Role Extensions
+
+model DepartmentMetrics {
+  id           String   @id @default(uuid())
+  departmentId String
+  metricType   String   // "avgResolutionTime", "slaCompliance", "satisfaction", etc.
+  value        Float
+  period       String   // "daily", "weekly", "monthly", "quarterly"
+  periodStart  DateTime
+  periodEnd    DateTime
+  calculatedAt DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  department Department @relation(fields: [departmentId], references: [id])
+
+  @@unique([departmentId, metricType, period, periodStart])
+  @@map("department_metrics")
+}
+
+model QualityReview {
+  id                        String   @id @default(uuid())
+  requestId                 String
+  reviewerId                String
+  qualityScore              Int      // Overall score 1-10
+  communicationScore        Int      // 1-10 scale
+  technicalAccuracyScore    Int      // 1-10 scale
+  timelinessScore          Int      // 1-10 scale
+  citizenSatisfactionScore Int      // 1-10 scale
+  improvementSuggestions   String?
+  followUpRequired         Boolean  @default(false)
+  calibrationSession       String?  // Reference to training session
+  reviewStatus             String   @default("COMPLETED") // PENDING, COMPLETED, ARCHIVED
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  request  ServiceRequest @relation(fields: [requestId], references: [id])
+  reviewer User           @relation(fields: [reviewerId], references: [id])
+
+  @@unique([requestId, reviewerId])
+  @@map("quality_reviews")
+}
+
+model StaffPerformance {
+  id                        String   @id @default(uuid())
+  userId                    String
+  departmentId              String
+  performancePeriod         String   // "2024-Q1", "2024-01", etc.
+  averageHandlingTime       Int      // in minutes
+  completedRequests         Int      // number of requests completed
+  qualityScore              Float?   // average quality review score
+  citizenSatisfactionRating Float?   // average satisfaction from surveys
+  overtimeHours             Float    @default(0.0)
+  productivityScore         Float?   // calculated productivity metric
+  goalsAchieved             Int      @default(0)
+  goalsMissed              Int      @default(0)
+  trainingHoursCompleted   Int      @default(0)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id])
+  department Department @relation(fields: [departmentId], references: [id])
+
+  @@unique([userId, performancePeriod])
+  @@map("staff_performance")
+}
+
+model WorkloadAssignment {
+  id               String    @id @default(uuid())
+  requestId        String
+  assignedFrom     String?   // Previous assignee ID
+  assignedTo       String    // Current assignee ID
+  assignedBy       String    // Supervisor who made assignment
+  assignmentReason String?   // Why this assignment was made
+  workloadScore    Float?    // Algorithm-calculated workload impact (0-100)
+  estimatedEffort  Int?      // Estimated hours to complete
+  skillsRequired   String?   // JSON array of required skills
+  priorityWeight   Float?    // Assignment priority weight
+  isActive         Boolean   @default(true)
+  completedAt      DateTime?
+  createdAt        DateTime  @default(now())
+
+  request      ServiceRequest @relation(fields: [requestId], references: [id])
+  assignedUser User           @relation("WorkloadAssignee", fields: [assignedTo], references: [id])
+  supervisor   User           @relation("WorkloadSupervisor", fields: [assignedBy], references: [id])
+  previousUser User?          @relation("WorkloadPrevious", fields: [assignedFrom], references: [id])
+
+  @@map("workload_assignments")
+}
+
+model PerformanceGoal {
+  id          String    @id @default(uuid())
+  userId      String
+  supervisorId String
+  title       String
+  description String
+  targetValue Float?    // Numeric target (e.g., resolution time < 24 hours)
+  currentValue Float?   // Current progress
+  unit        String?   // Unit of measurement (hours, requests, percentage)
+  dueDate     DateTime
+  status      String    @default("ACTIVE") // ACTIVE, ACHIEVED, MISSED, CANCELLED
+  priority    String    @default("MEDIUM") // LOW, MEDIUM, HIGH
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  completedAt DateTime?
+
+  user       User @relation("GoalUser", fields: [userId], references: [id])
+  supervisor User @relation("GoalSupervisor", fields: [supervisorId], references: [id])
+
+  @@map("performance_goals")
+}
+
+model TeamCollaboration {
+  id              String   @id @default(uuid())
+  departmentId    String
+  collaborationType String // "STANDUP", "PEER_REVIEW", "KNOWLEDGE_SHARE", "TRAINING"
+  title          String
+  description    String?
+  participants   String   // JSON array of user IDs
+  scheduledAt    DateTime?
+  completedAt    DateTime?
+  outcome        String?  // Summary of results/outcomes
+  actionItems    String?  // JSON array of follow-up actions
+  createdBy      String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  department Department @relation(fields: [departmentId], references: [id])
+  creator    User       @relation("CollaborationCreator", fields: [createdBy], references: [id])
+
+  @@map("team_collaborations")
+}
+
+// Field Agent Models
+
+model FieldWorkOrder {
+  id           String   @id @default(uuid())
+  requestId    String
+  assignedAgentId String
+  supervisorId String?
+  priority     String   @default("NORMAL") // EMERGENCY, HIGH, NORMAL, LOW
+  
+  // Location Intelligence
+  gpsLat       Float?
+  gpsLng       Float?
+  gpsAccuracy  Float?
+  navigationLink String?
+  estimatedTravelTime Int? // in minutes
+  optimalRoute String?   // JSON string of route points
+  
+  // Work Details
+  taskType     String
+  estimatedDuration Int    // in minutes
+  requiredSkills String?  // JSON array as string
+  requiredTools String?   // JSON array as string
+  safetyNotes  String?
+  
+  // Progress Tracking
+  status       String   @default("ASSIGNED") // ASSIGNED, EN_ROUTE, ON_SITE, IN_PROGRESS, COMPLETED, CANCELLED
+  checkInTime  DateTime?
+  checkOutTime DateTime?
+  actualDuration Int?   // in minutes
+  
+  // Documentation
+  completionNotes String?
+  citizenSignature String? // Base64 encoded signature
+  followUpRequired Boolean @default(false)
+  nextVisitScheduled DateTime?
+  
+  // System fields
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  completedAt  DateTime?
+  
+  request      ServiceRequest @relation(fields: [requestId], references: [id])
+  assignedAgent User          @relation("AssignedAgent", fields: [assignedAgentId], references: [id])
+  supervisor   User?          @relation("SupervisorAgent", fields: [supervisorId], references: [id])
+  
+  // Related data
+  photos       FieldPhoto[]
+  timeTracking AgentTimeTracking[]
+  additionalIssues AdditionalIssue[]
+  partsUsed    PartUsage[]
+  
+  @@map("field_work_orders")
+}
+
+model FieldPhoto {
+  id          String   @id @default(uuid())
+  workOrderId String
+  agentId     String
+  photoType   String   // BEFORE, DURING, AFTER, ISSUE, SAFETY
+  filename    String
+  mime        String
+  size        Int
+  data        Bytes    // Store image data directly
+  caption     String?
+  gpsLat      Float?
+  gpsLng      Float?
+  timestamp   DateTime @default(now())
+  
+  workOrder   FieldWorkOrder @relation(fields: [workOrderId], references: [id])
+  agent       User           @relation(fields: [agentId], references: [id])
+  
+  @@map("field_photos")
+}
+
+model AgentTimeTracking {
+  id          String   @id @default(uuid())
+  workOrderId String
+  agentId     String
+  timeType    String   // TRAVEL, SETUP, WORK, DOCUMENTATION, BREAK
+  startTime   DateTime
+  endTime     DateTime?
+  duration    Int?     // in minutes
+  notes       String?
+  
+  workOrder   FieldWorkOrder @relation(fields: [workOrderId], references: [id])
+  agent       User           @relation(fields: [agentId], references: [id])
+  
+  @@map("agent_time_tracking")
+}
+
+model AgentStatus {
+  id          String   @id @default(uuid())
+  agentId     String
+  status      String   // AVAILABLE, BUSY, BREAK, OFF_DUTY, EN_ROUTE
+  currentTaskId String?
+  currentLocation String? // JSON with lat/lng
+  vehicleStatus String? // IN_TRANSIT, PARKED, MAINTENANCE
+  estimatedAvailableTime DateTime?
+  lastUpdateTime DateTime @default(now())
+  
+  agent       User     @relation(fields: [agentId], references: [id])
+  
+  @@unique([agentId])
+  @@map("agent_status")
+}
+
+model AdditionalIssue {
+  id          String   @id @default(uuid())
+  workOrderId String
+  reportedById String
+  issueType   String
+  description String
+  severity    String   // LOW, MEDIUM, HIGH, CRITICAL
+  location    String?
+  photoIds    String?  // JSON array of photo IDs
+  requiresFollowUp Boolean @default(true)
+  createdAt   DateTime @default(now())
+  
+  workOrder   FieldWorkOrder @relation(fields: [workOrderId], references: [id])
+  reportedBy  User           @relation(fields: [reportedById], references: [id])
+  
+  @@map("additional_issues")
+}
+
+model PartUsage {
+  id          String   @id @default(uuid())
+  workOrderId String
+  agentId     String
+  partName    String
+  partNumber  String?
+  quantity    Int
+  unitCost    Float?
+  totalCost   Float?
+  notes       String?
+  usedAt      DateTime @default(now())
+  
+  workOrder   FieldWorkOrder @relation(fields: [workOrderId], references: [id])
+  agent       User           @relation(fields: [agentId], references: [id])
+  
+  @@map("part_usage")
+}
+
+// Community Ranking Models
+
+model CommunityStats {
+  id              String   @id @default(uuid())
+  userId          String
+  period          String   // "daily", "weekly", "monthly", "yearly", "all-time"
+  periodStart     DateTime
+  periodEnd       DateTime
+  
+  // Contribution metrics
+  requestsSubmitted      Int @default(0)
+  requestsApproved       Int @default(0)
+  requestsResolved       Int @default(0)
+  commentsPosted         Int @default(0)
+  upvotesReceived        Int @default(0)
+  upvotesGiven          Int @default(0)
+  
+  // Engagement metrics
+  helpfulComments        Int @default(0)
+  solutionsProvided      Int @default(0)
+  averageResponseTime    Float? // in hours
+  participationDays      Int @default(0)
+  
+  // Quality metrics
+  approvalRate           Float? // percentage
+  resolutionRate         Float? // percentage
+  satisfactionScore      Float? // average rating
+  
+  // Ranking scores
+  contributionScore      Float @default(0)
+  engagementScore        Float @default(0)
+  qualityScore           Float @default(0)
+  overallScore           Float @default(0)
+  rank                   Int?
+  previousRank           Int?
+  
+  // Metadata
+  calculatedAt    DateTime @default(now())
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  user User @relation(fields: [userId], references: [id])
+  
+  @@unique([userId, period, periodStart])
+  @@index([period, periodStart])
+  @@index([overallScore])
+  @@map("community_stats")
+}
+
+model UserAchievement {
+  id           String   @id @default(uuid())
+  userId       String
+  achievementId String
+  unlockedAt   DateTime @default(now())
+  progress     Int      @default(100) // percentage
+  metadata     String?  // JSON for additional data
+  
+  user         User        @relation(fields: [userId], references: [id])
+  achievement  Achievement @relation(fields: [achievementId], references: [id])
+  
+  @@unique([userId, achievementId])
+  @@map("user_achievements")
+}
+
+model Achievement {
+  id           String   @id @default(uuid())
+  name         String   @unique
+  description  String
+  icon         String?
+  category     String   // "contribution", "engagement", "quality", "milestone"
+  tier         String   // "bronze", "silver", "gold", "platinum"
+  points       Int      @default(0)
+  requirement  String   // JSON describing requirements
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  
+  userAchievements UserAchievement[]
+  
+  @@map("achievements")
+}
+
+model CommunityTrend {
+  id           String   @id @default(uuid())
+  category     String
+  metric       String
+  value        Float
+  change       Float    // percentage change from previous period
+  period       String
+  periodStart  DateTime
+  periodEnd    DateTime
+  metadata     String?  // JSON for additional data
+  createdAt    DateTime @default(now())
+  
+  @@unique([category, metric, period, periodStart])
+  @@index([category, period])
+  @@map("community_trends")
+}
+
+// Role Management Models
+
+model Role {
+  id           String   @id @default(uuid())
+  name         String   @unique // CITIZEN, CLERK, FIELD_AGENT, SUPERVISOR, ADMIN
+  displayName  String
+  description  String?
+  isSystem     Boolean  @default(true) // System roles cannot be deleted
+  isActive     Boolean  @default(true)
+  hierarchy    Int      @default(0) // Higher number = higher authority
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  permissions  RolePermission[]
+  userRoles    UserRolePermission[]
+  
+  @@map("roles")
+}
+
+model Permission {
+  id           String   @id @default(uuid())
+  resource     String   // service_requests, users, departments, reports, system
+  action       String   // view, create, edit, delete, assign, resolve, export, manage
+  scope        String?  // own, department, all
+  description  String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  
+  roles        RolePermission[]
+  userOverrides UserRolePermission[]
+  
+  @@unique([resource, action, scope])
+  @@map("permissions")
+}
+
+model RolePermission {
+  id           String   @id @default(uuid())
+  roleId       String
+  permissionId String
+  granted      Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRolePermission {
+  id           String   @id @default(uuid())
+  userId       String
+  roleId       String?
+  permissionId String?
+  granted      Boolean  @default(true) // Can be used to revoke specific permissions
+  expiresAt    DateTime? // For temporary permissions
+  grantedBy    String?
+  reason       String?
+  createdAt    DateTime @default(now())
+  
+  user         User        @relation(fields: [userId], references: [id])
+  role         Role?       @relation(fields: [roleId], references: [id])
+  permission   Permission? @relation(fields: [permissionId], references: [id])
+  
+  @@unique([userId, roleId, permissionId])
+  @@map("user_role_permissions")
+}
+
+model RoleChangeHistory {
+  id           String   @id @default(uuid())
+  userId       String
+  previousRole String?
+  newRole      String
+  changedBy    String
+  reason       String?
+  metadata     String?  // JSON for additional context
+  createdAt    DateTime @default(now())
+  
+  user         User @relation("RoleChangeUser", fields: [userId], references: [id])
+  performer    User @relation("RoleChangePerformer", fields: [changedBy], references: [id])
+  
+  @@index([userId, createdAt])
+  @@map("role_change_history")
+}
+
+model StaffAccount {
+  id                String   @id @default(uuid())
+  email             String   @unique
+  temporaryPassword String
+  role              String
+  departmentId      String?
+  employeeId        String?
+  firstName         String?
+  lastName          String?
+  phone             String?
+  invitationToken   String?  @unique
+  invitationExpires DateTime?
+  accountCreated    Boolean  @default(false)
+  createdBy         String
+  metadata          String?  // JSON for additional data
+  createdAt         DateTime @default(now())
+  activatedAt       DateTime?
+  
+  @@index([invitationToken])
+  @@map("staff_accounts")
+}
