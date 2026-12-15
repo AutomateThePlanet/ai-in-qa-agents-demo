@@ -1,0 +1,212 @@
+{
+  "run_id": "a4552f82-58fc-4544-b8d4-00b64b6d53ce",
+  "suite": "public-board",
+  "environment": "local",
+  "started_at": "2026-12-15T02:57:22.8778989+02:00",
+  "completed_at": "2026-12-15T00:58:31.1349083Z",
+  "duration_minutes": 1.1,
+  "executed_by": "Anton Angelov",
+  "status": "Completed",
+  "summary": {
+    "total": 6,
+    "passed": 0,
+    "failed": 4,
+    "skipped": 0,
+    "blocked": 2,
+    "pending": 0,
+    "pass_rate": 0
+  },
+  "results": [
+    {
+      "test_id": "TC-300",
+      "title": "Anonymous visitor opens /public and sees the public requests list without logging in",
+      "status": "Failed",
+      "attempt": 1,
+      "duration_ms": 50,
+      "notes": "Step 3: /public loads anonymously with no redirect to login (URL stays http://localhost:5173/public, heading \u0027Public Service Requests Board\u0027 shown) - that part passes. Expected a list of public requests but none is rendered: [data-testid=\u0027cs-public-board-page\u0027] contains only the heading, a welcome paragraph and a \u0027Login to Submit Request\u0027 link. PublicBoardPage.tsx is a static placeholder with no data fetch. Screenshot: .bellatrix/screenshots/public-board-run.png",
+      "preconditions": "The visitor is not logged in (no active session). At least one public request exists in the system.",
+      "steps": [
+        "Open a browser with no logged-in session",
+        "Navigate directly to the /public URL of the portal",
+        "Observe the page that is displayed"
+      ],
+      "expected_result": "The Public Board page is displayed without redirecting to login or asking for credentials, and it shows the list of public requests.",
+      "test_data": "URL: /public",
+      "priority": "High",
+      "tags": [
+        "public-board",
+        "happy_path",
+        "UC",
+        "anonymous"
+      ],
+      "component": "citizen-portal",
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ]
+    },
+    {
+      "test_id": "TC-301",
+      "title": "Public request on the board shows title, description, category, status, submission date and upvote count",
+      "status": "Failed",
+      "attempt": 1,
+      "duration_ms": 49,
+      "notes": "Step 2: no public request can be located on /public - no request entries are rendered (only heading, welcome text, login link). Title, description, category, status, submission date and upvote count cannot be found. Screenshot: .bellatrix/screenshots/public-board-run.png",
+      "preconditions": "The visitor is not logged in. At least one public request exists in the system.",
+      "steps": [
+        "Navigate to /public without logging in",
+        "Locate a public request in the list",
+        "Check that the request title is shown",
+        "Check that the request description is shown",
+        "Check that the category and the status are shown",
+        "Check that the submission date is shown",
+        "Check that the upvote count is shown"
+      ],
+      "expected_result": "The public request shows its title and description, category and status, submission date, and its upvote count.",
+      "test_data": "Any existing public request",
+      "priority": "High",
+      "tags": [
+        "public-board",
+        "happy_path",
+        "EP"
+      ],
+      "component": "citizen-portal",
+      "criteria": [
+        "AC-CITIZEN-PORTAL-065"
+      ],
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ]
+    },
+    {
+      "test_id": "TC-302",
+      "title": "Public board does not reveal citizen names or contact information",
+      "status": "Blocked",
+      "attempt": 1,
+      "duration_ms": 65,
+      "notes": "Blocked by the TC-300 defect: step 2 cannot be performed because /public renders no request entries, so John\u0027s request cannot be found and its entry cannot be inspected. Observation: the page text contains no names, emails or phone numbers, but this only shows that the empty page leaks nothing. It does not show that a request entry hides personal data. Screenshot: .bellatrix/screenshots/public-board-run.png",
+      "preconditions": "The visitor is not logged in. A public request exists that was submitted by a known citizen (e.g. john@example.com, John\u0027s request).",
+      "steps": [
+        "Navigate to /public without logging in",
+        "Find the public request submitted by the known citizen",
+        "Inspect the request entry on the board for the citizen\u0027s name",
+        "Inspect the request entry for contact information such as the citizen\u0027s email address or phone number",
+        "Inspect the rest of the public board for any other personal information"
+      ],
+      "expected_result": "No citizen names or contact information (e.g. \u0027John\u0027, \u0027john@example.com\u0027, phone number) appear on the public board; no personal information is visible, so privacy is maintained.",
+      "test_data": "Submitting citizen: john@example.com",
+      "priority": "High",
+      "tags": [
+        "public-board",
+        "security",
+        "privacy",
+        "EG"
+      ],
+      "component": "citizen-portal",
+      "criteria": [
+        "AC-CITIZEN-PORTAL-066"
+      ],
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ]
+    },
+    {
+      "test_id": "TC-303",
+      "title": "Public board is a read-only view with no controls to change requests",
+      "status": "Blocked",
+      "attempt": 1,
+      "duration_ms": 53,
+      "notes": "Blocked by the TC-300 defect: steps 1 and 5 (note a request\u0027s status before and after reload) cannot be performed because /public renders no requests. Observation for steps 2-4: the only interactive controls are the \u0027Login to Submit Request\u0027 link, the \u0027City Services Portal\u0027 header link and the language switcher (cs-language-switcher), so no edit, status-change or comment controls are offered. Screenshot: .bellatrix/screenshots/public-board-run.png",
+      "preconditions": "The visitor is not logged in. At least one public request exists with a known status.",
+      "steps": [
+        "Starting on the /public page as an anonymous visitor, note the status of a public request",
+        "Look for any control to edit the request\u0027s title, description or other fields",
+        "Look for any control to change the request\u0027s status",
+        "Look for any control to add a comment to the request",
+        "Reload the /public page and note the status of the same request"
+      ],
+      "expected_result": "The public board is read-only: no edit, status-change or comment controls are offered, and the request remains in its original status after the visit.",
+      "test_data": "Any existing public request",
+      "priority": "Medium",
+      "tags": [
+        "public-board",
+        "negative",
+        "ST",
+        "read-only"
+      ],
+      "component": "citizen-portal",
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ]
+    },
+    {
+      "test_id": "TC-304",
+      "title": "Basic filtering on the public board narrows the list to matching requests",
+      "status": "Failed",
+      "attempt": 1,
+      "duration_ms": 46,
+      "notes": "Step 1: no requests are shown on /public. Step 2: no filtering control exists. The interactive controls are only 2 links and the language switcher, with no select, input or filter chips. Expected basic filtering by category or status, actual none. Screenshot: .bellatrix/screenshots/public-board-run.png",
+      "preconditions": "The visitor is not logged in. Public requests exist in at least two different categories or statuses.",
+      "steps": [
+        "Navigate to /public without logging in and note the requests shown",
+        "Using the board\u0027s basic filtering, select a value that matches only some of the requests (valid class: a category or status present on the board)",
+        "Observe the list of requests"
+      ],
+      "expected_result": "The list shows only the public requests matching the selected filter; requests that do not match are no longer displayed.",
+      "test_data": "A category or status value present among the public requests",
+      "priority": "Medium",
+      "tags": [
+        "public-board",
+        "edge_case",
+        "EP",
+        "filtering"
+      ],
+      "component": "citizen-portal",
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ]
+    },
+    {
+      "test_id": "TC-305",
+      "title": "Public board basic filtering is available without login in a read-only view",
+      "status": "Failed",
+      "attempt": 1,
+      "duration_ms": 49,
+      "notes": "Step 2: basic filtering is not available on /public because the page has no filter control (interactive controls are only 2 links and the language switcher). Partial observations: the page loads without login, is read-only, and shows no personal information. The core expectation \u0027basic filtering is available and can be applied\u0027 fails. Screenshot: .bellatrix/screenshots/public-board-run.png",
+      "preconditions": "The visitor is not logged in. Public requests exist on the board.",
+      "steps": [
+        "Navigate to /public without logging in",
+        "Use the board\u0027s basic filtering to apply a filter to the public requests",
+        "Observe the list of requests"
+      ],
+      "expected_result": "Basic filtering is available and can be applied without logging in; the board remains a read-only view of public requests and no personal information (citizen names or contact info) is visible.",
+      "test_data": "Any filter value offered by the board\u0027s basic filtering",
+      "priority": "Low",
+      "tags": [
+        "public-board",
+        "boundary",
+        "BVA",
+        "filtering"
+      ],
+      "component": "citizen-portal",
+      "criteria": [
+        "AC-CITIZEN-PORTAL-064"
+      ],
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-011-public-board-access"
+      ]
+    }
+  ],
+  "timing": {
+    "total_test_duration_ms": 312,
+    "average_test_duration_ms": 52
+  }
+}
