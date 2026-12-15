@@ -121,7 +121,7 @@
     }
   },
   "apiSettings": {
-    "baseUrl": "http://localhost:3001",
+    "baseUrl": "http://localhost:3101",
     "clientTimeoutSeconds": "30",
     "maxRetryAttempts": "3",
     "pauseBetweenFailures": "1",

@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "generated_at": "2026-12-14T10:51:38.7581295+00:00",
+  "generated_at": "2026-12-15T14:42:50.207533+00:00",
   "checksums": {
     "docs/admin-portal.md": "6bf6e8f5585b9cbc5892dd2f9ecb9ad9fb894733c6c978d305237e8c5d26e54a",
-    "docs/api.md": "159b6839c47626f6ed349ec1aec828fea8a880ba4805807b799423a4ae886c42",
+    "docs/api.md": "9535804fc45632c4083c4ef555cc7fe98430183bec54acd0ccc33a96bd2e3063",
     "docs/citizen-portal.md": "2251df7069cc152cfb8837d5f0e971a72c31608a604f2c1ca109383dcd044e37",
     "docs/clerk-portal.md": "a88915cc75c23d47380fbf1e9903dfe2f6486fdfa44288bd629d9a672e1458ac",
     "docs/field-agent-portal.md": "4f2e145992cdac625bbcae5106ecee72ea2892e2d21124d74823e6a24554a364",

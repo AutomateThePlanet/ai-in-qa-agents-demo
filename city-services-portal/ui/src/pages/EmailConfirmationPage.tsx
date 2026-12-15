@@ -17,6 +17,7 @@ import {
 import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
 
+import { API_BASE_URL } from '../config/apiConfig';
 const EmailConfirmationPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ const EmailConfirmationPage: React.FC = () => {
       }
 
       try {
-        const response = await axios.get(`http://localhost:3001/api/v1/auth/confirm-email`, {
+        const response = await axios.get(`${API_BASE_URL}/auth/confirm-email`, {
           params: { token }
         });
 
