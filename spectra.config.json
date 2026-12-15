@@ -26,7 +26,7 @@
   "ai": {
     "_comment_ai": "Spec 069: SPECTRA no longer runs an in-process model \u2014 all inference is your Claude Code session \u2014 so there is no \u0060providers\u0060 block. The critic runs as the \u0060spectra-critic\u0060 subagent on \u0060critic.model\u0060 (an alias such as sonnet or opus, a model id, or inherit); run \u0060spectra update-skills\u0060 after changing it. The generation batch size is \u0060generation.batch_size\u0060.",
     "critic": {
-      "model": "sonnet"
+      "model": "haiku"
     },
     "generation_timeout_minutes": 5,
     "analysis_timeout_minutes": 2

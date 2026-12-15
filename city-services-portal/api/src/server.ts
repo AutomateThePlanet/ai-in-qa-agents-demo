@@ -32,7 +32,7 @@ import communityRoutes from './routes/community';
 import testingFlagsRoutes from './routes/testingFlags';
 
 const app = express();
-const port = parseInt(process.env.PORT || '3001', 10);
+const port = parseInt(process.env.PORT || '3101', 10);
 
 // Security middleware
 app.use(helmet({

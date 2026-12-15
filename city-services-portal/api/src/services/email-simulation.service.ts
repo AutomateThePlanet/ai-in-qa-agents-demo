@@ -9,7 +9,7 @@ export class EmailSimulationService {
 
   constructor() {
     this.appUrl = process.env.APP_URL || 'http://localhost:5173';
-    this.apiUrl = process.env.API_URL || 'http://localhost:3001';
+    this.apiUrl = process.env.API_URL || 'http://localhost:3101';
     this.isEnabled = process.env.EMAIL_SIMULATION_ENABLED === 'true';
     this.logLevel = (process.env.EMAIL_SIMULATION_LOG_LEVEL as 'simple' | 'detailed') || 'detailed';
   }
