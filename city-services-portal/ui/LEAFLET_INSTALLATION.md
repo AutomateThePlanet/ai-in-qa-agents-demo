@@ -12,7 +12,7 @@ npm install leaflet react-leaflet @types/leaflet
 
 1. **Open a terminal/command prompt** in the UI directory:
    ```
-   cd C:\SourceCode\ai-in-qa-demo-app\city-services-portal\ui
+   cd city-services-portal\ui
    ```
 
 2. **Install the required packages:**
