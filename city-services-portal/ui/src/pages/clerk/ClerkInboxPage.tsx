@@ -33,6 +33,7 @@ import api from '../../lib/api';
 import LocationDisplayMap from '../../components/LocationDisplayMap';
 import AuthenticatedImage from '../../components/request-detail/AuthenticatedImage';
 
+import { API_BASE_URL } from '../../config/apiConfig';
 const ClerkInboxPage: React.FC = () => {
   const { t } = useTranslation();
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null);
@@ -760,7 +761,7 @@ const ClerkInboxPage: React.FC = () => {
                                   <Grid item xs={12} sm={6} key={attachment.id || index}>
                                     {attachment.mime?.startsWith('image/') ? (
                                       <AuthenticatedImage
-                                        src={`http://localhost:3001/api/v1/attachments/${attachment.id}/image`}
+                                        src={`${API_BASE_URL}/attachments/${attachment.id}/image`}
                                         alt={attachment.filename || `Attachment ${index + 1}`}
                                         sx={{
                                           width: '100%',

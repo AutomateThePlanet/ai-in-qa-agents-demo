@@ -9,6 +9,7 @@ import {
 import { ServiceRequest } from '../../types';
 import AuthenticatedImage from './AuthenticatedImage';
 
+import { API_BASE_URL } from '../../config/apiConfig';
 interface AttachmentsSectionProps {
   request: ServiceRequest;
 }
@@ -28,7 +29,7 @@ const AttachmentsSection: React.FC<AttachmentsSectionProps> = ({ request }) => {
                   <CardContent sx={{ p: 2 }}>
                     {attachment.mime?.startsWith('image/') ? (
                       <AuthenticatedImage
-                        src={`http://localhost:3001/api/v1/attachments/${attachment.id}/image`}
+                        src={`${API_BASE_URL}/attachments/${attachment.id}/image`}
                         alt={attachment.filename || `Attachment ${index + 1}`}
                         sx={{
                           width: '100%',

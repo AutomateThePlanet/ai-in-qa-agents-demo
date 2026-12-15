@@ -123,8 +123,8 @@ async function main() {
     console.log('\n🌐 Access Points:');
     console.log('================================================');
     console.log('   Frontend: http://localhost:5173');
-    console.log('   API: http://localhost:3001');
-    console.log('   API Docs: http://localhost:3001/api-docs');
+    console.log('   API: http://localhost:3101');
+    console.log('   API Docs: http://localhost:3101/api-docs');
     console.log('   Database Studio: npm run db:studio');
     
     console.log('\n✨ Features Ready for Testing:');

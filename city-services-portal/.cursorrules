@@ -127,7 +127,7 @@ SUBMITTED → TRIAGED → IN_PROGRESS → RESOLVED → CLOSED
 ### API Development
 ```bash
 cd city-services-portal/api
-npm run dev          # Start development server (port 3001)
+npm run dev          # Start development server (port 3101)
 npm run db:push      # Apply database schema
 npm run db:seed      # Seed with test data
 npm run db:studio    # Open Prisma Studio
@@ -208,7 +208,7 @@ make start           # Mac/Linux
 ## 📝 Documentation & Testing
 
 ### Available Documentation
-- **API Docs**: http://localhost:3001/api-docs (Swagger UI)
+- **API Docs**: http://localhost:3101/api-docs (Swagger UI)
 - **Architecture**: `.github/ARCHITECTURE.md`
 - **Testing Guide**: `.github/TESTING_GUIDE.md`
 - **Validation Summary**: `.github/VALIDATION_IMPLEMENTATION_SUMMARY.md`

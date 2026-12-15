@@ -142,7 +142,7 @@ export default router;
 npm run dev
 
 # Test registration with console email
-curl -X POST http://localhost:3001/api/v1/auth/register \
+curl -X POST http://localhost:3101/api/v1/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "firstName": "Test",

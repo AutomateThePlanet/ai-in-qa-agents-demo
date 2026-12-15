@@ -7,7 +7,7 @@ all driven by talking to the AI agent.
 
 | Folder | What it is |
 |---|---|
-| `city-services-portal/` | The app under test (React + Vite UI on :5173, Express + Prisma API on :3001). Do not change its code unless asked. |
+| `city-services-portal/` | The app under test (React + Vite UI on :5173, Express + Prisma API on :3101). Do not change its code unless asked. |
 | `docs/` | Product documentation. SPECTRA generates test cases only from these files. |
 | `test-cases/` | SPECTRA test cases (Markdown with YAML frontmatter), one folder per suite. |
 | `Demo.WebTests/` | BELLATRIX C# web tests (NUnit). Page objects in `Pages/`. |
@@ -16,7 +16,7 @@ all driven by talking to the AI agent.
 ## Run the app
 
 Windows: `start.bat` (first time: `install-and-run.bat`). The UI is http://localhost:5173, the API docs are
-http://localhost:3001/api-docs.
+http://localhost:3101/api-docs.
 
 Test accounts (password `password123` for all): citizen `john@example.com`, clerk `mary.clerk@city.gov`,
 field agent `field.agent@city.gov`, supervisor `supervisor@city.gov`, admin `admin@city.gov`. These are the accounts

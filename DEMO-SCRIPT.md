@@ -19,7 +19,7 @@ IDs and counts from the agent's report. See [REHEARSAL-REPORT.md](REHEARSAL-REPO
 
 1. `git switch -c live demo-start` (delete an old `live` branch first: `git branch -D live`), then
    `git submodule update --init` and `dotnet build Demo.WebTests/Demo.WebTests.csproj`.
-2. `start.bat`. Check http://localhost:5173 and http://localhost:3001/api-docs. Log in once as `john@example.com` /
+2. `start.bat`. Check http://localhost:5173 and http://localhost:3101/api-docs. Log in once as `john@example.com` /
    `password123`, then log out.
 3. In a second terminal: `npx --yes http-server .spectra -p 5500 -c-1` and open
    http://localhost:5500/seam-progress.html (the generation progress page; it does not work from `file://`, see

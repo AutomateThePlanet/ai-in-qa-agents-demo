@@ -32,11 +32,11 @@ npm run db:seed
 npm run dev
 ```
 
-The API will be available at `http://localhost:3001`
+The API will be available at `http://localhost:3101`
 
 ## API Documentation
 
-Interactive API documentation is available at `http://localhost:3001/api-docs`
+Interactive API documentation is available at `http://localhost:3101/api-docs`
 
 ## Search API
 
@@ -52,7 +52,7 @@ Simple search using query parameters. Ideal for:
 
 **Example:**
 ```bash
-curl -X GET "http://localhost:3001/api/v1/service-requests/search?status=SUBMITTED,TRIAGED&priority=HIGH&keyword=water&page=1&limit=10" \
+curl -X GET "http://localhost:3101/api/v1/service-requests/search?status=SUBMITTED,TRIAGED&priority=HIGH&keyword=water&page=1&limit=10" \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
@@ -83,7 +83,7 @@ Complex search with JSON body. Ideal for:
 
 **Example:**
 ```bash
-curl -X POST "http://localhost:3001/api/v1/service-requests/search" \
+curl -X POST "http://localhost:3101/api/v1/service-requests/search" \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -130,7 +130,7 @@ curl -X POST "http://localhost:3001/api/v1/service-requests/search" \
 Get autocomplete suggestions for search fields:
 
 ```bash
-curl -X GET "http://localhost:3001/api/v1/service-requests/search/suggestions?field=category&query=water" \
+curl -X GET "http://localhost:3101/api/v1/service-requests/search/suggestions?field=category&query=water" \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
@@ -139,7 +139,7 @@ curl -X GET "http://localhost:3001/api/v1/service-requests/search/suggestions?fi
 Export search results in various formats (staff only):
 
 ```bash
-curl -X POST "http://localhost:3001/api/v1/service-requests/search/export" \
+curl -X POST "http://localhost:3101/api/v1/service-requests/search/export" \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -159,7 +159,7 @@ All API endpoints (except `/health` and `/api-docs`) require JWT authentication.
 ### Login
 
 ```bash
-curl -X POST "http://localhost:3001/api/v1/auth/login" \
+curl -X POST "http://localhost:3101/api/v1/auth/login" \
   -H "Content-Type: application/json" \
   -d '{
     "email": "john@example.com",
@@ -305,7 +305,7 @@ npm run lint
 
 ```env
 # Server
-PORT=3001
+PORT=3101
 NODE_ENV=development
 
 # Database

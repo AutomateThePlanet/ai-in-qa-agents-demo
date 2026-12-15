@@ -122,7 +122,7 @@ echo "====================================="
 echo "Starting Application..."
 echo "====================================="
 echo
-echo "Starting API server on http://localhost:3001"
+echo "Starting API server on http://localhost:3101"
 echo "Starting UI server on http://localhost:5173"
 echo
 
@@ -150,12 +150,12 @@ if command -v open &> /dev/null; then
     # macOS
     open "http://localhost:5173"
     sleep 2
-    open "http://localhost:3001/api-docs"
+    open "http://localhost:3101/api-docs"
 elif command -v xdg-open &> /dev/null; then
     # Linux
     xdg-open "http://localhost:5173"
     sleep 2
-    xdg-open "http://localhost:3001/api-docs"
+    xdg-open "http://localhost:3101/api-docs"
 fi
 
 echo
@@ -165,10 +165,10 @@ echo "====================================="
 echo
 echo -e "${GREEN}[OPENED IN BROWSER]${NC}"
 echo -e "${YELLOW}Frontend:${NC} http://localhost:5173"
-echo -e "${YELLOW}Swagger API Docs:${NC} http://localhost:3001/api-docs"
+echo -e "${YELLOW}Swagger API Docs:${NC} http://localhost:3101/api-docs"
 echo
 echo -e "${GREEN}[RUNNING SERVERS]${NC}"
-echo "- API Server: Port 3001 (PID: $API_PID)"
+echo "- API Server: Port 3101 (PID: $API_PID)"
 echo "- UI Server: Port 5173 (PID: $UI_PID)"
 echo
 echo "Demo Accounts (password: password123):"
