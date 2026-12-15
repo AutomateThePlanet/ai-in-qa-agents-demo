@@ -2,10 +2,10 @@
 
 Target: about 25 minutes, live in Claude Code, with a rehearsed fallback for every act.
 
-The IDs, counts and timings below come from the second rehearsal on 2026-12-15 (SPECTRA 2.7.1, BELLATRIX Agent 3.2.0,
-BELLATRIX master 75698e8c). Every live prompt ran in a fresh headless Claude Code session started in the repository
-root, so the installed skills and subagents loaded exactly as they will live. Generation is not deterministic: read the
-IDs and counts from the agent's report. See [REHEARSAL-REPORT.md](REHEARSAL-REPORT.md).
+The IDs, counts and timings below come from the rehearsal on 2026-12-15 (SPECTRA 2.7.1, BELLATRIX Agent 3.2.0,
+BELLATRIX master 75698e8c). The repository is now on SPECTRA 2.8.0 and BELLATRIX master 920d878a, so check the
+numbers again when you rehearse: generation is not deterministic, so read the IDs and counts from the agent's report.
+Every live prompt ran in a fresh headless Claude Code session started in the repository root, so the installed skills and subagents load exactly as they will live.
 
 ## Git states
 
@@ -13,7 +13,6 @@ IDs and counts from the agent's report. See [REHEARSAL-REPORT.md](REHEARSAL-REPO
 |---|---|---|
 | tag `demo-start` | App, docs, BELLATRIX at master, 606 acceptance criteria, **77 test cases in 8 suites** (everything except citizen login), **11 BELLATRIX tests** across 5 roles (all passing), one SPECTRA execution run, the dashboard. | Start the live demo here: `git switch -c live demo-start`. |
 | tag `demo-done` | `demo-start` plus the live part: suite `citizen-login` (TC-900…TC-905) and the BELLATRIX tests for TC-900 and TC-901 (13 tests, all passing). | Fallback: `git switch --detach demo-done`. |
-| tags `demo-start-v1`, `demo-done-v1` | The first rehearsal (empty baseline, older BELLATRIX). | Reference only. |
 
 ## Before the demo (15 minutes before)
 
@@ -21,9 +20,10 @@ IDs and counts from the agent's report. See [REHEARSAL-REPORT.md](REHEARSAL-REPO
    `git submodule update --init` and `dotnet build Demo.WebTests/Demo.WebTests.csproj`.
 2. `start.bat`. Check http://localhost:5173 and http://localhost:3101/api-docs. Log in once as `john@example.com` /
    `password123`, then log out.
-3. In a second terminal: `npx --yes http-server .spectra -p 5500 -c-1` and open
-   http://localhost:5500/seam-progress.html (the generation progress page; it does not work from `file://`, see
-   "If something goes wrong").
+   The API runs on port 3101 because VS Code (its built-in browser and port forwarding) can hold 3000/3001. If you run
+   Claude Code from VS Code, set `remote.autoForwardPorts` to `false` so it does not forward the app's ports.
+3. The generation progress page is `.spectra-progress.html` in the repository root; SPECTRA opens it by itself when a
+   generation starts and updates it as the flow runs. Nothing else needs to run for it.
 4. Open the dashboard: `start site\index.html`.
 5. Open Claude Code in the repository root. Make the terminal font large. Close other Claude Code and Chrome windows.
 
@@ -144,7 +144,7 @@ Total agent time for Prompts 1–8 in the rehearsal: about 13 minutes.
 
 The planned "bug the tests catch" with `UI_WrongDefaultSort` cannot be shown through the UI: the API applies the
 flag only when a request asks for `sort=createdAt:desc`, and every list page in the UI sends `id:desc`. TC-114 ("My
-Requests is newest first") passed with the flag off and with it on (both runs recorded in the rehearsal report). If time
+Requests is newest first") passed with the flag off and with it on. If time
 is left, show the public-board execution run on the dashboard instead (talking point 2).
 
 ## If something goes wrong
@@ -152,7 +152,7 @@ is left, show the public-board execution run on the dashboard instead (talking p
 | Symptom | Do this |
 |---|---|
 | A step runs past 5 minutes | Say "this is the slow part", then `git stash -u` (the live changes block the switch) and `git switch --detach demo-done`; show the result. |
-| A browser tab opens with "Waiting for progress.json…" | Expected: SPECTRA opens `.spectra/seam-progress.html` from `file://`, where Chrome blocks its polling. Close it and use the http://localhost:5500/seam-progress.html tab. |
+| The progress page does not open | Open `.spectra-progress.html` from the repository root in a browser (`start .spectra-progress.html`). |
 | Chrome does not open for BELLATRIX | Close other Chrome windows; `bellatrix web list-sessions --json`. Switch to `demo-done`. |
 | The app is down | `start.bat`; the API needs about 10 seconds. |
 | Generation gives other IDs | Use the IDs from the report (the successful login and the wrong-password test). |
