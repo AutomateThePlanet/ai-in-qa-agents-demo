@@ -7,6 +7,12 @@ namespace Demo.WebTests.Pages;
 
 public partial class MyRequestsPage
 {
+    public void AssertOpened()
+    {
+        AssertLandedOnPage("/citizen/requests");
+        Title.ValidateInnerTextIs("My Requests");
+    }
+
     public void AssertTitleAndCreateButtonAtTopRight()
     {
         Title.ValidateInnerTextIs("My Requests");

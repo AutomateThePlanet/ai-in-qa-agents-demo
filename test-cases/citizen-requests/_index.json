@@ -1,6 +1,6 @@
 {
   "suite": "citizen-requests",
-  "generated_at": "2026-12-14T23:27:10.9105597Z",
+  "generated_at": "2026-12-15T00:11:26.0324815Z",
   "test_count": 14,
   "tests": [
     {
@@ -321,7 +321,9 @@
       "source_refs": [
         "docs/citizen-portal.md#req-citizen-013-comment-system"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-CITIZEN-PORTAL-072",

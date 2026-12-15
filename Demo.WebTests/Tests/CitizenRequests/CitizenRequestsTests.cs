@@ -128,4 +128,45 @@ public class CitizenRequestsTests : WebTest
         requestDetailPage.AssertDatesAndLocation();
         requestDetailPage.AssertBackToListButtonDisplayed();
     }
+
+    /// <summary>
+    /// Automates SPECTRA TC-112: Citizen adds a comment that appears immediately with author name and timestamp
+    /// Source: docs/citizen-portal.md#req-citizen-013-comment-system
+    /// Criteria: AC-CITIZEN-PORTAL-072, AC-CITIZEN-PORTAL-073
+    /// NOTE: the app differs from the documentation, so these parts of the expected result are not asserted as
+    /// written (observed live on /request/{id} and /citizen/requests, RequestDetailPage.tsx, citizenRequestColumns.tsx
+    /// and the API's GET /requests/{id}):
+    /// - the comment text field appears only after clicking "Add Comment"; the Submit button is a send icon;
+    /// - the comments list is newest first, not oldest first, so the test asserts time order newest first and
+    ///   the new comment at the top;
+    /// - the My Requests grid has no comment count column, so the count is checked in the detail page's
+    ///   "Comments (N)" heading instead.
+    /// </summary>
+    [Test]
+    [ManualTestCase("TC-112")]
+    [Category("Regression")]
+    public void AddComment_OnRequestDetail_AppearsImmediatelyWithAuthorAndTimestamp()
+    {
+        const string comment = "The streetlight is still not working this evening.";
+        const string citizenName = "John Doe";
+
+        var loginPage = App.GoTo<LoginPage>();
+        loginPage.Login(CitizenEmail, Password);
+
+        var myRequestsPage = App.GoTo<MyRequestsPage>();
+        myRequestsPage.OpenFirstRequest();
+
+        var requestDetailPage = App.Create<RequestDetailPage>();
+        requestDetailPage.WaitForRequestToLoad();
+        var commentCountBefore = requestDetailPage.GetCommentCount();
+
+        requestDetailPage.AddComment(comment);
+
+        requestDetailPage.AssertCommentPostedAtTop(comment, citizenName, commentCountBefore + 1);
+        requestDetailPage.AssertCommentsInTimeOrderNewestFirst();
+
+        requestDetailPage.BackToList();
+        myRequestsPage.WaitForRequestsToLoad();
+        myRequestsPage.AssertOpened();
+    }
 }

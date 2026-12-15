@@ -1,6 +1,6 @@
 {
   "suite": "supervisor-assignment",
-  "generated_at": "2026-12-14T22:55:17.5823422Z",
+  "generated_at": "2026-12-15T00:07:14.2019338Z",
   "test_count": 6,
   "tests": [
     {
@@ -19,7 +19,9 @@
       "source_refs": [
         "docs/supervisor-portal.md#req-super-001-supervisor-login-and-authorization"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/SupervisorAssignment/SupervisorAssignmentTests.cs"
+      ],
       "requirements": [],
       "criteria": [],
       "bugs": []

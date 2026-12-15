@@ -58,4 +58,47 @@ public partial class RequestDetailPage
     // Last updated timestamp: "Updated: Dec 10, 2026, 12:44:24 PM".
     public Div UpdatedDate =>
         App.Components.CreateByXpath<Div>($"{InfoXpath}//p[starts-with(normalize-space(),'Updated:')]");
+
+    // Opens the comment form below the Community Feedback buttons.
+    public Button AddCommentButton =>
+        App.Components.CreateByCss<Button>("[data-testid='cs-request-comment-button']");
+
+    public Div CommentForm =>
+        App.Components.CreateByCss<Div>("[data-testid='cs-comment-form']");
+
+    // MUI multiline TextField renders a second, aria-hidden textarea for auto-sizing; skip it.
+    public TextArea CommentTextArea =>
+        App.Components.CreateByCss<TextArea>("[data-testid='cs-comment-content'] textarea:not([aria-hidden])");
+
+    // Send icon button inside the text field; disabled until the comment passes validation.
+    public Button SubmitCommentButton =>
+        App.Components.CreateByCss<Button>("[data-testid='cs-comment-submit']");
+
+    // Helper text under the field: "51/1000 characters", or the validation message.
+    public Div CommentCharacterCounter =>
+        App.Components.CreateByCss<Div>("[data-testid='cs-comment-content'] .MuiFormHelperText-root");
+
+    // Closes the form and resets it.
+    public Button CancelCommentButton =>
+        App.Components.CreateByCss<Button>("[data-testid='cs-comment-cancel']");
+
+    // Reads "Comments (N)".
+    public Heading CommentsHeading =>
+        App.Components.CreateByXpath<Heading>($"{MainXpath}//h6[starts-with(normalize-space(),'Comments (')]");
+
+    // The list is rendered newest first (the API orders comments by createdAt descending).
+    public Div FirstCommentAuthor =>
+        App.Components.CreateByCss<Div>($"{CommentsList} li .MuiTypography-subtitle2");
+
+    public Div FirstCommentTimestamp =>
+        App.Components.CreateByCss<Div>($"{CommentsList} li .MuiTypography-caption");
+
+    public Div FirstCommentBody =>
+        App.Components.CreateByCss<Div>($"{CommentsList} li [data-testid^='cs-comment-content-']");
+
+    // Cached: without it each list item re-runs the list locator and reads the first item only.
+    public ComponentsList<Div> CommentTimestamps =>
+        App.Components.CreateAllByCss<Div>($"{CommentsList} li .MuiTypography-caption", true);
+
+    private const string CommentsList = "[data-testid='cs-comments-list']";
 }
