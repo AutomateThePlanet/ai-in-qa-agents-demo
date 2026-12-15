@@ -1,6 +1,6 @@
 {
   "suite": "field-agent-work-orders",
-  "generated_at": "2026-12-14T23:00:02.4789909Z",
+  "generated_at": "2026-12-15T00:01:06.5505347Z",
   "test_count": 9,
   "tests": [
     {
@@ -19,7 +19,9 @@
       "source_refs": [
         "docs/field-agent-portal.md#req-agent-001-field-agent-login-and-authorization"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/FieldAgentWorkOrders/FieldAgentWorkOrdersTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-FIELD-AGENT-PORTAL-001",

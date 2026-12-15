@@ -1,6 +1,6 @@
 {
   "suite": "admin-feature-flags",
-  "generated_at": "2026-12-14T22:59:58.7991866Z",
+  "generated_at": "2026-12-14T23:56:27.0585488Z",
   "test_count": 9,
   "tests": [
     {
@@ -19,7 +19,9 @@
       "source_refs": [
         "docs/admin-portal.md#req-admin-002-feature-flag-configuration"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/AdminFeatureFlags/AdminFeatureFlagsTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-ADMIN-PORTAL-013",
@@ -44,7 +46,9 @@
       "source_refs": [
         "docs/admin-portal.md#req-admin-002-feature-flag-configuration"
       ],
-      "automated_by": [],
+      "automated_by": [
+        "Demo.WebTests/Tests/AdminFeatureFlags/AdminFeatureFlagsTests.cs"
+      ],
       "requirements": [],
       "criteria": [
         "AC-ADMIN-PORTAL-011",
