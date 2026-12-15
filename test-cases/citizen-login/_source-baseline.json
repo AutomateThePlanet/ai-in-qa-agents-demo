@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-900": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication": "sha256:a3b45641fb19de7b560ed842fbd851b5f46d4c4812381a4705b184a843dfc23a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-011": "sha256:5926dfa7622c93ee599832b93174676f0d633837cf804846f99e36660bd68971"
+      }
+    },
+    "TC-901": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication": "sha256:a3b45641fb19de7b560ed842fbd851b5f46d4c4812381a4705b184a843dfc23a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-013": "sha256:30e1cd854b39a6c85edc92ce4007e2c2260f78ca99e550bc545dacb37373d47c"
+      }
+    },
+    "TC-902": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication": "sha256:a3b45641fb19de7b560ed842fbd851b5f46d4c4812381a4705b184a843dfc23a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-013": "sha256:30e1cd854b39a6c85edc92ce4007e2c2260f78ca99e550bc545dacb37373d47c"
+      }
+    },
+    "TC-903": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication": "sha256:a3b45641fb19de7b560ed842fbd851b5f46d4c4812381a4705b184a843dfc23a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-013": "sha256:30e1cd854b39a6c85edc92ce4007e2c2260f78ca99e550bc545dacb37373d47c"
+      }
+    },
+    "TC-904": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication": "sha256:a3b45641fb19de7b560ed842fbd851b5f46d4c4812381a4705b184a843dfc23a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-013": "sha256:30e1cd854b39a6c85edc92ce4007e2c2260f78ca99e550bc545dacb37373d47c",
+        "AC-CITIZEN-PORTAL-014": "sha256:7f880cbd562cb87d5a79ce01677f85a38f6d0fa201f1b0e1daf255ae2f635169"
+      }
+    },
+    "TC-905": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication": "sha256:a3b45641fb19de7b560ed842fbd851b5f46d4c4812381a4705b184a843dfc23a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-011": "sha256:5926dfa7622c93ee599832b93174676f0d633837cf804846f99e36660bd68971"
+      }
+    }
+  }
+}

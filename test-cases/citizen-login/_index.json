@@ -1,0 +1,141 @@
+{
+  "suite": "citizen-login",
+  "generated_at": "2026-12-15T01:15:42.6053859Z",
+  "test_count": 6,
+  "tests": [
+    {
+      "id": "TC-900",
+      "file": "TC-900.md",
+      "title": "Citizen logs in with valid email and password and is redirected to the citizen requests page",
+      "priority": "high",
+      "tags": [
+        "login",
+        "authentication",
+        "happy-path",
+        "smoke"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenLogin/CitizenLoginTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-011"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-901",
+      "file": "TC-901.md",
+      "title": "Login with a registered email and a wrong password is rejected with an error message",
+      "priority": "high",
+      "tags": [
+        "login",
+        "authentication",
+        "negative",
+        "equivalence-partitioning"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenLogin/CitizenLoginTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-902",
+      "file": "TC-902.md",
+      "title": "Login with an unregistered email is rejected with an error message",
+      "priority": "high",
+      "tags": [
+        "login",
+        "authentication",
+        "negative",
+        "equivalence-partitioning"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-903",
+      "file": "TC-903.md",
+      "title": "Login with empty email and password fields is not accepted",
+      "priority": "medium",
+      "tags": [
+        "login",
+        "authentication",
+        "negative",
+        "error-guessing"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "2m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-904",
+      "file": "TC-904.md",
+      "title": "Account is locked after the 5th consecutive failed login attempt",
+      "priority": "high",
+      "tags": [
+        "login",
+        "authentication",
+        "security",
+        "account-lockout",
+        "boundary-value"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-905",
+      "file": "TC-905.md",
+      "title": "Logged-out user opening the citizen requests page is sent to login",
+      "priority": "high",
+      "tags": [
+        "login",
+        "authentication",
+        "security",
+        "session-management",
+        "state-transition"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-003-login-and-authentication"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    }
+  ]
+}
