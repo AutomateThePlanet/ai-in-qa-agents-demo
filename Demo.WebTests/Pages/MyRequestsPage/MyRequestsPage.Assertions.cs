@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using Bellatrix.Web;
 using NUnit.Framework;
@@ -56,6 +57,22 @@ public partial class MyRequestsPage
             .ToList();
         Assert.That(codes.Count(c => c == newCode), Is.EqualTo(1),
             $"The request ID {newCode} is not unique among the listed requests: {string.Join(", ", codes)}");
+    }
+
+    // The Created Date column shows the day only ("MMM dd, yyyy"), so requests created on the same day cannot be
+    // told apart: newest first means every row's date is on or before the date of the row above it.
+    public void AssertListedNewestFirst()
+    {
+        var dates = CreatedDateCells
+            .Select(c => c.InnerText.Trim())
+            .Select(d => DateTime.ParseExact(d, "MMM dd, yyyy", CultureInfo.InvariantCulture))
+            .ToList();
+        var listed = string.Join(", ", dates.Select(d => d.ToString("yyyy-MM-dd")));
+
+        Assert.That(dates.Count, Is.GreaterThanOrEqualTo(2), $"At least two requests must be listed; found: {listed}");
+        Assert.That(dates[0], Is.GreaterThanOrEqualTo(dates[1]),
+            $"The first row was created before the second row. Created dates: {listed}");
+        Assert.That(dates, Is.Ordered.Descending, $"The requests are not listed newest first. Created dates: {listed}");
     }
 
     public void AssertPaginationWithPageSize(int expectedPageSize)

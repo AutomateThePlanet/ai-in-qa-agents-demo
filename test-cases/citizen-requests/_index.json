@@ -1,7 +1,7 @@
 {
   "suite": "citizen-requests",
-  "generated_at": "2026-12-15T00:11:26.0324815Z",
-  "test_count": 14,
+  "generated_at": "2026-12-15T00:53:53.9623351Z",
+  "test_count": 15,
   "tests": [
     {
       "id": "TC-100",
@@ -351,6 +351,34 @@
       "requirements": [],
       "criteria": [
         "AC-CITIZEN-PORTAL-070"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-114",
+      "file": "TC-114.md",
+      "title": "My Requests lists the citizen\u0027s requests newest first by default",
+      "priority": "medium",
+      "tags": [
+        "sorting",
+        "happy-path",
+        "user-described"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page",
+        "docs/api.md#get-apirequests",
+        "docs/test-data-and-feature-flags.md#1-bug-simulation-flags"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-044",
+        "AC-API-021",
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-016"
       ],
       "bugs": []
     }

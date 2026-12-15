@@ -47,6 +47,10 @@ public partial class MyRequestsPage
     public Button FirstRowTitleCell =>
         App.Components.CreateByCss<Button>($"{Grid} .MuiDataGrid-row [data-field='title']");
 
+    // Cached: the Created Date cells ("Dec 15, 2026") of every row on the current page, top to bottom.
+    public ComponentsList<Div> CreatedDateCells =>
+        App.Components.CreateAllByCss<Div>($"{Grid} .MuiDataGrid-row [data-field='createdAt']", true);
+
     public Div FirstRowPriorityCell =>
         App.Components.CreateByCss<Div>($"{Grid} .MuiDataGrid-row [data-field='priority']");
 

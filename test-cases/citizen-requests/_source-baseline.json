@@ -139,6 +139,18 @@
       "criteria": {
         "AC-CITIZEN-PORTAL-070": "sha256:73a51a716a03a486e91f15a658e6432334e897fe0f3832b81308aa742d7c5f43"
       }
+    },
+    "TC-114": {
+      "refs": {
+        "docs/api.md#get-apirequests": "sha256:ea71ac98ac3e9db785e50514de6a7fd182c496c2da677cb089f1f46c1ce5fd17",
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page": "sha256:fdfbcc649b3ec742bf9ee7f8bbd3ee7536a7a1024aa92f1e59935dcd4aaf310e",
+        "docs/test-data-and-feature-flags.md#1-bug-simulation-flags": "sha256:30744893fc4358e854fb196762b46f4316cc8e32e8ef3c2f321b6c6595a697a0"
+      },
+      "criteria": {
+        "AC-API-021": "sha256:e8466a66b02a383ff137b57d53ce58ecbabf4233c0a25431da42fcc2b65ddb86",
+        "AC-CITIZEN-PORTAL-044": "sha256:b8dbe580d2eb494261e6b076d9e63e3ccb6f95161a5324e781933841685d8cc6",
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-016": "sha256:bc1c9ed699490a7b78c75f22ec114139ce17b4576df68ec2e5b72ba446624c5d"
+      }
     }
   }
 }

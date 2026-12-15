@@ -130,6 +130,32 @@ public class CitizenRequestsTests : WebTest
     }
 
     /// <summary>
+    /// Automates SPECTRA TC-114: My Requests lists the citizen's requests newest first by default
+    /// Source: docs/citizen-portal.md#req-citizen-007-my-requests-page, docs/api.md#get-apirequests,
+    /// docs/test-data-and-feature-flags.md#1-bug-simulation-flags
+    /// Criteria: AC-CITIZEN-PORTAL-044, AC-API-021, AC-TEST-DATA-AND-FEATURE-FLAGS-016
+    /// NOTE: the app differs from the test case, so the expected result is asserted as follows
+    /// (observed live on /citizen/requests, citizenRequestColumns.tsx and the API's GET /requests):
+    /// - there is no "Date" column; the test reads "Created Date", which shows the day only ("Dec 15, 2026"),
+    ///   so requests created on the same day cannot be ordered: the test asserts the first row's date is on or
+    ///   after the second row's, and that the whole page is in non-increasing date order;
+    /// - the test leaves UI_WrongDefaultSort untouched (default false). The UI sends sort=id:desc, which the API
+    ///   serves as createdAt desc; the flag only reacts to sort=createdAt:desc.
+    /// </summary>
+    [Test]
+    [ManualTestCase("TC-114")]
+    [Category("Regression")]
+    public void OpenMyRequests_WithDefaultSort_ListsRequestsNewestFirst()
+    {
+        var loginPage = App.GoTo<LoginPage>();
+        loginPage.Login(CitizenEmail, Password);
+
+        var myRequestsPage = App.GoTo<MyRequestsPage>();
+
+        myRequestsPage.AssertListedNewestFirst();
+    }
+
+    /// <summary>
     /// Automates SPECTRA TC-112: Citizen adds a comment that appears immediately with author name and timestamp
     /// Source: docs/citizen-portal.md#req-citizen-013-comment-system
     /// Criteria: AC-CITIZEN-PORTAL-072, AC-CITIZEN-PORTAL-073
