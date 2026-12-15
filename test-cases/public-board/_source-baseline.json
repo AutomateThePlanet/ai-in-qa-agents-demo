@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-300": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-011-public-board-access": "sha256:2eaf65e38cdc800ee172ed29b3006c449859864d5019ef6608e6e2e6ff9ab001"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-064": "sha256:9e4055db88c4bfc7eb42e93e372a11d5ebd3eb743ec420d3be021e39c2558ac0"
+      }
+    },
+    "TC-301": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-011-public-board-access": "sha256:2eaf65e38cdc800ee172ed29b3006c449859864d5019ef6608e6e2e6ff9ab001"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-065": "sha256:b71f4cd515db26d90741fe5d99b992fd621feb2a394702a3966696c0d30818a8"
+      }
+    },
+    "TC-302": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-011-public-board-access": "sha256:2eaf65e38cdc800ee172ed29b3006c449859864d5019ef6608e6e2e6ff9ab001"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-066": "sha256:1424133c9c9fb23dae580fcf61a95e000be2f85ff3b0247146e4d8f1e78f672d"
+      }
+    },
+    "TC-303": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-011-public-board-access": "sha256:2eaf65e38cdc800ee172ed29b3006c449859864d5019ef6608e6e2e6ff9ab001"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-064": "sha256:9e4055db88c4bfc7eb42e93e372a11d5ebd3eb743ec420d3be021e39c2558ac0"
+      }
+    },
+    "TC-304": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-011-public-board-access": "sha256:2eaf65e38cdc800ee172ed29b3006c449859864d5019ef6608e6e2e6ff9ab001"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-064": "sha256:9e4055db88c4bfc7eb42e93e372a11d5ebd3eb743ec420d3be021e39c2558ac0"
+      }
+    },
+    "TC-305": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-011-public-board-access": "sha256:2eaf65e38cdc800ee172ed29b3006c449859864d5019ef6608e6e2e6ff9ab001"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-064": "sha256:9e4055db88c4bfc7eb42e93e372a11d5ebd3eb743ec420d3be021e39c2558ac0"
+      }
+    }
+  }
+}

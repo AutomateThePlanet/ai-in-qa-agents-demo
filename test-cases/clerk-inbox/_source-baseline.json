@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-400": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-001-clerk-login-and-access-control": "sha256:8ef4ec647b6c790dabb42d3cf47a041ae23d0f3d03a3a5083e02db04539c3c71",
+        "docs/clerk-portal.md#req-clerk-002-split-view-layout": "sha256:1e7ab0db2f1b2343b865e46bf5de918128b5dc80cc849528a0df2606ab96e149"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-001": "sha256:db1f73cb354cbee6e146cf005821ead91ccb822f4baedd47193434bc0e8b18f1",
+        "AC-CLERK-PORTAL-002": "sha256:3749f9c3f654d0ab03b5e075ccff89c978a58456b94fc5eca5133ff79c13fcdc",
+        "AC-CLERK-PORTAL-011": "sha256:6ebabaa7fb50a53aa285bbacb68763f7a0d89d893e27bff5ba78fb94233a88c2"
+      }
+    },
+    "TC-401": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-001-clerk-login-and-access-control": "sha256:8ef4ec647b6c790dabb42d3cf47a041ae23d0f3d03a3a5083e02db04539c3c71"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-003": "sha256:01f87540c599d4c35000f3caf701be0c6773207a67f904df8a9c249425bf81b0",
+        "AC-CLERK-PORTAL-004": "sha256:6c4ab8ce232ff1ff6bdedf074ab35c5ac1a2d96d30c4c7674bac103dc22c6dfd",
+        "AC-CLERK-PORTAL-005": "sha256:a7834e6b662e9d483b9444f271014eef10a52003551b82b8786992c444a5c374"
+      }
+    },
+    "TC-402": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-003-request-list-management": "sha256:dfdeefea8b3210fbcb31a3053e3cbc3f18f69c27e81c8711066796039b4bd031"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-017": "sha256:e8cd760e471285fab9373ee9918823f1d1c63bae7b61f573ee7be8f2872b4175"
+      }
+    },
+    "TC-403": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-003-request-list-management": "sha256:dfdeefea8b3210fbcb31a3053e3cbc3f18f69c27e81c8711066796039b4bd031"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-018": "sha256:f8082d6e0292e04a907bfef3e8bbbc858daa60783846487ba0c3c8c240f8a7df"
+      }
+    },
+    "TC-404": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-004-filter-functionality": "sha256:3041aa6049790f755200d079eefe0f38025b890601cbc84e23ba622a65d7dce2"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-026": "sha256:9755b491a968a9ca08a947ba4ea6c2d01d2e032375ef0fff30fb3a2803975c01",
+        "AC-CLERK-PORTAL-027": "sha256:db59f32bbf86f7b07c63fab6e44e7b0b933d32df5d9c343370672c2ea682c1f0",
+        "AC-CLERK-PORTAL-028": "sha256:a4a48e99355da15718e7691e86c4697507871ab73140761566a52da036308a9b",
+        "AC-CLERK-PORTAL-033": "sha256:d2fd3a481ce6727081147f010748f5f2ea9fb71b38286bd959564cb6f82f66ba",
+        "AC-CLERK-PORTAL-034": "sha256:abf9964fc4aa1a5db446362c52ceeaa48a977942c3c1bfb2b2ee60ee42d205df"
+      }
+    },
+    "TC-405": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-004-filter-functionality": "sha256:3041aa6049790f755200d079eefe0f38025b890601cbc84e23ba622a65d7dce2"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-030": "sha256:2d645666eae7af9cc12254f65a0eea7bface0c82d5b3e3a25c3069902e886073",
+        "AC-CLERK-PORTAL-031": "sha256:560195663624af3b2eea34a215682b7232d0753d6996cb4c6d5b91c5adc4bbe9",
+        "AC-CLERK-PORTAL-032": "sha256:c25457cfb32f15cff679411ffc46d087d04e83c09f0a366ff2fa7c1587631b30",
+        "AC-CLERK-PORTAL-033": "sha256:d2fd3a481ce6727081147f010748f5f2ea9fb71b38286bd959564cb6f82f66ba",
+        "AC-CLERK-PORTAL-034": "sha256:abf9964fc4aa1a5db446362c52ceeaa48a977942c3c1bfb2b2ee60ee42d205df"
+      }
+    },
+    "TC-406": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-005-status-management": "sha256:7a91afd752a04792b5d95990cfbbb3e28651cdc3057375f31465fcc5a3f57e99"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-035": "sha256:0a6ed605a39f60dc169a795113abc7692604e27f370e7bb49d1c843e32515dc4",
+        "AC-CLERK-PORTAL-036": "sha256:2f85eba8551b821eef011522c2e012ed30ef495e0c91ecc2c5f4a00141223712",
+        "AC-CLERK-PORTAL-039": "sha256:93c996cc0bd3cb25c74279af57cf2b7981cb9720e8e36108fac531666d6c4a38",
+        "AC-CLERK-PORTAL-040": "sha256:26e7fa65627206c84630b6b0375eff61e07a9e2e224344de299db8fa51b4d362"
+      }
+    },
+    "TC-407": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-005-status-management": "sha256:7a91afd752a04792b5d95990cfbbb3e28651cdc3057375f31465fcc5a3f57e99"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-035": "sha256:0a6ed605a39f60dc169a795113abc7692604e27f370e7bb49d1c843e32515dc4",
+        "AC-CLERK-PORTAL-037": "sha256:e6e1226b8381e150f3a473421304182ed526adc5320a19f71b0712035f202f0c",
+        "AC-CLERK-PORTAL-038": "sha256:2b9e1f8549931e5e2229b9e420bf4e69e61baa617cb869535133cc17676b60f2"
+      }
+    },
+    "TC-408": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-006-assignment-features": "sha256:fd0b02cd0fef55e58b9ea867be2acabd8103436dcf0af4ca8c4b7914a4140f35"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-042": "sha256:5264e9d950ff0a64e4bd36bfe9e0da752ce709d7a29484561b2563f13d842e90"
+      }
+    },
+    "TC-409": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-008-internal-notes-and-comments": "sha256:52129fad1088472e09183e7c390db326c152ee9b8b3c2ddcd4dbf7afc1f686a6"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-054": "sha256:44d863025580f537d0e53cce80f7a4b8fb005543427e01ab4a892c5d287cddbf",
+        "AC-CLERK-PORTAL-055": "sha256:2210a70220eb9eda145bbc4523d0f0b16748d88ebda5d8ed3edae3b410cfae2f"
+      }
+    },
+    "TC-410": {
+      "refs": {
+        "docs/clerk-portal.md#req-clerk-010-quick-action-buttons": "sha256:e0bba195bbf741ef4afeb75c53259ab159f10c6233b93f9a835b7106fa61e21e"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-066": "sha256:c7f30a42a4219fd1476fdb7b3c05ad786154e95459e4b35705b58ba54ef08227",
+        "AC-CLERK-PORTAL-067": "sha256:f3da4c65bdb6a8c5f2ee462c9bf04d31e69aa7c8627d26eee94988e06e59bb83",
+        "AC-CLERK-PORTAL-068": "sha256:1eb84eb2bd739a3580ecb138a9787232198880eaf70c0fdd40c951ab2ef73a0e",
+        "AC-CLERK-PORTAL-069": "sha256:f8abd4c30545dd40f15fedeb67b15b83b76a745ec33761de264e4c612b3a78f5"
+      }
+    },
+    "TC-411": {
+      "refs": {
+        "docs/clerk-portal.md#color-coding": "sha256:626e3bc8009cffc56f43baf77af0a90f057f6f9e9d13e588dd1973beb85cc410"
+      },
+      "criteria": {
+        "AC-CLERK-PORTAL-076": "sha256:d6ab5b4cdb16b18b45f842e159ec4023b01d267a3d113e72e238c73d45943581",
+        "AC-CLERK-PORTAL-077": "sha256:5324ca30f1a7de33da5a554fefab64aa58f61b6f77ef0a986f22928b52766d77"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-200": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration": "sha256:6ef57cd26ba298e5512dc5916d633327eb4d637c587d863d1ca9959482e3fe83"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-001": "sha256:104ce7f15f79939d653a7a1e4b809e9a5bfec26d644a06b19366d82fbcd44a70",
+        "AC-CITIZEN-PORTAL-007": "sha256:7d4bff3a3319e25b8b6d2d41e98b05370307c1b29312a79a95609898714ae54c"
+      }
+    },
+    "TC-201": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration": "sha256:6ef57cd26ba298e5512dc5916d633327eb4d637c587d863d1ca9959482e3fe83"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-001": "sha256:104ce7f15f79939d653a7a1e4b809e9a5bfec26d644a06b19366d82fbcd44a70"
+      }
+    },
+    "TC-202": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration": "sha256:6ef57cd26ba298e5512dc5916d633327eb4d637c587d863d1ca9959482e3fe83"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-004": "sha256:7324701a9448a52d8bc1ba7187287c1b919952f3eab8d2a76ce7c56f5c48713a"
+      }
+    },
+    "TC-203": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration": "sha256:6ef57cd26ba298e5512dc5916d633327eb4d637c587d863d1ca9959482e3fe83"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-002": "sha256:7a3166d52d7da68743830c4e2f4fbe10247300a39d97b724122e8efb2bb24685"
+      }
+    },
+    "TC-204": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration": "sha256:6ef57cd26ba298e5512dc5916d633327eb4d637c587d863d1ca9959482e3fe83"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-002": "sha256:7a3166d52d7da68743830c4e2f4fbe10247300a39d97b724122e8efb2bb24685"
+      }
+    },
+    "TC-205": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration": "sha256:6ef57cd26ba298e5512dc5916d633327eb4d637c587d863d1ca9959482e3fe83"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-003": "sha256:a8fd36e4c980cded487e0e3cfdfc983aa24f3f0bf512d37eda19b988d8b40605"
+      }
+    },
+    "TC-206": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-002-email-confirmation": "sha256:ce23a428da9596239e8ac8dd713b87205cebb967ccb0ed65d3acb6a280264250"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-009": "sha256:0b96f899813eac5a50fdebde964ff994d901522d5b8b0375a372c0546b9a73e6"
+      }
+    },
+    "TC-207": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-001-new-user-registration": "sha256:6ef57cd26ba298e5512dc5916d633327eb4d637c587d863d1ca9959482e3fe83",
+        "docs/citizen-portal.md#req-citizen-002-email-confirmation": "sha256:ce23a428da9596239e8ac8dd713b87205cebb967ccb0ed65d3acb6a280264250"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-008": "sha256:2de36333ced95ff0a6016449dc5a0c710aa8e55052aa5a22dec4a6c9099af26d",
+        "AC-CITIZEN-PORTAL-010": "sha256:55db7f161c8ea5d6372044933383afe22c0bbf2475a0854375664ce13ea9c8db"
+      }
+    }
+  }
+}

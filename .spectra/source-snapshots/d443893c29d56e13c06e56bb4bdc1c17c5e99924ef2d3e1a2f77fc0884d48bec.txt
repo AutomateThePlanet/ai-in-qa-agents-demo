@@ -1,0 +1,1 @@
+#### delete /api/requests/:id delete service request (draft only). headers: authorization: bearer <token> response: 200 ok json { "success": true, "message": "request deleted successfully" } restrictions: - only draft status can be deleted - only by creator or admin ---

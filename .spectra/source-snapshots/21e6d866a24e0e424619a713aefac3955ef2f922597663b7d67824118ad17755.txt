@@ -1,0 +1,1 @@
+### response times - flag toggle: <500ms - user search: <1 second - report generation: <5 seconds - backup creation: based on size - system stats: real-time

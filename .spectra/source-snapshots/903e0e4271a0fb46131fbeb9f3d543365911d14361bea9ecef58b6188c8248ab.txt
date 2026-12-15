@@ -1,0 +1,1 @@
+#### scenario 1: chaos testing enable these flags together: - api_random500 ✓ - api_slowrequests ✓ - api_uploadintermittentfail ✓ - db_connectiontimeout ✓ expected behavior: system should remain usable despite errors

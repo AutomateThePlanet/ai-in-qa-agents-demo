@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-100": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form": "sha256:e059d2a582aafd383756a0ac9be9b6c840890ce6eeae1c325df1a456814a654f"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-020": "sha256:67067f0cb4c549a6e31b4dbb7064d5ac3227fa96d4fdd60fc31e2f530f77a4c1",
+        "AC-CITIZEN-PORTAL-021": "sha256:9a02297d2866d722e5479f0caf87b310afdab1439bd1ad22dcfda5d19aa73d6f",
+        "AC-CITIZEN-PORTAL-023": "sha256:7ef64a3da2ddb642400b65e1347638f881f36c007898a649e9ecad7f161b17fe",
+        "AC-CITIZEN-PORTAL-024": "sha256:6ac839c87b7606b1f05281c91cbcc4d3932bab59d906e9ad702840e4999220fd",
+        "AC-CITIZEN-PORTAL-027": "sha256:aa3a0bf8d8e4f03f50a1d9a90105f30772995b6857ce522f59fa6dc9aa484b70"
+      }
+    },
+    "TC-101": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form": "sha256:e059d2a582aafd383756a0ac9be9b6c840890ce6eeae1c325df1a456814a654f"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-025": "sha256:fd8ee7414f22a2e8872a9666b02e24268b6283799f36f8afd2f7148b0e91a845"
+      }
+    },
+    "TC-102": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form": "sha256:e059d2a582aafd383756a0ac9be9b6c840890ce6eeae1c325df1a456814a654f",
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling": "sha256:d56555a1fcf02c3ede44741c3b1bc7145a58f3b1c2657fa661551f651d2f94a4"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-017": "sha256:b3b68de87d8bc94f488a48f4aac3d09837fe13554eb523b08c3e807f152f0dd1",
+        "AC-CITIZEN-PORTAL-026": "sha256:2c600576ca24af5139050820a8c352584f4bdf549a991b278d1541e3110cf905",
+        "AC-CITIZEN-PORTAL-028": "sha256:aa23e381050ca90c4d9cfc1eefe4e5ca9ba63a45889e7f9bef9456437a6f9f47"
+      }
+    },
+    "TC-103": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form": "sha256:e059d2a582aafd383756a0ac9be9b6c840890ce6eeae1c325df1a456814a654f",
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling": "sha256:d56555a1fcf02c3ede44741c3b1bc7145a58f3b1c2657fa661551f651d2f94a4"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-017": "sha256:b3b68de87d8bc94f488a48f4aac3d09837fe13554eb523b08c3e807f152f0dd1",
+        "AC-CITIZEN-PORTAL-026": "sha256:2c600576ca24af5139050820a8c352584f4bdf549a991b278d1541e3110cf905",
+        "AC-CITIZEN-PORTAL-029": "sha256:0005d9dd336b8acce3e4a6d3da433f38f635d159c01394ae5047a7fa22f30f4f"
+      }
+    },
+    "TC-104": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form": "sha256:e059d2a582aafd383756a0ac9be9b6c840890ce6eeae1c325df1a456814a654f",
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling": "sha256:d56555a1fcf02c3ede44741c3b1bc7145a58f3b1c2657fa661551f651d2f94a4"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-026": "sha256:2c600576ca24af5139050820a8c352584f4bdf549a991b278d1541e3110cf905",
+        "AC-CITIZEN-PORTAL-028": "sha256:aa23e381050ca90c4d9cfc1eefe4e5ca9ba63a45889e7f9bef9456437a6f9f47"
+      }
+    },
+    "TC-105": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form": "sha256:e059d2a582aafd383756a0ac9be9b6c840890ce6eeae1c325df1a456814a654f",
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling": "sha256:d56555a1fcf02c3ede44741c3b1bc7145a58f3b1c2657fa661551f651d2f94a4"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-026": "sha256:2c600576ca24af5139050820a8c352584f4bdf549a991b278d1541e3110cf905",
+        "AC-CITIZEN-PORTAL-030": "sha256:860d5f570d35ac495b9a095a742a1cfb38dad65c31bf344593115989b81b7f5e",
+        "AC-CITIZEN-PORTAL-031": "sha256:3254642720f2eab4d40436271e8746eece9e90a46e0776678ca6239feae4b4a8"
+      }
+    },
+    "TC-106": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page": "sha256:fdfbcc649b3ec742bf9ee7f8bbd3ee7536a7a1024aa92f1e59935dcd4aaf310e"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-043": "sha256:008e80c711b1a1360b7fb1ddd850e492a2903eac05ea670fe011f0e9448753b1",
+        "AC-CITIZEN-PORTAL-044": "sha256:b8dbe580d2eb494261e6b076d9e63e3ccb6f95161a5324e781933841685d8cc6",
+        "AC-CITIZEN-PORTAL-045": "sha256:056b875aa4d90e75025d28d7f322c0bb358f9ef849804cff6412fdbb4fdb8008"
+      }
+    },
+    "TC-107": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page": "sha256:fdfbcc649b3ec742bf9ee7f8bbd3ee7536a7a1024aa92f1e59935dcd4aaf310e",
+        "docs/citizen-portal.md#req-citizen-008-request-detail-view": "sha256:ca1bc3203b9a8193908392660bede2cf105f1f2a066ebf1438d8fd49e3d958af"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-046": "sha256:81cc228a53e6d397625afd5b1283c8a383b126a94801e394f957b600cb57901b",
+        "AC-CITIZEN-PORTAL-049": "sha256:005f441ec73d44a9122102b706f7dfce6a6cc681417ad4a0b7438ad2a96dfa7d",
+        "AC-CITIZEN-PORTAL-051": "sha256:09a3d3e15cb2ae40741135991dc0b39b6be24c5d5bf1d1525776733f052466b6"
+      }
+    },
+    "TC-108": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-009-request-status-management": "sha256:75d4a66eaba20d7107295d0c16a2ef476c198d61065cb7470dbb43ca2b97cf0a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-053": "sha256:4d54598607f737813a5ca35019ca3d62a511de7152399d2ef8a16bce134dc7be",
+        "AC-CITIZEN-PORTAL-054": "sha256:4d3e4150539afd51537a21f7a2a8b72ba30583705b87c3637edfa8290dcf0d34"
+      }
+    },
+    "TC-109": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-009-request-status-management": "sha256:75d4a66eaba20d7107295d0c16a2ef476c198d61065cb7470dbb43ca2b97cf0a"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-055": "sha256:d1db1555f9cb9be58f8d879ad6ca552121476b30b60e1db14bfa02c2635d0881"
+      }
+    },
+    "TC-110": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-010-search-and-filter-functionality": "sha256:10b441c20850bd3e5abf155b3d50352ac14feac933e53f12e2314bd9cb3e0031"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-057": "sha256:62f4f66304794916acd0dc36fe29add872c11c7aaf66d9bf7e2aa861632377f3",
+        "AC-CITIZEN-PORTAL-058": "sha256:04020c56eaf338688d374c4fe992004682766a7a22714c68e1188fc06aee4125",
+        "AC-CITIZEN-PORTAL-060": "sha256:61fea05c6fcc258314a1dcb2b13af2e1367b25da6f0d3fd02a4167b82798a3f9"
+      }
+    },
+    "TC-111": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-010-search-and-filter-functionality": "sha256:10b441c20850bd3e5abf155b3d50352ac14feac933e53f12e2314bd9cb3e0031"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-056": "sha256:f022f3ed882c57f28d2d66eb2b234e6d5e2fa0af5ec862c9a309c994b7a6120a",
+        "AC-CITIZEN-PORTAL-060": "sha256:61fea05c6fcc258314a1dcb2b13af2e1367b25da6f0d3fd02a4167b82798a3f9",
+        "AC-CITIZEN-PORTAL-061": "sha256:b68daf02ee15539a618fa3a8fb24508b63b16f9ea9f831ce428355444b401d4c",
+        "AC-CITIZEN-PORTAL-063": "sha256:5b19636a8dcbadfc13b8cfe7f178e1aedf028287bf73cf92308a7bb0f6f3d23e"
+      }
+    },
+    "TC-112": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-013-comment-system": "sha256:6e8b8172e075b571ccc139e7fd940c9ebcb2e9ebd4cbe3e8a0749fa3c58e22a2"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-072": "sha256:f591113650ebc9f67297af6fdf8292f1f4df31e1b193ea609790eb14e058c131",
+        "AC-CITIZEN-PORTAL-073": "sha256:c4806cf7c7a78b87935e1b2e4135d038966cf0e43f18fb37b4514c94da1603a8"
+      }
+    },
+    "TC-113": {
+      "refs": {
+        "docs/citizen-portal.md#req-citizen-013-comment-system": "sha256:6e8b8172e075b571ccc139e7fd940c9ebcb2e9ebd4cbe3e8a0749fa3c58e22a2"
+      },
+      "criteria": {
+        "AC-CITIZEN-PORTAL-070": "sha256:73a51a716a03a486e91f15a658e6432334e897fe0f3832b81308aa742d7c5f43"
+      }
+    },
+    "TC-114": {
+      "refs": {
+        "docs/api.md#get-apirequests": "sha256:ea71ac98ac3e9db785e50514de6a7fd182c496c2da677cb089f1f46c1ce5fd17",
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page": "sha256:fdfbcc649b3ec742bf9ee7f8bbd3ee7536a7a1024aa92f1e59935dcd4aaf310e",
+        "docs/test-data-and-feature-flags.md#1-bug-simulation-flags": "sha256:30744893fc4358e854fb196762b46f4316cc8e32e8ef3c2f321b6c6595a697a0"
+      },
+      "criteria": {
+        "AC-API-021": "sha256:e8466a66b02a383ff137b57d53ce58ecbabf4233c0a25431da42fcc2b65ddb86",
+        "AC-CITIZEN-PORTAL-044": "sha256:b8dbe580d2eb494261e6b076d9e63e3ccb6f95161a5324e781933841685d8cc6",
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-016": "sha256:bc1c9ed699490a7b78c75f22ec114139ce17b4576df68ec2e5b72ba446624c5d"
+      }
+    }
+  }
+}

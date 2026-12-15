@@ -1,0 +1,312 @@
+{
+  "suite": "clerk-inbox",
+  "generated_at": "2026-12-14T23:45:07.4686999Z",
+  "test_count": 12,
+  "tests": [
+    {
+      "id": "TC-400",
+      "file": "TC-400.md",
+      "title": "Clerk login redirects to the Clerk Inbox split view with the request list left and details panel right",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "login",
+        "split-view",
+        "happy-path",
+        "UC"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-001-clerk-login-and-access-control",
+        "docs/clerk-portal.md#req-clerk-002-split-view-layout"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/ClerkInbox/ClerkInboxTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-001",
+        "AC-CLERK-PORTAL-002",
+        "AC-CLERK-PORTAL-011"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-401",
+      "file": "TC-401.md",
+      "title": "Clerk can access Clerk Inbox and All Requests but is denied Admin panels and Supervisor dashboards",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "access-control",
+        "security",
+        "EP"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-001-clerk-login-and-access-control"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-003",
+        "AC-CLERK-PORTAL-004",
+        "AC-CLERK-PORTAL-005"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-402",
+      "file": "TC-402.md",
+      "title": "Clerk Inbox request list is sorted by ID descending with the latest requests first",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "request-list",
+        "sorting",
+        "happy-path",
+        "EP"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-003-request-list-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-017"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-403",
+      "file": "TC-403.md",
+      "title": "Request list loads exactly 20 requests per page and Load More appends the next 20 (21st item appears)",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "request-list",
+        "pagination",
+        "boundary",
+        "BVA"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-003-request-list-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-018"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-404",
+      "file": "TC-404.md",
+      "title": "Status and priority filters narrow the Clerk Inbox list individually and in combination, updating the count",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "filters",
+        "equivalence-partitioning",
+        "decision-table"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-004-filter-functionality"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-026",
+        "AC-CLERK-PORTAL-027",
+        "AC-CLERK-PORTAL-028",
+        "AC-CLERK-PORTAL-033",
+        "AC-CLERK-PORTAL-034"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-405",
+      "file": "TC-405.md",
+      "title": "Search matches request title and description, combines with filters, and clear-all restores the full list",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "search",
+        "filters",
+        "state-transition"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-004-filter-functionality"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-030",
+        "AC-CLERK-PORTAL-031",
+        "AC-CLERK-PORTAL-032",
+        "AC-CLERK-PORTAL-033",
+        "AC-CLERK-PORTAL-034"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-406",
+      "file": "TC-406.md",
+      "title": "Status Update dialog drives a request SUBMITTED to TRIAGED to IN_PROGRESS to WAITING_ON_CITIZEN with list, details and history updating",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "status-management",
+        "state-transition",
+        "happy-path"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-005-status-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-035",
+        "AC-CLERK-PORTAL-036",
+        "AC-CLERK-PORTAL-039",
+        "AC-CLERK-PORTAL-040"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-407",
+      "file": "TC-407.md",
+      "title": "Status Update dialog blocks REJECTED without a reason, refuses SUBMITTED to IN_PROGRESS, and Cancel leaves the status unchanged",
+      "priority": "high",
+      "tags": [
+        "clerk-inbox",
+        "status-management",
+        "state-transition",
+        "negative",
+        "decision-table"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "8m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-005-status-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-035",
+        "AC-CLERK-PORTAL-037",
+        "AC-CLERK-PORTAL-038"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-408",
+      "file": "TC-408.md",
+      "title": "Clerk assigns a request to a department from the dropdown and the department is saved and shown in the details",
+      "priority": "high",
+      "tags": [
+        "clerk-portal",
+        "assignment",
+        "department",
+        "happy_path"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-006-assignment-features"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-042"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-409",
+      "file": "TC-409.md",
+      "title": "Clerk adds an internal note that is saved with an automatic timestamp and author and is visible to staff only",
+      "priority": "medium",
+      "tags": [
+        "clerk-portal",
+        "internal-notes",
+        "happy_path",
+        "security"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "7m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-008-internal-notes-and-comments"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-054",
+        "AC-CLERK-PORTAL-055"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-410",
+      "file": "TC-410.md",
+      "title": "Quick actions: Triage marks a SUBMITTED request TRIAGED after confirmation, Reject requires an explanation, Escalate raises priority to a higher level",
+      "priority": "medium",
+      "tags": [
+        "clerk-inbox",
+        "quick-actions",
+        "state-transition",
+        "negative"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/clerk-portal.md#req-clerk-010-quick-action-buttons"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-066",
+        "AC-CLERK-PORTAL-067",
+        "AC-CLERK-PORTAL-068",
+        "AC-CLERK-PORTAL-069"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-411",
+      "file": "TC-411.md",
+      "title": "Priority badges and status chips in the Clerk Inbox use the documented colors for every value",
+      "priority": "low",
+      "tags": [
+        "clerk-inbox",
+        "color-coding",
+        "ui",
+        "equivalence-partitioning"
+      ],
+      "component": "clerk-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/clerk-portal.md#color-coding"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CLERK-PORTAL-076",
+        "AC-CLERK-PORTAL-077"
+      ],
+      "bugs": []
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "tests": {
+    "TC-800": {
+      "refs": {
+        "docs/api.md#get-apirequests": "sha256:ea71ac98ac3e9db785e50514de6a7fd182c496c2da677cb089f1f46c1ce5fd17"
+      },
+      "criteria": {
+        "AC-API-021": "sha256:e8466a66b02a383ff137b57d53ce58ecbabf4233c0a25431da42fcc2b65ddb86",
+        "AC-API-022": "sha256:336522254ba73459d02ccc3c2dc406ef3ee7d6e0483f477418e46fd8de99c70a"
+      }
+    },
+    "TC-801": {
+      "refs": {
+        "docs/api.md#error-codes": "sha256:fc3763a347262e9bb2b4564dd47ea90bfc076053d99c117b8539b4c22253e702",
+        "docs/api.md#error-response": "sha256:2dc0864ad268c7d46b69516592608cb99a5ce58cd88e1be0897996b177f2523e",
+        "docs/api.md#get-apirequests": "sha256:ea71ac98ac3e9db785e50514de6a7fd182c496c2da677cb089f1f46c1ce5fd17"
+      },
+      "criteria": {
+        "AC-API-002": "sha256:16bc6768df0748b30c1063b5e1b83872d3556cad648c15ee1cfefa1503206689",
+        "AC-API-007": "sha256:e22103e852d5f0f6faea6182c45c1a4f0097e892fdec875f95f3507bb0503fe9",
+        "AC-API-009": "sha256:1aa1ee2181ca7e9985ec0e9f1a27e5a57ae5d2ed20c77110383c4f811cbbbc93",
+        "AC-API-022": "sha256:336522254ba73459d02ccc3c2dc406ef3ee7d6e0483f477418e46fd8de99c70a"
+      }
+    },
+    "TC-802": {
+      "refs": {
+        "docs/api.md#error-codes": "sha256:fc3763a347262e9bb2b4564dd47ea90bfc076053d99c117b8539b4c22253e702",
+        "docs/api.md#error-response": "sha256:2dc0864ad268c7d46b69516592608cb99a5ce58cd88e1be0897996b177f2523e",
+        "docs/api.md#get-apirequestsid": "sha256:f82f1b1df914b2bc5e250f1d2ac87ba323d02ee2db18421e5630f0d2b723757b"
+      },
+      "criteria": {
+        "AC-API-007": "sha256:e22103e852d5f0f6faea6182c45c1a4f0097e892fdec875f95f3507bb0503fe9",
+        "AC-API-009": "sha256:1aa1ee2181ca7e9985ec0e9f1a27e5a57ae5d2ed20c77110383c4f811cbbbc93",
+        "AC-API-023": "sha256:0b418ccfeddee7f8494133f2d899ea1737e7258dae4f90f85f785fc32aab4c78"
+      }
+    },
+    "TC-803": {
+      "refs": {
+        "docs/api.md#post-apirequests": "sha256:a4ffb72c1ec04374108e6b0d279f149fedc76fe945e9a7d309c748b431bcb559"
+      },
+      "criteria": {
+        "AC-API-024": "sha256:e8a60ebf82e21ad8e52a29d3800f0ca4230b0251e215113c504a1f42473d23c0"
+      }
+    },
+    "TC-804": {
+      "refs": {
+        "docs/api.md#error-codes": "sha256:fc3763a347262e9bb2b4564dd47ea90bfc076053d99c117b8539b4c22253e702",
+        "docs/api.md#error-response": "sha256:2dc0864ad268c7d46b69516592608cb99a5ce58cd88e1be0897996b177f2523e",
+        "docs/api.md#post-apirequests": "sha256:a4ffb72c1ec04374108e6b0d279f149fedc76fe945e9a7d309c748b431bcb559"
+      },
+      "criteria": {
+        "AC-API-007": "sha256:e22103e852d5f0f6faea6182c45c1a4f0097e892fdec875f95f3507bb0503fe9",
+        "AC-API-009": "sha256:1aa1ee2181ca7e9985ec0e9f1a27e5a57ae5d2ed20c77110383c4f811cbbbc93",
+        "AC-API-025": "sha256:af24666d08d5c59697e2ab51ead29aca041c6cfb07dd11b97ed68002d6daee4c"
+      }
+    },
+    "TC-805": {
+      "refs": {
+        "docs/api.md#error-codes": "sha256:fc3763a347262e9bb2b4564dd47ea90bfc076053d99c117b8539b4c22253e702",
+        "docs/api.md#error-response": "sha256:2dc0864ad268c7d46b69516592608cb99a5ce58cd88e1be0897996b177f2523e",
+        "docs/api.md#post-apirequests": "sha256:a4ffb72c1ec04374108e6b0d279f149fedc76fe945e9a7d309c748b431bcb559"
+      },
+      "criteria": {
+        "AC-API-007": "sha256:e22103e852d5f0f6faea6182c45c1a4f0097e892fdec875f95f3507bb0503fe9",
+        "AC-API-009": "sha256:1aa1ee2181ca7e9985ec0e9f1a27e5a57ae5d2ed20c77110383c4f811cbbbc93",
+        "AC-API-026": "sha256:fb83138240dbee6bbb96f5388298f80e026d607224bf797b00327574816f2d54"
+      }
+    },
+    "TC-806": {
+      "refs": {
+        "docs/api.md#error-codes": "sha256:fc3763a347262e9bb2b4564dd47ea90bfc076053d99c117b8539b4c22253e702",
+        "docs/api.md#error-response": "sha256:2dc0864ad268c7d46b69516592608cb99a5ce58cd88e1be0897996b177f2523e",
+        "docs/api.md#post-apirequests": "sha256:a4ffb72c1ec04374108e6b0d279f149fedc76fe945e9a7d309c748b431bcb559"
+      },
+      "criteria": {
+        "AC-API-007": "sha256:e22103e852d5f0f6faea6182c45c1a4f0097e892fdec875f95f3507bb0503fe9",
+        "AC-API-009": "sha256:1aa1ee2181ca7e9985ec0e9f1a27e5a57ae5d2ed20c77110383c4f811cbbbc93",
+        "AC-API-027": "sha256:0f40cab3f669d708c3e1a7bea5979bd040558e8067e46b89d78db635fccb7168"
+      }
+    },
+    "TC-807": {
+      "refs": {
+        "docs/api.md#put-apirequestsid": "sha256:7374f637d7ae00b81664227526c09342708be43e9b35360f193e05dc90294ae9"
+      },
+      "criteria": {
+        "AC-API-029": "sha256:ce790b1aecc4387aa46f6c79aeec207825d5eafda34ddee7e972700e871db3af"
+      }
+    },
+    "TC-808": {
+      "refs": {
+        "docs/api.md#delete-apirequestsid": "sha256:d443893c29d56e13c06e56bb4bdc1c17c5e99924ef2d3e1a2f77fc0884d48bec"
+      },
+      "criteria": {
+        "AC-API-030": "sha256:8d9320e749ecf28166d710dd2bc563cb94e96dd2297370a3e1c3f67ed0d5910b"
+      }
+    },
+    "TC-809": {
+      "refs": {
+        "docs/api.md#post-apirequestsidattachments": "sha256:a8ad016fe088dfd7045bb9211f41eb04d88383b4fdf79d859dc17aab0008e4ce"
+      },
+      "criteria": {
+        "AC-API-033": "sha256:412241b28a54b5755eb51c1cc09e5e4ce0b45ca388ae11d6dcd3273a6468a308",
+        "AC-API-034": "sha256:f60aeb4b8764d65d1d62dbc2ae91666a3ea45215fff88913667da534c9110799"
+      }
+    },
+    "TC-810": {
+      "refs": {
+        "docs/api.md#post-apirequestsidattachments": "sha256:a8ad016fe088dfd7045bb9211f41eb04d88383b4fdf79d859dc17aab0008e4ce"
+      },
+      "criteria": {
+        "AC-API-033": "sha256:412241b28a54b5755eb51c1cc09e5e4ce0b45ca388ae11d6dcd3273a6468a308",
+        "AC-API-036": "sha256:2d191d09aad476cdb4eccc2948e8b0e706ffc16d40e99375cc7648f585c3af01"
+      }
+    },
+    "TC-811": {
+      "refs": {
+        "docs/api.md#get-apiusers": "sha256:40854a930ba897e9ffc056f6f8cbddae3acba4384412ac715c69ed6389e123b5"
+      },
+      "criteria": {
+        "AC-API-037": "sha256:9016ef7e4872d246373e96b85ab00f47d112851d6b7f6ffc425f26932ffbee1f"
+      }
+    }
+  }
+}

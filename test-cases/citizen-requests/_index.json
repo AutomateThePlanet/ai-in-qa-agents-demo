@@ -1,0 +1,386 @@
+{
+  "suite": "citizen-requests",
+  "generated_at": "2026-12-15T00:53:53.9623351Z",
+  "test_count": 15,
+  "tests": [
+    {
+      "id": "TC-100",
+      "file": "TC-100.md",
+      "title": "Citizen submits a new request through all 5 form steps and receives a unique ID",
+      "priority": "high",
+      "tags": [
+        "happy_path",
+        "UC",
+        "request-form"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-020",
+        "AC-CITIZEN-PORTAL-021",
+        "AC-CITIZEN-PORTAL-023",
+        "AC-CITIZEN-PORTAL-024",
+        "AC-CITIZEN-PORTAL-027"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-101",
+      "file": "TC-101.md",
+      "title": "Navigating back and forth between request form steps keeps entered data",
+      "priority": "high",
+      "tags": [
+        "edge_case",
+        "UC",
+        "request-form",
+        "navigation"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-025"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-102",
+      "file": "TC-102.md",
+      "title": "Title accepts exactly 10 characters and rejects 9 characters",
+      "priority": "high",
+      "tags": [
+        "boundary",
+        "BVA",
+        "validation",
+        "request-form"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling",
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-017",
+        "AC-CITIZEN-PORTAL-028",
+        "AC-CITIZEN-PORTAL-026"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-103",
+      "file": "TC-103.md",
+      "title": "Description accepts exactly 50 characters and rejects 49 characters",
+      "priority": "high",
+      "tags": [
+        "boundary",
+        "BVA",
+        "validation",
+        "request-form"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling",
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-017",
+        "AC-CITIZEN-PORTAL-029",
+        "AC-CITIZEN-PORTAL-026"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-104",
+      "file": "TC-104.md",
+      "title": "Title maximum of 200 characters: 200 accepted, 201 rejected",
+      "priority": "medium",
+      "tags": [
+        "boundary",
+        "BVA",
+        "validation",
+        "request-form"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling",
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-028",
+        "AC-CITIZEN-PORTAL-026"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-105",
+      "file": "TC-105.md",
+      "title": "Empty required fields block progression past the Basic Information step",
+      "priority": "high",
+      "tags": [
+        "negative",
+        "EP",
+        "validation",
+        "request-form"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "2m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-005-form-validation-and-error-handling",
+        "docs/citizen-portal.md#req-citizen-004-multi-step-request-form"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-030",
+        "AC-CITIZEN-PORTAL-026",
+        "AC-CITIZEN-PORTAL-031"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-106",
+      "file": "TC-106.md",
+      "title": "My Requests page lists the citizen\u0027s requests with the documented layout and columns",
+      "priority": "high",
+      "tags": [
+        "happy_path",
+        "UC",
+        "my-requests"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-043",
+        "AC-CITIZEN-PORTAL-044",
+        "AC-CITIZEN-PORTAL-045"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-107",
+      "file": "TC-107.md",
+      "title": "Clicking a My Requests row opens the request detail with status, priority, category and location",
+      "priority": "high",
+      "tags": [
+        "happy_path",
+        "UC",
+        "my-requests",
+        "request-detail"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "4m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page",
+        "docs/citizen-portal.md#req-citizen-008-request-detail-view"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-046",
+        "AC-CITIZEN-PORTAL-049",
+        "AC-CITIZEN-PORTAL-051"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-108",
+      "file": "TC-108.md",
+      "title": "A newly submitted request is shown with the SUBMITTED status badge in My Requests",
+      "priority": "high",
+      "tags": [
+        "status",
+        "happy-path",
+        "state-transition"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-009-request-status-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-053",
+        "AC-CITIZEN-PORTAL-054"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-109",
+      "file": "TC-109.md",
+      "title": "Citizen sees the current status and status history but cannot change the status",
+      "priority": "high",
+      "tags": [
+        "status",
+        "security",
+        "permissions",
+        "state-transition"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-009-request-status-management"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-055"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-110",
+      "file": "TC-110.md",
+      "title": "Text search matches title and description case-insensitively with partial words and clears with X",
+      "priority": "medium",
+      "tags": [
+        "search",
+        "filter",
+        "equivalence-partitioning"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "8m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-010-search-and-filter-functionality"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-057",
+        "AC-CITIZEN-PORTAL-058",
+        "AC-CITIZEN-PORTAL-060"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-111",
+      "file": "TC-111.md",
+      "title": "Status and priority filters combine with AND logic and the clear all filters button resets them",
+      "priority": "medium",
+      "tags": [
+        "filter",
+        "decision-table",
+        "edge-case"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "8m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-010-search-and-filter-functionality"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-061",
+        "AC-CITIZEN-PORTAL-056",
+        "AC-CITIZEN-PORTAL-060",
+        "AC-CITIZEN-PORTAL-063"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-112",
+      "file": "TC-112.md",
+      "title": "Citizen adds a comment that appears immediately with author name and timestamp",
+      "priority": "medium",
+      "tags": [
+        "comments",
+        "happy-path",
+        "use-case"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-013-comment-system"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-072",
+        "AC-CITIZEN-PORTAL-073"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-113",
+      "file": "TC-113.md",
+      "title": "Empty comment is rejected by validation and not posted",
+      "priority": "medium",
+      "tags": [
+        "comments",
+        "negative",
+        "validation",
+        "equivalence-partitioning"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-013-comment-system"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-070"
+      ],
+      "bugs": []
+    },
+    {
+      "id": "TC-114",
+      "file": "TC-114.md",
+      "title": "My Requests lists the citizen\u0027s requests newest first by default",
+      "priority": "medium",
+      "tags": [
+        "sorting",
+        "happy-path",
+        "user-described"
+      ],
+      "component": "citizen-portal",
+      "estimated_duration": "3m",
+      "source_refs": [
+        "docs/citizen-portal.md#req-citizen-007-my-requests-page",
+        "docs/api.md#get-apirequests",
+        "docs/test-data-and-feature-flags.md#1-bug-simulation-flags"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/CitizenRequests/CitizenRequestsTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [
+        "AC-CITIZEN-PORTAL-044",
+        "AC-API-021",
+        "AC-TEST-DATA-AND-FEATURE-FLAGS-016"
+      ],
+      "bugs": []
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "suite": "supervisor-assignment",
+  "generated_at": "2026-12-15T00:07:14.2019338Z",
+  "test_count": 6,
+  "tests": [
+    {
+      "id": "TC-600",
+      "file": "TC-600.md",
+      "title": "Role-based access: supervisor reaches Dashboard, Staff Performance, Quality Review and Metrics but cannot access admin-only features",
+      "priority": "high",
+      "tags": [
+        "security",
+        "authorization",
+        "role-based-access",
+        "EP"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-001-supervisor-login-and-authorization"
+      ],
+      "automated_by": [
+        "Demo.WebTests/Tests/SupervisorAssignment/SupervisorAssignmentTests.cs"
+      ],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-601",
+      "file": "TC-601.md",
+      "title": "Workload view shows agent task counts, current assignments, availability, skill matching and geographic distribution",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "workload",
+        "happy-path"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-602",
+      "file": "TC-602.md",
+      "title": "Supervisor reassigns a task to a new agent with a reassignment reason and a notification is sent",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "reassignment",
+        "happy-path"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "5m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-603",
+      "file": "TC-603.md",
+      "title": "Bulk reassignment moves several selected tasks to one new agent",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "bulk-reassignment",
+        "happy-path"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "7m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-607",
+      "file": "TC-607.md",
+      "title": "Load balancing warns when an assignment would overload an agent",
+      "priority": "high",
+      "tags": [
+        "supervisor",
+        "resource-allocation",
+        "load-balancing",
+        "boundary"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "6m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-007-resource-allocation"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    },
+    {
+      "id": "TC-609",
+      "file": "TC-609.md",
+      "title": "Concurrent reassignment of the same task by two supervisor sessions is handled gracefully without data corruption",
+      "priority": "high",
+      "tags": [
+        "error-handling",
+        "concurrency",
+        "reassignment",
+        "EG"
+      ],
+      "component": "supervisor-portal",
+      "estimated_duration": "10m",
+      "source_refs": [
+        "docs/supervisor-portal.md#req-super-012-error-scenarios"
+      ],
+      "automated_by": [],
+      "requirements": [],
+      "criteria": [],
+      "bugs": []
+    }
+  ]
+}
