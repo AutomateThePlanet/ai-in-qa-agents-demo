@@ -51,6 +51,7 @@ import { useTranslation } from 'react-i18next';
 import LocationDisplayMap from '../components/LocationDisplayMap';
 import AuthenticatedImage from '../components/request-detail/AuthenticatedImage';
 
+import { API_BASE_URL } from '../config/apiConfig';
 // Comment validation schema
 const commentSchema = z.object({
   content: z.string()
@@ -912,7 +913,7 @@ const RequestDetailPage: React.FC = () => {
                           <CardContent sx={{ p: 2 }}>
                             {attachment.mime?.startsWith('image/') ? (
                               <AuthenticatedImage
-                                src={`http://localhost:3001/api/v1/attachments/${attachment.id}/image`}
+                                src={`${API_BASE_URL}/attachments/${attachment.id}/image`}
                                 alt={attachment.filename || `Attachment ${index + 1}`}
                                 sx={{
                                   width: '100%',

@@ -46,8 +46,8 @@ npm run dev
 
 ## 🌐 **Access URLs**
 - **Main App**: http://localhost:5173
-- **API Docs**: http://localhost:3001/api-docs
-- **Health Check**: http://localhost:3001/health
+- **API Docs**: http://localhost:3101/api-docs
+- **Health Check**: http://localhost:3101/health
 
 ## 👥 **Demo Accounts**
 
@@ -61,7 +61,7 @@ npm run dev
 
 ## 🔧 **Development Commands**
 
-### **API Server (Port 3001):**
+### **API Server (Port 3101):**
 ```bash
 cd api
 npm run dev          # Start development server with hot reload
@@ -100,7 +100,7 @@ All elements have `data-testid` attributes:
 
 ## 🏗️ **Architecture**
 
-### **Backend (Port 3001)**
+### **Backend (Port 3101)**
 - **Framework**: Node.js + Express + TypeScript
 - **Database**: Prisma + SQLite (auto-seeded)
 - **Auth**: JWT with role-based access control
@@ -147,7 +147,7 @@ All elements have `data-testid` attributes:
 
 ## 📡 **API Endpoints**
 
-Visit http://localhost:3001/api-docs for interactive documentation
+Visit http://localhost:3101/api-docs for interactive documentation
 
 ### Core Endpoints
 - `POST /api/v1/auth/login` - Authentication
@@ -164,11 +164,11 @@ Visit http://localhost:3001/api-docs for interactive documentation
 **Port conflicts:**
 ```bash
 # Check what's running on ports
-netstat -an | findstr :3001
+netstat -an | findstr :3101
 netstat -an | findstr :5173
 
 # Kill processes if needed
-npx kill-port 3001
+npx kill-port 3101
 npx kill-port 5173
 ```
 
@@ -186,7 +186,7 @@ npm install
 ```
 
 **API not connecting:**
-- Ensure API server is running on port 3001
+- Ensure API server is running on port 3101
 - Check console for CORS errors
 - Verify environment variables in `.env`
 
@@ -216,13 +216,13 @@ npx prisma db push
 ```env
 DATABASE_URL="file:./dev.db"
 JWT_SECRET="your-super-secret-jwt-key-here"
-PORT=3001
+PORT=3101
 NODE_ENV=development
 ```
 
 ### **UI (.env file in /ui):**
 ```env
-VITE_API_URL=http://localhost:3001/api/v1
+VITE_API_URL=http://localhost:3101/api/v1
 ```
 
 ---

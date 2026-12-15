@@ -6,6 +6,7 @@
 
 import { ApiResponse, ApiError, PaginationParams, SortParams } from '../../../../shared/types';
 
+import { API_ORIGIN } from '../../config/apiConfig';
 export interface RequestConfig extends RequestInit {
   params?: Record<string, any>;
   timeout?: number;
@@ -16,7 +17,7 @@ export class BaseApiService {
   private defaultHeaders: HeadersInit;
   private authToken: string | null = null;
 
-  constructor(baseURL: string = process.env.REACT_APP_API_URL || 'http://localhost:3001') {
+  constructor(baseURL: string = API_ORIGIN) {
     this.baseURL = baseURL;
     this.defaultHeaders = {
       'Content-Type': 'application/json',

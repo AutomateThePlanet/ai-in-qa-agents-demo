@@ -132,7 +132,7 @@ echo =====================================
 echo Starting Application...
 echo =====================================
 echo.
-echo Starting API server on http://localhost:3001
+echo Starting API server on http://localhost:3101
 echo Starting UI server on http://localhost:5173
 echo.
 echo Press Ctrl+C in each window to stop the servers
@@ -140,7 +140,7 @@ echo.
 
 :: Start API server in new window
 cd ..\api
-start "API Server - Port 3001" cmd /k npm run dev
+start "API Server - Port 3101" cmd /k npm run dev
 
 :: Wait a bit for API to start
 timeout /t 5 /nobreak >nul
@@ -156,7 +156,7 @@ timeout /t 5 /nobreak >nul
 echo Opening application in browser...
 start "" "http://localhost:5173"
 timeout /t 2 /nobreak >nul
-start "" "http://localhost:3001/api-docs"
+start "" "http://localhost:3101/api-docs"
 
 echo =====================================
 echo Application Started Successfully!
@@ -164,10 +164,10 @@ echo =====================================
 echo.
 echo [OPENED IN BROWSER]
 echo - Frontend: http://localhost:5173
-echo - Swagger API Docs: http://localhost:3001/api-docs
+echo - Swagger API Docs: http://localhost:3101/api-docs
 echo.
 echo [RUNNING SERVERS]
-echo - API Server: Port 3001 (see "API Server" window)
+echo - API Server: Port 3101 (see "API Server" window)
 echo - UI Server: Port 5173 (see "UI Server" window)
 echo.
 echo Demo Accounts (password: password123):

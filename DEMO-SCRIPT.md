@@ -16,7 +16,7 @@ See [REHEARSAL-REPORT.md](REHEARSAL-REPORT.md).
 
 ## Before the demo (10 minutes before)
 
-1. `start.bat`. Check http://localhost:5173 and http://localhost:3001/api-docs. Log in once as `john@example.com` /
+1. `start.bat`. Check http://localhost:5173 and http://localhost:3101/api-docs. Log in once as `john@example.com` /
    `password123`, then log out.
 2. `git switch -c live demo-start` (delete an old `live` branch first: `git branch -D live`).
 3. Open Claude Code in the repository root. Make the terminal font large. Close other Chrome windows.

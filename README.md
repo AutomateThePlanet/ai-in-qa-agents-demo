@@ -46,7 +46,7 @@ The full walkthrough, with every prompt in order, is in [DEMO-SCRIPT.md](DEMO-SC
 
 | Folder | What it is |
 |---|---|
-| `city-services-portal/` | The app under test (UI on :5173, API on :3001) |
+| `city-services-portal/` | The app under test (UI on :5173, API on :3101) |
 | `docs/` | Product documentation, the only source for test generation |
 | `test-cases/` | SPECTRA test cases, one folder per suite |
 | `Demo.WebTests/` | BELLATRIX C# web tests and page objects |
