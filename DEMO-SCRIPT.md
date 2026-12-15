@@ -2,56 +2,60 @@
 
 Target: about 25 minutes, live in Claude Code, with a rehearsed fallback for every act.
 
-The test IDs, counts and timings below come from the rehearsal on 2026-12-14 (SPECTRA 2.7.1, BELLATRIX Agent 3.2.0).
-Generation is not deterministic: a live run can give other IDs and counts, so read them from the agent's report.
-See [REHEARSAL-REPORT.md](REHEARSAL-REPORT.md).
+The IDs, counts and timings below come from the second rehearsal on 2026-12-15 (SPECTRA 2.7.1, BELLATRIX Agent 3.2.0,
+BELLATRIX master 75698e8c). Every live prompt ran in a fresh headless Claude Code session started in the repository
+root, so the installed skills and subagents loaded exactly as they will live. Generation is not deterministic: read the
+IDs and counts from the agent's report. See [REHEARSAL-REPORT.md](REHEARSAL-REPORT.md).
 
 ## Git states
 
 | Name | What it holds | Use |
 |---|---|---|
-| tag `demo-start` | App, docs, BELLATRIX submodule (with the SetValue input-events fix), `spectra init` and `bellatrix init` done, acceptance criteria extracted. No test cases, no automated tests. | Start the live demo here (`git switch -c live demo-start`). |
-| tag `demo-done-v1` | Everything from this script, done in the first rehearsal (before the fixes: `TextField` workaround in `LoginPage`, older BELLATRIX). | Fallback: if a live step hangs, `git switch --detach demo-done-v1` and show the result. |
-| tag `demo-start-v1` | The first rehearsal's starting point. | Reference only. |
+| tag `demo-start` | App, docs, BELLATRIX at master, 606 acceptance criteria, **77 test cases in 8 suites** (everything except citizen login), **11 BELLATRIX tests** across 5 roles (all passing), one SPECTRA execution run, the dashboard. | Start the live demo here: `git switch -c live demo-start`. |
+| tag `demo-done` | `demo-start` plus the live part: suite `citizen-login` (TC-900…TC-905) and the BELLATRIX tests for TC-900 and TC-901 (13 tests, all passing). | Fallback: `git switch --detach demo-done`. |
+| tags `demo-start-v1`, `demo-done-v1` | The first rehearsal (empty baseline, older BELLATRIX). | Reference only. |
 
-## Before the demo (10 minutes before)
+## Before the demo (15 minutes before)
 
-1. `start.bat`. Check http://localhost:5173 and http://localhost:3001/api-docs. Log in once as `john@example.com` /
+1. `git switch -c live demo-start` (delete an old `live` branch first: `git branch -D live`), then
+   `git submodule update --init` and `dotnet build Demo.WebTests/Demo.WebTests.csproj`.
+2. `start.bat`. Check http://localhost:5173 and http://localhost:3001/api-docs. Log in once as `john@example.com` /
    `password123`, then log out.
-2. `git switch -c live demo-start` (delete an old `live` branch first: `git branch -D live`).
-3. Open Claude Code in the repository root. Make the terminal font large. Close other Chrome windows.
-4. Keep open in tabs: the app, `docs/citizen-portal.md`, the backup video.
+3. In a second terminal: `npx --yes http-server .spectra -p 5500 -c-1` and open
+   http://localhost:5500/seam-progress.html (the generation progress page; it does not work from `file://`, see
+   "If something goes wrong").
+4. Open the dashboard: `start site\index.html`.
+5. Open Claude Code in the repository root. Make the terminal font large. Close other Claude Code and Chrome windows.
 
-## Act 1: the app and the docs (2 min)
+## Act 1: the app, the docs and the baseline (3 min)
 
-Show the login page and John's requests. Then show `docs/`: eight documents, one per role plus the API and test data.
-Point out there is not a single test case and not a single automated test in the repository.
+Show the login page and John's requests, then `docs/` (eight documents, one per role plus the API and test data). Then
+the dashboard: 8 suites, 77 test cases, 11 automated, one execution run. Point out that one area has no tests at all:
+citizen login.
 
-> **Talking points: docs vs app**
+> **Talking points: docs vs app.** The docs and the app disagree in several places; SPECTRA generates from the docs,
+> so these show up as failing runs or as tests that assert what the app really does.
 >
-> The docs and the app disagree in four places. SPECTRA generates from the docs, so these show up as tests that fail
-> or as tests that assert what the app really does. Use them to say why tests come from the documentation.
->
-> 1. **Landing page after login.** The docs say a citizen is redirected to the citizen requests page (My Requests);
->    the app opens `/dashboard`, titled "All Service Requests (500)".
-> 2. **Test accounts.** `docs/test-data-and-feature-flags.md` lists `agent1@city.gov` and `supervisor1@city.gov`;
->    the default seed creates `field.agent@city.gov` and `supervisor@city.gov` instead.
-> 3. **Account lockout.** The docs describe a lockout after 5 failed logins; `POST /api/v1/auth/login` does not count
->    failed attempts.
-> 4. **API reference.** `docs/api.md` uses `/api/auth/*` and `PUT /api/admin/feature-flags`; the app uses
->    `/api/v1/auth/*` and `PATCH /api/v1/admin/flags/:key`. The docs say tokens last 30 minutes and passwords need
->    8 characters; `.env.example` has 24 hours and 12 characters.
+> 1. **Landing page after login.** The docs say a citizen goes to the citizen requests page; the app opens
+>    `/dashboard` ("All Service Requests").
+> 2. **Public board.** The docs describe a list of public requests with filters; `/public` is a static placeholder.
+>    The execution run on the dashboard shows it: 4 failed, 2 blocked.
+> 3. **Sorting.** The docs say the clerk inbox and My Requests sort by ID descending; the app sorts newest first by
+>    creation date (TC-402 stays manual for that reason).
+> 4. **Account lockout.** The docs describe a lockout after 5 failed logins; the API does not count failed attempts.
+> 5. **API reference.** `docs/api.md` uses `/api/auth/*` and `PUT /api/admin/feature-flags`; the app uses
+>    `/api/v1/auth/*` and `PATCH /api/v1/admin/flags/:key`.
 
-## Act 2: SPECTRA, test cases from the docs (8–10 min)
+## Act 2: SPECTRA, test cases from the docs (6–8 min)
 
-**Prompt 1: the acceptance criteria (already extracted at `demo-start`)**
+**Prompt 1: the acceptance criteria**
 
 ```prompt
 Show criteria for citizen-portal
 ```
 
-Talking point: SPECTRA turned the citizen portal doc into 84 testable criteria (606 across all eight docs). Generation
-and coverage are built on them.
+Rehearsal: 39 s. 84 criteria for the citizen portal (606 across all eight docs), 39 already covered (46.4%) by the
+baseline suites; the login criteria (011–016) are not.
 
 **Prompt 2: generate**
 
@@ -59,30 +63,27 @@ and coverage are built on them.
 Generate test cases for citizen-login from docs/citizen-portal.md, only login and authentication, at most 6 tests, including a successful login and a login with a wrong password
 ```
 
-The progress page opens. When the agent asks "Shall I proceed?", read the recommendation aloud, then:
+Rehearsal: 46 s to the recommendation (6 tests: valid login, wrong password, unregistered email, empty fields, lockout
+after 5 attempts, protected page when logged out). Read it aloud, then:
 
 ```prompt
 yes
 ```
 
-Expected, from the first rehearsal, which asked for "at most 8 tests" and did not name the two login tests: about 30
-seconds to the recommendation (27 tests in 4 batches; "at most 8" split it 3/2/2/1), then about
-6 minutes after "yes" (this is over the 4-minute mark, see "If something goes wrong"). Result in the rehearsal: 8 tests
-(TC-901 to TC-908), 7 grounded (2 at first pass, 5 after one automatic repair), 1 still partial (TC-908, a server-error
-test the docs do not describe), 0 hallucinated.
+Rehearsal: 3 min 18 s. Result: TC-900 to TC-905; 4 grounded (TC-900 first pass, TC-901, TC-902, TC-904 after one
+automatic repair), 2 partial (TC-903 empty fields 0.70, TC-905 session timeout 0.60), none dropped. **TC-900 is the
+successful login, TC-901 the wrong password.** IDs come from the suite's range (citizen-login: TC-900–TC-999, set in the
+customized `test-generation` prompt template).
 
 **Prompt 3: review**
 
 ```prompt
-Show me the tests the critic did not fully ground, and why
+Show me the citizen-login tests the critic did not fully ground, and why
 ```
 
-Changed from "Show me the flagged tests and why they were flagged": in SPECTRA 2.7.1 a test that is still partial
-after its repair is not marked `flagged_for_review`, so that prompt answered "0 flagged tests". The new wording leads to
-`spectra ai audit-grounding`, which lists TC-908 as partial with the critic's reasons.
-
-Talking point: every test is checked against the docs by an independent critic. Open one test file and show
-`source_refs`.
+Rehearsal: 21 s. Lists TC-903 and TC-905 with the critic's reasons per step (the docs say nothing about empty fields;
+"session timeout" is not defined as idle or absolute). Talking point: an independent critic checks every test against
+the docs; open `test-cases/citizen-login/TC-900.md` and show `source_refs` and `grounding`.
 
 **Prompt 4: coverage**
 
@@ -90,21 +91,21 @@ Talking point: every test is checked against the docs by an independent critic. 
 Show test coverage and generate the dashboard
 ```
 
-Talking point: the citizen login area is covered; the clerk, field agent, supervisor and admin docs have none yet.
+Rehearsal: 37 s. Documentation 87.5% (7 of 8), criteria 19.0% (115 of 606), automation 13.3% (11 of 83; citizen-login
+0 of 6). Refresh the dashboard tab: the new suite appears.
 
-## Act 3: BELLATRIX Agent, automate the test cases (8–10 min)
+## Act 3: BELLATRIX Agent, automate the test cases (6–8 min)
 
 **Prompt 5: first test**
 
 ```prompt
-Automate TC-901 with BELLATRIX
+Automate TC-900 with BELLATRIX
 ```
 
-What the audience sees: the agent opens Chrome through the `bellatrix` CLI, walks through the steps, the locator
-specialist picks `data-testid` locators, then the agent writes `Pages/LoginPage` and `Pages/DashboardPage` (Map,
-Actions, Assertions), `Tests/Login/LoginTests.cs` with `[ManualTestCase("TC-901")]`, sets `automated_by` in TC-901
-and builds. Expected: about 4.5 minutes (over the 4-minute mark). TC-901 is the successful citizen login in the
-rehearsal; if the live IDs differ, use the ID the generation reported for it.
+Rehearsal: 3 min 17 s. The agent walks through the login in Chrome through the `bellatrix` CLI, resolves
+`data-testid` locators, reuses the existing `LoginPage`, writes `Tests/CitizenLogin/CitizenLoginTests.cs` with
+`[ManualTestCase("TC-900")]`, sets `automated_by` in TC-900 and builds. It asserts `/dashboard` (what the app does)
+and says that the docs expect `/citizen/requests`: talking point 1.
 
 **Prompt 6: run it**
 
@@ -112,46 +113,47 @@ rehearsal; if the live IDs differ, use the ID the generation reported for it.
 Run that test
 ```
 
-Expected: `dotnet test` with one passed test, Chrome opening and closing, about 1 minute (the test itself is 10-16 s).
-
-In the first rehearsal this run failed: `Email.SetEmail` set the value only as an attribute through JavaScript, and the
-app's React inputs ignored it. BELLATRIX is now fixed (`SetValue` fires `input` and `change` events), and both
-rehearsal tests pass with the generated `Email`/`Password` components, so expect a green first run.
+Rehearsal: 40 s, 1 passed (the test itself about 5 s).
 
 **Prompt 7: second test, reusing the page object**
 
 ```prompt
-Automate TC-902 with BELLATRIX
+Automate TC-901 with BELLATRIX
 ```
 
-Talking point: the second test is faster because the page object already exists. Expected: about 3.5 minutes. The
-agent adds the error alert to `LoginPage` and asserts "Invalid email or password".
+Rehearsal: 1 min 54 s (faster: the page object exists). Adds the error alert to `LoginPage` and asserts the error text,
+staying on `/login` and no saved token. Then:
+
+```prompt
+Run both login tests
+```
+
+Rehearsal: 50 s, 2 passed (6 s and 7 s).
 
 **Prompt 8: coverage again**
 
 ```prompt
-Show test coverage
+Show test coverage and generate the dashboard
 ```
 
-Talking point: automation coverage went from 0 to 2 of 8 tests (0% to 25%), linked through `automated_by` and
-`[ManualTestCase]`.
+Rehearsal: 33 s. Automation 15.7% (13 of 83), citizen-login 2 of 6. Refresh the dashboard tab.
 
-## Act 4 (optional, if time allows): a bug the tests catch (3 min)
+Total agent time for Prompts 1–8 in the rehearsal: about 13 minutes.
 
-Proposed, not built or rehearsed. The flag `UI_WrongDefaultSort` breaks the default sort of the requests list (the app
-sorts by title A-Z instead of newest first; the docs say "oldest first"). The test: "My Requests is sorted newest
-first by default" (criterion AC-CITIZEN-PORTAL-044): log in as john, open My Requests, assert the first row is newer
-than the second. It passes with the flag off; an admin turns the flag on (`PATCH /api/v1/admin/flags/UI_WrongDefaultSort`
-or the Admin UI), the test fails and catches the bug. Needs one SPECTRA test (from-description) and one BELLATRIX test
-(new `MyRequestsPage`), and the flag reset afterwards.
+## Act 4: not built
+
+The planned "bug the tests catch" with `UI_WrongDefaultSort` cannot be shown through the UI: the API applies the
+flag only when a request asks for `sort=createdAt:desc`, and every list page in the UI sends `id:desc`. TC-114 ("My
+Requests is newest first") passed with the flag off and with it on (both runs recorded in the rehearsal report). If time
+is left, show the public-board execution run on the dashboard instead (talking point 2).
 
 ## If something goes wrong
 
 | Symptom | Do this |
 |---|---|
-| A step runs longer than 3 minutes | Say "this is the slow part", `git switch --detach demo-done-v1`, show the result. |
-| Chrome does not open | Check that Chrome is not blocked by another session; `bellatrix web` reports the error as JSON. Switch to `demo-done-v1`. |
+| A step runs past 5 minutes | Say "this is the slow part", then `git stash -u` (the live changes block the switch) and `git switch --detach demo-done`; show the result. |
+| A browser tab opens with "Waiting for progress.json…" | Expected: SPECTRA opens `.spectra/seam-progress.html` from `file://`, where Chrome blocks its polling. Close it and use the http://localhost:5500/seam-progress.html tab. |
+| Chrome does not open for BELLATRIX | Close other Chrome windows; `bellatrix web list-sessions --json`. Switch to `demo-done`. |
 | The app is down | `start.bat`; the API needs about 10 seconds. |
-| Prompt 2 or 5 runs past 4 minutes | Expected (about 6 and 4.5 minutes in the rehearsal). Keep talking over the progress page; past 6 minutes, switch to `demo-done-v1`. |
-| The first test run fails with a timeout on `/dashboard` | Should not happen any more (BELLATRIX fix). Check `git -C BELLATRIX log -1` shows the SetValue fix; otherwise say "Fix it" with the error, or switch to `demo-done-v1`. |
-| Anything else | Play the backup video for that act. |
+| Generation gives other IDs | Use the IDs from the report (the successful login and the wrong-password test). |
+| A run fails | Say "Fix it" with the error (the BELLATRIX feedback loop), or switch to `demo-done`, where all 13 tests pass. |
