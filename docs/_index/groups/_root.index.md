@@ -1,7 +1,7 @@
 # _root
 
 > Group: _root | 8 documents | ~19,588 tokens
-> Last indexed: 2026-12-14T10:51:38Z
+> Last indexed: 2026-12-15T14:42:50Z
 
 ---
 
@@ -11,46 +11,12 @@
 - **Last Modified:** 2026-12-14
 - **Key Entities:** ### Feature Toggles, ### Performance Flags, ### Test Mode Flags, ## Test Data Requirements
 
-### Admin Accounts, admin@city.gov / password123 - System administrator, Testing Requirements, Admin Portal, Overview
-This, City Services Portal, The Admin, Admin User Journey Map, Primary User Flows, System Configuration Flow, User Management Flow, Database Management Flow, Functional Testing Requirements, Admin Login, Super Access, Test Scenarios, Admin Authentication
-
-| Section | Summary |
-|---------|---------|
-| Overview | This document outlines comprehensive testing requirements for the Admin interface of the City Services Portal. The Admin portal provides system configuration, user management, feature flags, database ... |
-| Admin User Journey Map |  |
-|   ↳ Primary User Flows | 1. **System Configuration Flow** - Login → Admin dashboard → Configure settings → Manage feature flags → Monitor system 2. **User Management Flow** - View users → Create/Edit users → Assign roles → Ma... |
-| Functional Testing Requirements |  |
-|   ↳ 1. Authentication and Authorization | **Priority**: Critical **Test Scenarios**: 1. **Admin Authentication** - Valid admin credentials (admin@city.gov / password123) - Multi-factor authentication (if enabled) - Session management - Super ... |
-|   ↳ 2. Testing Flags Management | **Priority**: Critical **Test Scenarios**: 1. **Flag Categories** - Bug Simulation flags - Feature Toggle flags - Performance Testing flags - Testing Mode flags - Master Control flag 2. **Flag Managem... |
-|   ↳ 3. User Management | **Priority**: Critical **Test Scenarios**: 1. **User CRUD Operations** - Create new users - View user details - Edit user information - Deactivate/Delete users - Bulk user operations 2. **Role Assignm... |
-|   ↳ 4. Database Management | **Priority**: High **Test Scenarios**: 1. **Data Operations** - View database statistics - Execute queries (read-only) - Export data - Import test data - Data validation 2. **Backup and Restore** - Cr... |
-|   ↳ 5. System Configuration | **Priority**: Medium **Test Scenarios**: 1. **Global Settings** - System name and branding - Default language - Time zone settings - Date/time formats - Currency settings 2. **Email Configuration** - ... |
-|   ↳ 6. Monitoring and Analytics | **Priority**: High **Test Scenarios**: 1. **Performance Monitoring** - CPU usage graphs - Memory utilization - Database performance - API response times - Error rates 2. **Usage Analytics** - Active u... |
-|   ↳ 7. Audit and Compliance | **Priority**: Critical **Test Scenarios**: 1. **Activity Logging** - All admin actions logged - User modifications tracked - Configuration changes recorded - Data access logged - Security events captu... |
-|   ↳ 8. Emergency Procedures | **Priority**: Critical **Test Scenarios**: 1. **Emergency Shutdown** - Maintenance mode toggle - Disable all logins - Freeze data changes - Emergency notifications - System lockdown 2. **Recovery Proc... |
-| Testing Flag Categories |  |
-|   ↳ Bug Simulation Flags | ``` API_Random500 - Random server errors API_SlowRequests - Slow API responses API_UploadIntermittentFail - Upload failures DB_ConnectionTimeout - Database timeouts Auth_SessionExpireEarly - Short ses... |
-|   ↳ Feature Toggles | ``` FEATURE_AdvancedSearch - Enhanced search FEATURE_BulkOperations - Bulk actions FEATURE_AIAssistant - AI capabilities FEATURE_DarkMode - Dark theme FEATURE_EmailDigest - Email batching FEATURE_Mobi... |
-|   ↳ Performance Flags | ``` PERF_DisableCache - No caching PERF_VerboseLogging - Detailed logs PERF_SimulateHighLoad - Load simulation PERF_LimitConcurrency - Request limiting ``` |
-|   ↳ Test Mode Flags | ``` TEST_MockEmails - Email interception TEST_FastAnimations - Speed up UI TEST_ShowTestData - Mark test data TEST_BypassValidation - Skip validation ``` |
-| Test Data Requirements |  |
-|   ↳ Admin Accounts | ``` admin@city.gov / password123 - System administrator ``` |
-|   ↳ Test Users | - Mix of all roles - Various statuses - Different departments - Test permissions |
-|   ↳ System Data | - Feature flags configured - Audit logs populated - Test configurations - Backup files |
-| Security Considerations |  |
-|   ↳ Access Control | - Admin-only endpoints - IP restrictions - Session security - Audit everything - Emergency procedures |
-|   ↳ Data Protection | - Sensitive data handling - Encryption requirements - Backup security - Log sanitization - PII protection |
-| Performance Requirements |  |
-|   ↳ Response Times | - Flag toggle: <500ms - User search: <1 second - Report generation: <5 seconds - Backup creation: Based on size - System stats: Real-time |
-|   ↳ Reliability | - 99.99% uptime for admin - Zero data loss - Instant flag effects - Reliable backups - Audit completeness |
-| Error Handling | **Priority**: High **Test Scenarios**: 1. **Configuration Errors** - Invalid settings - Conflicting flags - Permission conflicts - Data inconsistencies - System conflicts 2. **Operation Failures** - B... |
-
 ---
 
 ### docs/api.md
 - **Title:** City Services Portal - API Documentation
-- **Size:** 26 KB | **Words:** 2,910 | **Tokens:** ~3,783
-- **Last Modified:** 2026-12-14
+- **Size:** 25 KB | **Words:** 2,910 | **Tokens:** ~3,783
+- **Last Modified:** 2026-12-15
 - **Key Entities:** ### API Version
 Current Version:, ### Content Type
 All requests and responses use, Authorization: Bearer <token>, ### Error Response, ### Pagination Response, **Response:**, **Error Responses:**
@@ -61,7 +27,13 @@ All requests and responses use, Authorization: Bearer <token>, ### Error Respons
 }, json
 {
   "email": "user@example.com"
-}, **Request Body:**, **Request Body (Partial Update):**, json
+}, Authorization: Bearer <token>
+Content-Type: application/json, **Request Body:**, **Request Body (Partial Update):**, ---
+
+#### GET /api/users/:id
+Get user details.
+
+**Headers:**, json
 {
   "enabled": true,
   "value": true
@@ -70,14 +42,12 @@ All requests and responses use, Authorization: Bearer <token>, ### Error Respons
 ### Connection, #### request:commented
 Emitted when a comment is added., #### notification
 Personal notifications for user., ### Rate Limit Exceeded Response, ### Postman Collection
-Download:, ### Example cURL Commands
-
-**Login:**, **Get Requests:**
+Download:
 
 | Section | Summary |
 |---------|---------|
 | Base Information |  |
-|   ↳ Base URL | ``` Development: http://localhost:3001/api Staging: https://staging-api.cityservices.gov/api Production: https://api.cityservices.gov/api ``` |
+|   ↳ Base URL | ``` Development: http://localhost:3101/api Staging: https://staging-api.cityservices.gov/api Production: https://api.cityservices.gov/api ``` |
 |   ↳ API Version | Current Version: `v1` |
 |   ↳ Content Type | All requests and responses use `application/json` unless specified otherwise. |
 | Authentication |  |
@@ -99,7 +69,7 @@ Download:, ### Example cURL Commands
 |   ↳ File Management Endpoints | Download file attachment. **Headers:** ``` Authorization: Bearer <token> ``` **Response:** `200 OK` - Content-Type: Based on file type - Content-Disposition: attachment; filename="file.jpg" - Binary f... |
 |   ↳ Health Check Endpoints | System health check. **Response:** `200 OK` ```json { "status": "healthy", "timestamp": "2024-01-17T10:00:00Z", "version": "1.0.0", "services": { "database": "connected", "redis": "connected", "email"... |
 | WebSocket Events |  |
-|   ↳ Connection | ```javascript const socket = io('http://localhost:3001', { auth: { token: 'Bearer <jwt_token>' } }); ``` |
+|   ↳ Connection | ```javascript const socket = io('http://localhost:3101', { auth: { token: 'Bearer <jwt_token>' } }); ``` |
 |   ↳ Events | Emitted when a request is updated. ```json { "requestId": "req_123", "changes": { "status": "IN_PROGRESS", "assignedTo": "usr_789" }, "timestamp": "2024-01-17T10:00:00Z" } ``` Emitted when a comment i... |
 | Rate Limiting |  |
 |   ↳ Limits by Endpoint Type | \| Endpoint Type \| Limit \| Window \| \|--------------\|-------\|---------\| \| Authentication \| 5 requests \| 1 minute \| \| Read (GET) \| 100 requests \| 1 minute \| \| Write (POST/PUT) \| 50 requests \| 1 minute \| ... |
@@ -110,12 +80,12 @@ Download:, ### Example cURL Commands
 |   ↳ Webhook Payload | ```json { "event": "request.created", "timestamp": "2024-01-17T10:00:00Z", "data": { "requestId": "req_123", "title": "New service request" }, "signature": "sha256=..." } ``` |
 |   ↳ Webhook Security | - HMAC signature validation - Retry logic with exponential backoff - Dead letter queue for failed deliveries |
 | API Testing |  |
-|   ↳ Swagger Documentation | Available at: `http://localhost:3001/api-docs` |
-|   ↳ Postman Collection | Download: `http://localhost:3001/api/postman-collection` |
-|   ↳ Example cURL Commands | **Login:** ```bash curl -X POST http://localhost:3001/api/auth/login \ -H "Content-Type: application/json" \ -d '{"email":"john@example.com","password":"password123"}' ``` **Get Requests:** ```bash cu... |
+|   ↳ Swagger Documentation | Available at: `http://localhost:3101/api-docs` |
+|   ↳ Postman Collection | Download: `http://localhost:3101/api/postman-collection` |
+|   ↳ Example cURL Commands | **Login:** ```bash curl -X POST http://localhost:3101/api/auth/login \ -H "Content-Type: application/json" \ -d '{"email":"john@example.com","password":"password123"}' ``` **Get Requests:** ```bash cu... |
 | SDK Examples |  |
-|   ↳ JavaScript/TypeScript | ```typescript import { CityServicesAPI } from '@cityservices/sdk'; const api = new CityServicesAPI({ baseURL: 'http://localhost:3001/api', token: 'your-jwt-token' }); // Get requests const requests = ... |
-|   ↳ Python | ```python from cityservices import CityServicesClient client = CityServicesClient( base_url="http://localhost:3001/api", token="your-jwt-token" ) requests = client.requests.list( status="SUBMITTED", l... |
+|   ↳ JavaScript/TypeScript | ```typescript import { CityServicesAPI } from '@cityservices/sdk'; const api = new CityServicesAPI({ baseURL: 'http://localhost:3101/api', token: 'your-jwt-token' }); // Get requests const requests = ... |
+|   ↳ Python | ```python from cityservices import CityServicesClient client = CityServicesClient( base_url="http://localhost:3101/api", token="your-jwt-token" ) requests = client.requests.list( status="SUBMITTED", l... |
 | Changelog |  |
 |   ↳ Version 1.0.0 (Current) | - Initial API release - Authentication system - Request management - User management - Basic reporting - File uploads - WebSocket support |
 |   ↳ Planned Features (v2.0) | - GraphQL endpoint - Batch operations - Advanced analytics - AI-powered categorization - Mobile push notifications - Third-party integrations --- *API Version: 1.0.0* *Last Updated: 2025* *For Worksho... |
@@ -127,7 +97,6 @@ Download:, ### Example cURL Commands
 - **Size:** 15 KB | **Words:** 2,076 | **Tokens:** ~2,698
 - **Last Modified:** 2026-12-14
 - **Key Entities:** Testing Requirements, Citizen Portal, Overview
-This, City Services Portal, The Citizen, Citizen User Journey Map, Primary User Flows, Time User Flow, Returning User Flow, My Requests, Public Browse Flow, Request Lifecycle Flow, Functional Testing Requirements, Account Management, New User Registration, Test Scenarios, Successful Registration, Registration Validation, Error Handling, Expected Results
 
 | Section | Summary |
 |---------|---------|
@@ -156,7 +125,6 @@ This, City Services Portal, The Citizen, Citizen User Journey Map, Primary User 
 - **Size:** 13 KB | **Words:** 1,687 | **Tokens:** ~2,193
 - **Last Modified:** 2026-12-14
 - **Key Entities:** Testing Requirements, Clerk Portal, Overview
-This, City Services Portal, The Clerk, Clerk User Journey Map, Primary User Flows, Dashboard Access, Clerk Inbox, Request Processing Flow, Bulk Operations Flow, Communication Flow, Functional Testing Requirements, Clerk Login, Access Control, Test Scenarios, Successful Login, Access Control Verification, All Requests, Session Management
 
 | Section | Summary |
 |---------|---------|
@@ -200,7 +168,6 @@ This, City Services Portal, The Clerk, Clerk User Journey Map, Primary User Flow
 - **Size:** 12 KB | **Words:** 1,548 | **Tokens:** ~2,012
 - **Last Modified:** 2026-12-14
 - **Key Entities:** Testing Requirements, Field Agent Portal, Overview
-This, Field Agent, City Services Portal, The Field Agent, Field Agent User Journey Map, Primary User Flows, Daily Work Flow, Task Management Flow, Status Management Flow, Time Tracking Flow, Functional Testing Requirements, Dashboard Access, Field Agent Login, Test Scenarios, Successful Login, Mobile Access, Authorization Checks, Agent Tasks
 
 | Section | Summary |
 |---------|---------|
@@ -240,7 +207,6 @@ This, Field Agent, City Services Portal, The Field Agent, Field Agent User Journ
 - **Size:** 11 KB | **Words:** 1,426 | **Tokens:** ~1,853
 - **Last Modified:** 2026-12-14
 - **Key Entities:** Testing Requirements, Supervisor Portal, Overview
-This, City Services Portal, The Supervisor, Supervisor User Journey Map, Primary User Flows, Daily Management Flow, Performance Management Flow, Quality Review Flow, Resource Allocation Flow, Functional Testing Requirements, Dashboard Access, Supervisor Login, Test Scenarios, Successful Login, Authorization Levels, Staff Performance, Quality Review, Dashboard Initialization
 
 | Section | Summary |
 |---------|---------|
@@ -277,13 +243,6 @@ This, City Services Portal, The Supervisor, Supervisor User Journey Map, Primary
 - **Size:** 14 KB | **Words:** 1,866 | **Tokens:** ~2,425
 - **Last Modified:** 2026-12-14
 - **Key Entities:** password123, john@example.com, jane@example.com, bob@example.com, mary.clerk@city.gov, sarah.clerk@city.gov, agent1@city.gov, agent2@city.gov, agent3@city.gov, supervisor1@city.gov, supervisor2@city.gov, admin@city.gov, /admin/flags, #### Via Database
-Flags are stored in the, table:, (500KB)
--, (1MB)
--, (2MB)
--, (9MB)
--, bash
-cd city-services-portal/api
-npm run db:reset
 
 | Section | Summary |
 |---------|---------|
@@ -320,8 +279,6 @@ npm run db:reset
 - **Size:** 14 KB | **Words:** 2,060 | **Tokens:** ~2,678
 - **Last Modified:** 2026-12-14
 - **Key Entities:** City Services Portal, User Requirements Documentation, Executive Summary
-The City Services Portal, Business Context, Vision Statement
-To, Key Business Drivers, Digital Transformation, Citizen Satisfaction, Operational Efficiency, Driven Decisions, User Personas, Citizen User, Age Range, Technical Proficiency, Primary Goals, City Clerk, Field Agent, System Administrator, Functional Requirements, Service Request Management
 
 | Section | Summary |
 |---------|---------|

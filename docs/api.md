@@ -4,7 +4,7 @@
 
 ### Base URL
 ```
-Development: http://localhost:3001/api
+Development: http://localhost:3101/api
 Staging: https://staging-api.cityservices.gov/api
 Production: https://api.cityservices.gov/api
 ```
@@ -1183,7 +1183,7 @@ Authorization: Bearer <token>
 
 ### Connection
 ```javascript
-const socket = io('http://localhost:3001', {
+const socket = io('http://localhost:3101', {
   auth: {
     token: 'Bearer <jwt_token>'
   }
@@ -1292,29 +1292,29 @@ X-RateLimit-Reset: 1642416000
 ## API Testing
 
 ### Swagger Documentation
-Available at: `http://localhost:3001/api-docs`
+Available at: `http://localhost:3101/api-docs`
 
 ### Postman Collection
-Download: `http://localhost:3001/api/postman-collection`
+Download: `http://localhost:3101/api/postman-collection`
 
 ### Example cURL Commands
 
 **Login:**
 ```bash
-curl -X POST http://localhost:3001/api/auth/login \
+curl -X POST http://localhost:3101/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"john@example.com","password":"password123"}'
 ```
 
 **Get Requests:**
 ```bash
-curl -X GET http://localhost:3001/api/requests \
+curl -X GET http://localhost:3101/api/requests \
   -H "Authorization: Bearer <token>"
 ```
 
 **Create Request:**
 ```bash
-curl -X POST http://localhost:3001/api/requests \
+curl -X POST http://localhost:3101/api/requests \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1332,7 +1332,7 @@ curl -X POST http://localhost:3001/api/requests \
 import { CityServicesAPI } from '@cityservices/sdk';
 
 const api = new CityServicesAPI({
-  baseURL: 'http://localhost:3001/api',
+  baseURL: 'http://localhost:3101/api',
   token: 'your-jwt-token'
 });
 
@@ -1356,7 +1356,7 @@ const newRequest = await api.requests.create({
 from cityservices import CityServicesClient
 
 client = CityServicesClient(
-    base_url="http://localhost:3001/api",
+    base_url="http://localhost:3101/api",
     token="your-jwt-token"
 )
 
